@@ -16,17 +16,17 @@ export default function RegisterPage() {
   const current = state === dismissed ? initialState : state;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-gray-100 bg-white p-8 shadow-xl transition-all">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950 p-4">
+      <div className="w-full max-w-md rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-xl transition-all">
 
         {current.status === 'success' ? (
           <div className="animate-in fade-in zoom-in-95 space-y-4 py-4 text-center duration-300">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900">Verifique seu e-mail</h2>
-            <p className="text-sm leading-relaxed text-gray-600">
-              Enviamos um link de confirmação para <strong className="text-gray-900">{current.email}</strong>.
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Verifique seu e-mail</h2>
+            <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              Enviamos um link de confirmação para <strong className="text-gray-900 dark:text-gray-100">{current.email}</strong>.
               Acesse sua caixa de entrada para criar sua senha e concluir o acesso.
             </p>
             <button
@@ -35,7 +35,7 @@ export default function RegisterPage() {
                 setDismissed(state);
                 setEmail('');
               }}
-              className="mt-4 text-xs font-semibold text-blue-600 underline transition hover:cursor-pointer hover:text-blue-800"
+              className="mt-4 text-xs font-semibold text-blue-600 dark:text-blue-400 underline transition hover:cursor-pointer hover:text-blue-800 dark:hover:text-blue-300"
             >
               Usar outro e-mail
             </button>
@@ -43,8 +43,8 @@ export default function RegisterPage() {
         ) : (
           <div className="space-y-6">
             <div className="space-y-2 text-center">
-              <h1 className="text-2xl font-bold text-gray-900">Criar sua conta</h1>
-              <p className="text-sm text-gray-500">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Criar sua conta</h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Informe seu e-mail para receber o link de criação de senha.
               </p>
             </div>
@@ -58,11 +58,11 @@ export default function RegisterPage() {
 
             <form action={formAction} className="space-y-4">
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-gray-700">
+                <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                   E-mail
                 </label>
                 <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 dark:text-gray-500">
                     <Mail className="h-5 w-5" />
                   </div>
                   <input
@@ -73,7 +73,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="seu.email@exemplo.com"
-                    className="w-full rounded-xl border border-gray-300 py-3 pr-4 pl-10 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-50"
+                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 py-3 pr-4 pl-10 text-sm text-gray-900 dark:text-gray-100 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900 disabled:opacity-50"
                     readOnly={isPending}
                   />
                 </div>
@@ -98,9 +98,9 @@ export default function RegisterPage() {
               </button>
             </form>
 
-            <p className="text-center text-xs text-gray-500">
+            <p className="text-center text-xs text-gray-500 dark:text-gray-400">
               Já tem uma conta?{' '}
-              <Link href="/login" className="font-semibold text-blue-600 underline transition hover:text-blue-800">
+              <Link href="/login" className="font-semibold text-blue-600 dark:text-blue-400 underline transition hover:text-blue-800 dark:hover:text-blue-300">
                 Fazer login
               </Link>
             </p>

@@ -4,29 +4,31 @@ import { useState, useEffect } from "react";
 import { EventoComProjeto } from "../lib/definitions";
 import { fetchInitialEvents, fetchEvents } from "../lib/data";
 import ObserverTarget from "./observer";
-import ModalEditarEvento from "./editEventModal";
 import EditEventModal from "./editEventModal";
+import { useIsLeaderOf, useLeaderProjects } from "./PermissionsProvider";
 
+// `id` = id do projeto (eventos de um projeto só). Sem id = todos os eventos.
 export default function EventScroll({query, id} : {query? : string, id? : string}) {
 
-    const [modal, setModal] = useState<boolean>(false);
+    const leaderProjects = useLeaderProjects();
+    const isLeaderHere = useIsLeaderOf(id);
+    const canCreate = id ? isLeaderHere : leaderProjects.length > 0;
+
+    const [creating, setCreating] = useState(false);
+    const [editing, setEditing] = useState<EventoComProjeto | null>(null);
+    const [reloadKey, setReloadKey] = useState(0);
     const [events, setEvents] = useState<EventoComProjeto[]>([]);
     const [lastId, setLastId] = useState<string>();
 
     useEffect(() => {
         async function loadInitialEvents(){
-            setEvents([]);
-            setLastId(undefined);
-
             const initialEvents = await fetchInitialEvents(query, id);
-            if(initialEvents.length > 0){
-                setEvents(initialEvents);
-                setLastId(initialEvents[initialEvents.length-1].id);
-            }
+            setEvents(initialEvents);
+            setLastId(initialEvents.length > 0 ? initialEvents[initialEvents.length-1].id : undefined);
         }
 
         loadInitialEvents();
-    },[query])
+    },[query, id, reloadKey])
 
     async function loadMoreEvents(){
         if(!lastId) return;
@@ -38,24 +40,35 @@ export default function EventScroll({query, id} : {query? : string, id? : string
         }
     }
 
+    const recarregar = () => setReloadKey((k) => k + 1);
+
     return(
         <div>
-            <button onClick={() => setModal(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
-                Criar evento
-            </button>
+            {canCreate && (
+                <button onClick={() => setCreating(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
+                    Criar evento
+                </button>
+            )}
             <div className={`flex-row gap-4 flex-wrap grid ${id ? 'grid-cols-2' : 'grid-cols-3'} `} >
-                {events.map((event,index) => {
-                    return(
-                        <EventCard event={event} key={index}/>
-                    )
-                })}
-                {modal && (
-                    <EditEventModal
-                        setModal={setModal}
+                {events.map((event) => (
+                    <EventCard
+                        key={event.id}
+                        event={event}
+                        onEdit={leaderProjects.some((p) => p.id === event.projetoId) ? () => setEditing(event) : undefined}
                     />
-                )}
+                ))}
                 <ObserverTarget onIntersect={loadMoreEvents}/>
             </div>
+            {creating && (
+                <EditEventModal setModal={setCreating} projetoId={id} onSaved={recarregar} />
+            )}
+            {editing && (
+                <EditEventModal
+                    setModal={(open) => { if (!open) setEditing(null); }}
+                    currentEvent={editing}
+                    onSaved={recarregar}
+                />
+            )}
         </div>
     )
 }

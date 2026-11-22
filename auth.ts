@@ -35,7 +35,8 @@ export const {handlers, auth, signIn, signOut} = NextAuth({
                     if(!user) return null;
 
                     const passwordMatch = await bcryptjs.compare(password, user.senha);
-                    if(passwordMatch) return user;
+                    // Só o necessário vai para a sessão (nunca o hash da senha)
+                    if(passwordMatch) return { id: user.id, name: user.nome, email: user.email };
                 }
 
                 return null;

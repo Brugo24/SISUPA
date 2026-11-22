@@ -6,7 +6,7 @@ export default async function Apresentação({params} : {params: Promise<{id : s
     const projeto = await fetchProjetoPorId(id);
     return(
         <div className="p-4 rounded-xl">
-            <article className="prose prose-slate max-w-none">
+            <article className="prose dark:prose-invert prose-slate max-w-none">
                 <ReactMarkdown>{projeto?.descricao}</ReactMarkdown>
             </article>
     </div>

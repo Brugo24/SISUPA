@@ -12,9 +12,9 @@ export default function SetPasswordForm({ token, email }: { token: string; email
   return (
     <div className="space-y-6">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Crie sua senha</h1>
-        <p className="text-sm text-gray-500">
-          Defina uma senha para <strong className="text-gray-900">{email}</strong>.
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Crie sua senha</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Defina uma senha para <strong className="text-gray-900 dark:text-gray-100">{email}</strong>.
         </p>
       </div>
 
@@ -33,11 +33,11 @@ export default function SetPasswordForm({ token, email }: { token: string; email
           { id: 'confirmPassword', label: 'Confirmar senha', placeholder: 'Repita a senha' },
         ].map((field) => (
           <div key={field.id}>
-            <label htmlFor={field.id} className="mb-1.5 block text-sm font-semibold text-gray-700">
+            <label htmlFor={field.id} className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
               {field.label}
             </label>
             <div className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 dark:text-gray-500">
                 <KeyRound className="h-5 w-5" />
               </div>
               <input
@@ -48,7 +48,7 @@ export default function SetPasswordForm({ token, email }: { token: string; email
                 minLength={6}
                 autoComplete="new-password"
                 placeholder={field.placeholder}
-                className="w-full rounded-xl border border-gray-300 py-3 pr-4 pl-10 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-50"
+                className="w-full rounded-xl border border-gray-300 dark:border-gray-700 py-3 pr-4 pl-10 text-sm text-gray-900 dark:text-gray-100 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900 disabled:opacity-50"
                 readOnly={isPending}
               />
             </div>

@@ -32,7 +32,7 @@ export default function EventModal({
       onClick={() => setModal(false)}
     >
       <div
-        className="w-2/3 max-h-[98%] rounded-md bg-gray-100 flex flex-col overflow-hidden"
+        className="w-2/3 max-h-[98%] rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-6 overflow-y-auto flex-1">
@@ -44,7 +44,7 @@ export default function EventModal({
 
           {/* Dados do Projeto e Horários */}
           <div className="flex flex-row flex-1 my-4 items-center">
-            <div className="rounded-full border-2 border-gray-400 w-20 h-20 overflow-hidden relative shrink-0">
+            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-20 h-20 overflow-hidden relative shrink-0">
               <Image
                 className="object-cover"
                 src={
@@ -59,32 +59,32 @@ export default function EventModal({
             </div>
 
             <div className="flex flex-col ml-5">
-              <h2 className="text-2xl font-bold text-gray-900">{event?.projeto.nome}</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{event?.projeto.nome}</h2>
               
-              <div className="flex flex-row items-center text-sm text-gray-700 mt-1">
-                <MapPinIcon className="w-4 h-4 mr-2 text-gray-500" />
+              <div className="flex flex-row items-center text-sm text-gray-700 dark:text-gray-300 mt-1">
+                <MapPinIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
                 <p>{event?.local}</p>
               </div>
 
-              <div className="flex flex-row items-center text-sm text-gray-700 mt-1">
-                <CalendarDaysIcon className="w-4 h-4 mr-2 text-gray-500" />
+              <div className="flex flex-row items-center text-sm text-gray-700 dark:text-gray-300 mt-1">
+                <CalendarDaysIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
                 <p className="capitalize">
                   {diaDaSemana},{' '}
-                  {event?.data ? new Date(event.data).toLocaleDateString('pt-BR') : ''}
+                  {event?.data ? new Date(event.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : ''}
                 </p>
               </div>
 
-              <div className="flex flex-row items-center text-sm text-gray-700 mt-1">
-                <ClockIcon className="w-4 h-4 mr-2 text-gray-500" />
+              <div className="flex flex-row items-center text-sm text-gray-700 dark:text-gray-300 mt-1">
+                <ClockIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
                 <p>{horario}</p>
               </div>
             </div>
           </div>
 
           {/* Descrição em texto simples (sem Markdown) */}
-          <div className="mt-4 border-t border-gray-200 pt-4">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">{event?.nome}</h2>
-            <p className="text-lg leading-relaxed text-gray-800 whitespace-pre-line">
+          <div className="mt-4 border-t border-gray-200 dark:border-gray-800 pt-4">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{event?.nome}</h2>
+            <p className="text-lg leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-line">
               {event?.descricao}
             </p>
           </div>

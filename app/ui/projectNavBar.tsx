@@ -11,6 +11,7 @@ export default function ProjectNavBar({id} : {id: string}){
         {nome: 'Publicações', href: `/projetos/${id}/posts`},
         {nome: 'Eventos', href: `/projetos/${id}/events`},
         {nome: 'Mídia', href: `/projetos/${id}/media`},
+        {nome: 'Membros', href: `/projetos/${id}/members`},
     ]
 
     
@@ -18,7 +19,7 @@ export default function ProjectNavBar({id} : {id: string}){
         <div className="flex flex-row mt-5">
             {navlinks.map((link) => {
                 return(
-                    <Link href={link.href} key={link.nome} className={clsx(' text-20px m-2 p-2 rounded-2xl',{'bg-blue-400' : pathname === link.href, 'bg-gray-300' : pathname != link.href})}>{link.nome}</Link>
+                    <Link href={link.href} key={link.nome} className={clsx(' text-20px m-2 p-2 rounded-2xl',{'bg-blue-400' : pathname === link.href, 'bg-gray-300 dark:bg-gray-700' : pathname != link.href})}>{link.nome}</Link>
                 )
             })}
         </div>

@@ -1,0 +1,208 @@
+'use server';
+
+import { z } from "zod";
+import { prisma } from "./prisma";
+import { PermissionError, requireLeader } from "./permissions";
+
+// Estado devolvido pelas actions dos modais (usado com useActionState)
+export type FormState = { ok?: boolean; error?: string };
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB por imagem
+const MAX_IMAGES = 10;
+
+// URLs que aceitamos manter de uma imagem já existente
+function isAllowedImageUrl(url: unknown): url is string {
+  return (
+    typeof url === 'string' &&
+    (url.startsWith('https://') || url.startsWith('http://') || url.startsWith('data:image/') || url.startsWith('/'))
+  );
+}
+
+// Junta as imagens que o usuário manteve (campo `<name>__existentes`, JSON)
+// com os arquivos novos enviados no campo `<name>`. Os arquivos viram data URLs.
+async function collectImages(formData: FormData, name: string): Promise<string[]> {
+  let kept: string[] = [];
+  try {
+    const parsed = JSON.parse((formData.get(`${name}__existentes`) as string) || '[]');
+    if (Array.isArray(parsed)) kept = parsed.filter(isAllowedImageUrl);
+  } catch {}
+
+  const files = formData
+    .getAll(name)
+    .filter((f): f is File => f instanceof File && f.size > 0);
+
+  const uploaded: string[] = [];
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) throw new FormError('Envie apenas arquivos de imagem.');
+    if (file.size > MAX_IMAGE_BYTES) throw new FormError('Cada imagem pode ter no máximo 4 MB.');
+    const base64 = Buffer.from(await file.arrayBuffer()).toString('base64');
+    uploaded.push(`data:${file.type};base64,${base64}`);
+  }
+
+  const all = [...kept, ...uploaded];
+  if (all.length > MAX_IMAGES) throw new FormError(`Envie no máximo ${MAX_IMAGES} imagens.`);
+  return all;
+}
+
+// Datas/horários são guardados em UTC com o "horário de parede" digitado
+// (a exibição usa timeZone: 'UTC'), assim o valor não muda conforme o fuso do servidor.
+const dateField = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida.');
+const timeField = z.string().regex(/^\d{2}:\d{2}$/, 'Horário inválido.');
+const utcDate = (date: string, time = '00:00') => new Date(`${date}T${time}:00Z`);
+
+class FormError extends Error {}
+
+function text(formData: FormData, key: string) {
+  const value = formData.get(key);
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+// Converte erros conhecidos em mensagem para o usuário
+function toFormState(error: unknown): FormState {
+  if (error instanceof PermissionError || error instanceof FormError) {
+    return { error: error.message };
+  }
+  console.error(error);
+  return { error: 'Ocorreu um erro ao salvar. Tente novamente.' };
+}
+
+function firstIssue(error: z.ZodError) {
+  return { error: error.issues[0]?.message ?? 'Dados inválidos.' };
+}
+
+// ---------------------------------------------------------------------------
+// Publicações
+// ---------------------------------------------------------------------------
+
+const postSchema = z.object({
+  titulo: z.string().min(1, 'Informe o título.').max(200, 'Título muito longo.'),
+  corpo: z.string().min(1, 'Escreva o corpo da publicação.'),
+  status: z.enum(['PUBLICADO', 'RASCUNHO', 'ARQUIVADO']),
+});
+
+export async function salvarPostAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = postSchema.safeParse({
+    titulo: text(formData, 'titulo'),
+    corpo: text(formData, 'corpo'),
+    status: text(formData, 'status') || 'PUBLICADO',
+  });
+  if (!parsed.success) return firstIssue(parsed.error);
+
+  try {
+    const id = text(formData, 'id');
+    const imagens = await collectImages(formData, 'imagens');
+    const data = { ...parsed.data, imagens: imagens.length ? JSON.stringify(imagens) : null };
+
+    if (id) {
+      const post = await prisma.post.findUnique({ where: { id }, select: { projetoId: true } });
+      if (!post) return { error: 'Publicação não encontrada.' };
+      await requireLeader(post.projetoId);
+      await prisma.post.update({ where: { id }, data });
+    } else {
+      const projetoId = text(formData, 'projetoId');
+      await requireLeader(projetoId);
+      await prisma.post.create({ data: { ...data, projetoId } });
+    }
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Eventos
+// ---------------------------------------------------------------------------
+
+const eventoSchema = z.object({
+  nome: z.string().min(1, 'Informe o nome do evento.').max(200, 'Nome muito longo.'),
+  descricao: z.string().min(1, 'Informe a descrição.'),
+  local: z.string().min(1, 'Informe o local.'),
+  data: dateField,
+  horario: timeField,
+});
+
+export async function salvarEventoAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = eventoSchema.safeParse({
+    nome: text(formData, 'nome'),
+    descricao: text(formData, 'descricao'),
+    local: text(formData, 'local'),
+    data: text(formData, 'data'),
+    horario: text(formData, 'horario'),
+  });
+  if (!parsed.success) return firstIssue(parsed.error);
+  const { data: dia, horario, ...rest } = parsed.data;
+
+  try {
+    const id = text(formData, 'id');
+    const [banner] = await collectImages(formData, 'banner');
+    const data = {
+      ...rest,
+      data: utcDate(dia),
+      horario: utcDate(dia, horario),
+      banner: banner ?? null,
+    };
+
+    if (id) {
+      const evento = await prisma.evento.findUnique({ where: { id }, select: { projetoId: true } });
+      if (!evento) return { error: 'Evento não encontrado.' };
+      await requireLeader(evento.projetoId);
+      await prisma.evento.update({ where: { id }, data });
+    } else {
+      const projetoId = text(formData, 'projetoId');
+      await requireLeader(projetoId);
+      await prisma.evento.create({ data: { ...data, projetoId } });
+    }
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Processos seletivos
+// ---------------------------------------------------------------------------
+
+const processoSchema = z.object({
+  titulo: z.string().min(1, 'Informe o título.').max(200, 'Título muito longo.'),
+  descricao: z.string().min(1, 'Informe a descrição.'),
+  inscricao: z.string().url('Informe um link de inscrição válido (começando com https://).'),
+  dataLimite: dateField,
+});
+
+export async function salvarProcessoSeletivoAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = processoSchema.safeParse({
+    titulo: text(formData, 'titulo'),
+    descricao: text(formData, 'descricao'),
+    inscricao: text(formData, 'inscricao'),
+    dataLimite: text(formData, 'dataLimite'),
+  });
+  if (!parsed.success) return firstIssue(parsed.error);
+
+  try {
+    const id = text(formData, 'id');
+    const [imagem] = await collectImages(formData, 'imagem');
+    const data = {
+      ...parsed.data,
+      dataLimite: utcDate(parsed.data.dataLimite),
+      imagem: imagem ?? null,
+    };
+
+    if (id) {
+      const processo = await prisma.processoSeletivo.findUnique({ where: { id }, select: { projetoId: true } });
+      if (!processo) return { error: 'Processo seletivo não encontrado.' };
+      await requireLeader(processo.projetoId);
+      await prisma.processoSeletivo.update({ where: { id }, data });
+    } else {
+      const projetoId = text(formData, 'projetoId');
+      await requireLeader(projetoId);
+      await prisma.processoSeletivo.create({ data: { ...data, projetoId } });
+    }
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}

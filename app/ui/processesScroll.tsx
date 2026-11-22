@@ -5,28 +5,27 @@ import { FetchInitialSelectionProcesses, FetchSelectionProcesses } from "../lib/
 import { useEffect, useState } from "react";
 import ObserverTarget from "./observer";
 import EditSelectionProcessModal from "./editSelectionProcessModal";
+import { useLeaderProjects } from "./PermissionsProvider";
 
 export default function ProcessesScroll({query} : {query : string}) {
 
-    const [modal, setModal] = useState<boolean>(false);
-    const[processes,setProcesses] = useState<ProcessWithProject[]>([]);
-    const[lastId, setLastId] = useState<string>();
+    const leaderProjects = useLeaderProjects();
+
+    const [creating, setCreating] = useState(false);
+    const [editing, setEditing] = useState<ProcessWithProject | null>(null);
+    const [reloadKey, setReloadKey] = useState(0);
+    const [processes,setProcesses] = useState<ProcessWithProject[]>([]);
+    const [lastId, setLastId] = useState<string>();
 
     useEffect(() => {
         async function loadInitialProcesses() {
-            setProcesses([]);
-            setLastId(undefined);
-
             const initialProcesses = await FetchInitialSelectionProcesses(query);
             setProcesses(initialProcesses);
-
-            if(initialProcesses.length > 0){
-                setLastId(initialProcesses[initialProcesses.length - 1].id);
-            }
+            setLastId(initialProcesses.length > 0 ? initialProcesses[initialProcesses.length - 1].id : undefined);
         }
 
         loadInitialProcesses();
-    },[query])
+    },[query, reloadKey])
 
     async function carregarProjetos() {
         if(!lastId) return;
@@ -38,24 +37,36 @@ export default function ProcessesScroll({query} : {query : string}) {
         }
     }
 
+    const recarregar = () => setReloadKey((k) => k + 1);
+
     return(
         <div>
-            <button onClick={() => setModal(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
-                Abrir processo seletivo
-            </button>
+            {leaderProjects.length > 0 && (
+                <button onClick={() => setCreating(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
+                    Abrir processo seletivo
+                </button>
+            )}
             <div className="mt-6 flex flex-1 flex-row flex-wrap">
-            {processes && processes.map((process,index) => {
-                return (<div className="m-2" key={index}>
-                    <SelectionProcessCard process={process}/>
-                </div>)
-            })}
-            {modal && (
+                {processes.map((process) => (
+                    <div className="m-2" key={process.id}>
+                        <SelectionProcessCard
+                            process={process}
+                            onEdit={leaderProjects.some((p) => p.id === process.projetoId) ? () => setEditing(process) : undefined}
+                        />
+                    </div>
+                ))}
+                <ObserverTarget onIntersect={carregarProjetos}/>
+            </div>
+            {creating && (
+                <EditSelectionProcessModal setModal={setCreating} onSaved={recarregar} />
+            )}
+            {editing && (
                 <EditSelectionProcessModal
-                    setModal={setModal}
+                    setModal={(open) => { if (!open) setEditing(null); }}
+                    currentProcess={editing}
+                    onSaved={recarregar}
                 />
             )}
-            <ObserverTarget onIntersect={carregarProjetos}/>
-        </div>
         </div>
     )
 }

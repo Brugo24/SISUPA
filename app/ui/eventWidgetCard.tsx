@@ -23,8 +23,8 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
 
     return(
         <div>
-            <button className="flex flex-row border border-gray-400 rounded-md w-full shadow-md hover: cursor-pointer" onClick={() => setModal(true)}>
-                <div className="rounded-full w-fit border-2 border-gray-400 overflow-hidden ml-2 my-auto">
+            <button className="flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover: cursor-pointer" onClick={() => setModal(true)}>
+                <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
                         className="object-cover"
                         src={event.projeto.foto || `https://ui-avatars.com/api/?name=${event.projeto.nome}&background=0D8ABC&color=fff&size=128`}
@@ -38,7 +38,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                     <p className="text-left text-md font-bold line-clamp-1">{event.nome}</p>
                     <div className="flex flex-row">
                         <CalendarDaysIcon className="w-4 mr-2"/>
-                        <p>{diaDaSemana} {event.data.toLocaleDateString('pt-BR')}</p>
+                        <p>{diaDaSemana} {event.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
                     </div>
                     <div className="flex flex-row">
                         <ClockIcon className="w-4 mr-2"/>

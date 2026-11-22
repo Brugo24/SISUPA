@@ -8,6 +8,7 @@ interface Props {
   name: string;
   multiple?: boolean;
   defaultImage?: string | null;
+  defaultImages?: string[];
 }
 
 interface ImageItem {
@@ -16,12 +17,11 @@ interface ImageItem {
   url: string;
 }
 
-export default function ImageDropzone({ name, multiple = false, defaultImage }: Props) {
+export default function ImageDropzone({ name, multiple = false, defaultImage, defaultImages }: Props) {
+  // Imagens já salvas (ao editar) entram na lista sem `file`
   const [images, setImages] = useState<ImageItem[]>(() => {
-    if (defaultImage) {
-      return [{ id: 'default', url: defaultImage }];
-    }
-    return [];
+    const iniciais = defaultImages ?? (defaultImage ? [defaultImage] : []);
+    return iniciais.map((url, i) => ({ id: `existente-${i}`, url }));
   });
   const [isDragging, setIsDragging] = useState(false);
   const [tempImageForCrop, setTempImageForCrop] = useState<string | null>(null);
@@ -38,16 +38,23 @@ export default function ImageDropzone({ name, multiple = false, defaultImage }: 
   };
 
   const processarSelecao = (files: FileList | File[]) => {
-    const file = Array.from(files).find((f) => f.type.startsWith('image/'));
-    if (!file) return;
+    const imagens = Array.from(files).filter((f) => f.type.startsWith('image/'));
+    if (imagens.length === 0) return;
 
     if (!multiple) {
       // Abre o modal de corte se for imagem única (banner)
-      const objectUrl = URL.createObjectURL(file);
+      const objectUrl = URL.createObjectURL(imagens[0]);
       setTempImageForCrop(objectUrl);
     } else {
-      // Adiciona direto se for múltiplas fotos
-      adicionarImagemCortada(file, URL.createObjectURL(file));
+      // Adiciona direto todas as fotos selecionadas
+      const novos: ImageItem[] = imagens.map((file) => ({
+        id: Math.random().toString(36).substring(2, 9),
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      const listaAtualizada = [...images, ...novos];
+      setImages(listaAtualizada);
+      atualizarInputNativo(listaAtualizada);
     }
   };
 
@@ -105,6 +112,13 @@ export default function ImageDropzone({ name, multiple = false, defaultImage }: 
         />
       )}
 
+      {/* Imagens existentes que o usuário manteve (o servidor junta com os arquivos novos) */}
+      <input
+        type="hidden"
+        name={`${name}__existentes`}
+        value={JSON.stringify(images.filter((img) => !img.file).map((img) => img.url))}
+      />
+
       <input
         ref={fileInputRef}
         type="file"
@@ -123,18 +137,18 @@ export default function ImageDropzone({ name, multiple = false, defaultImage }: 
           onDrop={handleDrop}
           className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition p-4 text-center ${
             isDragging
-              ? 'border-blue-500 bg-blue-50/80 scale-[0.99]'
-              : 'border-gray-300 hover:border-blue-400 hover:bg-gray-50/50'
+              ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/60 scale-[0.99]'
+              : 'border-gray-300 dark:border-gray-700 hover:border-blue-400 hover:bg-gray-50/50 dark:hover:bg-gray-800/50'
           }`}
         >
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-full mb-1.5">
+          <div className="p-2 bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 rounded-full mb-1.5">
             <UploadCloud className="h-5 w-5" />
           </div>
-          <p className="text-sm font-semibold text-gray-700">
+          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
             {multiple ? 'Arraste e solte fotos aqui' : 'Arraste a imagem para o banner'}
           </p>
-          <p className="text-xs text-gray-500 mt-0.5">
-            ou <span className="text-blue-600 underline font-medium">clique para buscar</span>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            ou <span className="text-blue-600 dark:text-blue-400 underline font-medium">clique para buscar</span>
           </p>
         </div>
       )}
@@ -145,7 +159,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage }: 
           {images.map((img) => (
             <div
               key={img.id}
-              className={`relative rounded-xl border border-gray-200 shadow-sm bg-gray-100 overflow-hidden ${
+              className={`relative rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm bg-gray-100 dark:bg-gray-800 overflow-hidden ${
                 multiple ? 'h-20 w-20' : 'h-40 w-full'
               }`}
             >

@@ -36,7 +36,7 @@ export default function MarkdownEditor({ name, defaultValue = '', placeholder }:
   };
 
   return (
-    <div data-color-mode="light" className="w-full">
+    <div className="w-full">
       {/* 🚀 O segredo para funcionar com Server Actions:
           Mantém o valor do Markdown sincronizado com este input invisível */}
       <input type="hidden" name={name} value={value} />
@@ -44,7 +44,7 @@ export default function MarkdownEditor({ name, defaultValue = '', placeholder }:
       <div 
         onPaste={handlePasteOrDrop}
         onDrop={handlePasteOrDrop}
-        className="rounded-xl overflow-hidden border border-gray-300 focus-within:ring-2 focus-within:ring-blue-200"
+        className="rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700 focus-within:ring-2 focus-within:ring-blue-200"
       >
         <MDEditor
           value={value}

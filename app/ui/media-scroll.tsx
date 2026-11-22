@@ -50,7 +50,7 @@ export default function MediaScroll({id} : {id : string}){
                     const images = imageObj.imagens ? JSON.parse(imageObj.imagens) as string[] : []
                     return images.map((image, index) => {
                         return(
-                            <button className="overflow-hidden aspect-square relative rounded-lg border border-gray-500 hover:cursor-pointer" key={index} onClick={() => abrirModal(imageObj.id,index)}>
+                            <button className="overflow-hidden aspect-square relative rounded-lg border border-gray-500 dark:border-gray-700 hover:cursor-pointer" key={index} onClick={() => abrirModal(imageObj.id,index)}>
                                 <Image 
                                 className="object-cover"
                                 src={image || "https://placehold.co/100x100?text=?"}

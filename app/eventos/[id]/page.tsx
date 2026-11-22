@@ -27,7 +27,7 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
             <div className="p-4 w-2/3">
                 <BannerModalButton image={bannerImg} isBanner={true}/>
                 <div className="flex flex-row flex-1 my-2">
-                    <div className="rounded-full border-2 border-gray-400 w-25 h-25 overflow-hidden">
+                    <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-25 h-25 overflow-hidden">
                         <Image 
                         className="object-cover"
                         src={event?.projeto.foto || `https://ui-avatars.com/api/?name=${event?.projeto.nome}&background=0D8ABC&color=fff&size=128`}
@@ -45,7 +45,7 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
                         </div>
                         <div className="flex flex-row">
                             <CalendarDaysIcon className="w-4 mr-2"/>
-                            <p>{diaDaSemana} {event?.data.toLocaleDateString('pt-BR')}</p>
+                            <p>{diaDaSemana} {event?.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
                         </div>
                         <div className="flex flex-row">
                             <ClockIcon className="w-4 mr-2"/>
@@ -53,7 +53,7 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
                         </div>
                     </div>
                 </div>
-                <article className="prose max-w-none text-lg leading-relaxed mt-5">
+                <article className="prose dark:prose-invert max-w-none text-lg leading-relaxed mt-5">
                 <h2 className="text-2xl font-bold">{event?.nome}</h2>
                 <ReactMarkdown
                 components={{

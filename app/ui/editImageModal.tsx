@@ -130,15 +130,15 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-gray-900 shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Topo do Modal */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4">
           <div className="flex items-center gap-2">
-            <Move className="h-5 w-5 text-blue-600" />
-            <h3 className="text-lg font-bold text-gray-900">Ajustar Enquadramento do Banner</h3>
+            <Move className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Ajustar Enquadramento do Banner</h3>
           </div>
-          <button onClick={onCancel} className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100">
+          <button onClick={onCancel} className="rounded-lg p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -191,11 +191,11 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
         </div>
 
         {/* Rodapé */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 bg-gray-50">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl px-5 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-200 transition"
+            className="rounded-xl px-5 py-2.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
           >
             Cancelar
           </button>

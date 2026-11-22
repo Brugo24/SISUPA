@@ -2,8 +2,16 @@
 import { Projeto } from "@/prisma/lib/generated/prisma-client/client";
 import { PostComProjeto, ImagemMedia, EventoComProjeto, ProcessWithProject} from "./definitions";
 import { prisma } from "./prisma";
+import { getLeaderProjects } from "./permissions";
+
+// Posts publicados aparecem para todos; rascunhos e arquivados só para o líder do projeto
+async function filtroVisibilidadePosts() {
+    const lideres = (await getLeaderProjects()).map((p) => p.id);
+    return { OR: [{ status: 'PUBLICADO' }, { projetoId: { in: lideres } }] };
+}
 
 export async function fetchPosts(idAtual : string, id?: string) {
+    const visibilidade = await filtroVisibilidadePosts();
     const data : PostComProjeto[] = await prisma.post.findMany({
         take: 5,
         skip: 1,
@@ -22,7 +30,8 @@ export async function fetchPosts(idAtual : string, id?: string) {
             postadoEm:"desc"
         },
         where:{
-            projetoId: id
+            projetoId: id,
+            ...visibilidade,
         }
     });
 
@@ -30,6 +39,7 @@ export async function fetchPosts(idAtual : string, id?: string) {
 }
 
 export async function fetchPostsIniciais(id?: string) {
+    const visibilidade = await filtroVisibilidadePosts();
     const data : PostComProjeto[] = await prisma.post.findMany({
         take: 5,
         include:{
@@ -44,7 +54,8 @@ export async function fetchPostsIniciais(id?: string) {
             postadoEm: "desc"
         },
         where:{
-            projetoId: id
+            projetoId: id,
+            ...visibilidade,
         }
     });
 
@@ -124,7 +135,7 @@ export async function fetchPostsIniciaisPorProjeto(id: string) {
 export async function fetchPostsporProjeto(idProjeto: string, idAtual: string) {
     const data : PostComProjeto[] = await prisma.post.findMany({
         where:{
-            projetoId: idProjeto
+            projetoId: idProjeto,
         },
         include:{
             projeto:{
@@ -154,7 +165,8 @@ export async function fetchImagensIniciaisPorProjeto(idProjeto : string) {
             imagens:{
                 not: null
             },
-            projetoId: idProjeto
+            projetoId: idProjeto,
+            status: 'PUBLICADO',
         },
         select:{
             imagens: true,
@@ -176,7 +188,8 @@ export async function fetchImagensPorProjeto(idProjeto : string, idAtual : strin
             imagens:{
                 not: null
             },
-            projetoId: idProjeto
+            projetoId: idProjeto,
+            status: 'PUBLICADO',
         },
         select:{
             imagens: true,
@@ -231,7 +244,7 @@ export async function fetchInitialEvents(query?: string, id?: string) {
                     }
                 }
             ],
-            projetoId: id
+            projetoId: id,
         },
         orderBy:{
             data: "asc"
@@ -270,7 +283,7 @@ export async function fetchEvents(lastID: string, query?: string, id?: string) {
                     }
                 }
             ],
-            projetoId: id
+            projetoId: id,
         },
         orderBy:{
             data: "asc"

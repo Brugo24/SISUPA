@@ -1,2 +1,35 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/*
+  Modo escuro:
+  - <html class="dark">  -> escuro (escolhido pelo usuário)
+  - <html class="light"> -> claro (escolhido pelo usuário)
+  - sem classe           -> segue o tema do navegador/sistema
+*/
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root.light {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  }
+}

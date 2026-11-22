@@ -12,7 +12,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
     return(
         <div className="flex flex-row p-5">
             <div className="w-2/3">
-                <div className="overflow-hidden relative top-0 h-40 rounded-2xl border border-gray-300">
+                <div className="overflow-hidden relative top-0 h-40 rounded-2xl border border-gray-300 dark:border-gray-700">
                     <Image
                     className="object-cover" 
                     src={projeto?.banner || '/placeholder/placeholder_banner.jpg'}
@@ -21,7 +21,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                     fill
                     />
                 </div>
-                <div className="rounded-full border-2 border-gray-400 w-fit overflow-hidden -mt-26 relative z-10 ml-15">
+                <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden -mt-26 relative z-10 ml-15">
                     <Image 
                     className="object-cover"
                     src={projeto?.foto || `https://ui-avatars.com/api/?name=${projeto?.nome}&background=0D8ABC&color=fff&size=128`}
@@ -34,7 +34,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                 <h2 className="text-2xl font-bold ml-5 mt-8">{projeto?.nome}</h2>
                 <p className="ml-5 mt-2">{projeto?.descricaoCurta}</p>
                 <ProjectNavBar id={id}/>
-                <div className="border-b border-gray-500 mt-1"></div>
+                <div className="border-b border-gray-500 dark:border-gray-700 mt-1"></div>
                 {children}
             </div>
             <div className=" flex flex-col ml-3 w-1/3 h-fit">
