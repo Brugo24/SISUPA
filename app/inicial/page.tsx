@@ -5,7 +5,7 @@ import ProcessesWidget from "../ui/processesWidget";
 
 export default function Home() {
   return (
-    <main className="flex flex-row p-8">
+    <main className="flex flex-row p-5">
       <div className=" flex flex-col p-3 w-2/3 h-fit">
           {/*Componente dos posts*/}
           <PostScroll />

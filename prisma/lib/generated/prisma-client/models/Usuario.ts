@@ -181,7 +181,7 @@ export type UsuarioGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type UsuarioGroupByOutputType = {
   id: string
-  RA: number
+  RA: number | null
   nome: string
   email: string
   senha: string
@@ -212,7 +212,7 @@ export type UsuarioWhereInput = {
   OR?: Prisma.UsuarioWhereInput[]
   NOT?: Prisma.UsuarioWhereInput | Prisma.UsuarioWhereInput[]
   id?: Prisma.StringFilter<"Usuario"> | string
-  RA?: Prisma.IntFilter<"Usuario"> | number
+  RA?: Prisma.IntNullableFilter<"Usuario"> | number | null
   nome?: Prisma.StringFilter<"Usuario"> | string
   email?: Prisma.StringFilter<"Usuario"> | string
   senha?: Prisma.StringFilter<"Usuario"> | string
@@ -221,7 +221,7 @@ export type UsuarioWhereInput = {
 
 export type UsuarioOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  RA?: Prisma.SortOrder
+  RA?: Prisma.SortOrderInput | Prisma.SortOrder
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
@@ -242,7 +242,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
 
 export type UsuarioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  RA?: Prisma.SortOrder
+  RA?: Prisma.SortOrderInput | Prisma.SortOrder
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
@@ -258,7 +258,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   OR?: Prisma.UsuarioScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UsuarioScalarWhereWithAggregatesInput | Prisma.UsuarioScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
-  RA?: Prisma.IntWithAggregatesFilter<"Usuario"> | number
+  RA?: Prisma.IntNullableWithAggregatesFilter<"Usuario"> | number | null
   nome?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   email?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   senha?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
@@ -266,7 +266,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
 
 export type UsuarioCreateInput = {
   id?: string
-  RA: number
+  RA?: number | null
   nome: string
   email: string
   senha: string
@@ -275,7 +275,7 @@ export type UsuarioCreateInput = {
 
 export type UsuarioUncheckedCreateInput = {
   id?: string
-  RA: number
+  RA?: number | null
   nome: string
   email: string
   senha: string
@@ -284,7 +284,7 @@ export type UsuarioUncheckedCreateInput = {
 
 export type UsuarioUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -293,7 +293,7 @@ export type UsuarioUpdateInput = {
 
 export type UsuarioUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -302,7 +302,7 @@ export type UsuarioUncheckedUpdateInput = {
 
 export type UsuarioCreateManyInput = {
   id?: string
-  RA: number
+  RA?: number | null
   nome: string
   email: string
   senha: string
@@ -310,7 +310,7 @@ export type UsuarioCreateManyInput = {
 
 export type UsuarioUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -318,7 +318,7 @@ export type UsuarioUpdateManyMutationInput = {
 
 export type UsuarioUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -361,8 +361,8 @@ export type UsuarioScalarRelationFilter = {
   isNot?: Prisma.UsuarioWhereInput
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
@@ -385,7 +385,7 @@ export type UsuarioUpdateOneRequiredWithoutMembrosNestedInput = {
 
 export type UsuarioCreateWithoutMembrosInput = {
   id?: string
-  RA: number
+  RA?: number | null
   nome: string
   email: string
   senha: string
@@ -393,7 +393,7 @@ export type UsuarioCreateWithoutMembrosInput = {
 
 export type UsuarioUncheckedCreateWithoutMembrosInput = {
   id?: string
-  RA: number
+  RA?: number | null
   nome: string
   email: string
   senha: string
@@ -417,7 +417,7 @@ export type UsuarioUpdateToOneWithWhereWithoutMembrosInput = {
 
 export type UsuarioUpdateWithoutMembrosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -425,7 +425,7 @@ export type UsuarioUpdateWithoutMembrosInput = {
 
 export type UsuarioUncheckedUpdateWithoutMembrosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  RA?: Prisma.IntFieldUpdateOperationsInput | number
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
@@ -511,7 +511,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    RA: number
+    RA: number | null
     nome: string
     email: string
     senha: string

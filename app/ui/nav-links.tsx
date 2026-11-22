@@ -16,7 +16,6 @@ const links = [
     {name:'Projetos', href: '/projetos', icon: PresentationChartBarIcon},
     {name:'Eventos', href: '/eventos', icon: CalendarDaysIcon},
     {name:'Inscrições abertas', href: '/vagas', icon: ClipboardDocumentListIcon},
-    {name:'Minhas inscrições', href: '/inscricoes', icon: ClipboardDocumentCheckIcon}
 ];
 
 export default function NavLinks(){ 

@@ -19,7 +19,7 @@ export default function EditPostModal({ setModal, currentPost }: Props) {
         {/* 2. shrink-0 impede o cabeçalho de encolher ao rolar */}
         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 shrink-0">
           <h3 className="text-lg font-bold text-gray-900">
-            {currentPost ? "Editar Postagem" : "Nova Postagem"}
+            {currentPost ? "Editar Publicação" : "Nova Publicação"}
           </h3>
           <button 
             type="button"

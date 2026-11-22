@@ -37,7 +37,7 @@ export default function PostScroll({id} : {id?: string}){
     }
 
     return(
-        <div>
+        <div className="p-3 rounded-lg">
             <button onClick={() => setModal(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
                 Adicionar publicação
             </button>

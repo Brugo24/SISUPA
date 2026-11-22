@@ -47,7 +47,7 @@ model Projeto {
 
 model Usuario {
   id      String      @id @default(cuid())
-  RA      Int         @unique
+  RA      Int?        @unique // será removido futuramente
   nome    String
   email   String      @unique
   senha   String
