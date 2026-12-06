@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { prisma } from "./prisma";
 import { getBaseUrl } from "./base-url";
-import { sendNotificationEmails } from "./mail";
+import { sendNotificationEmails, type DetalheEmail } from "./mail";
 
 // Uso interno das server actions (não é 'use server', então não vira endpoint público)
 
@@ -15,13 +15,15 @@ const ROTULO: Record<TipoNotificacao, string> = {
 
 // Cria uma notificação para cada seguidor do projeto (menos quem publicou)
 // e envia um e-mail para cada um depois que a resposta já foi entregue.
-export async function notificarSeguidores({ projetoId, tipo, refId, titulo, link, autorId }: {
+export async function notificarSeguidores({ projetoId, tipo, refId, titulo, link, autorId, detalhes = [] }: {
   projetoId: string;
   tipo: TipoNotificacao;
   refId: string;
   titulo: string;
   link: string;
   autorId?: string;
+  // Só para o e-mail (data, horário, links...). Links que começam com "/" ganham o domínio do site.
+  detalhes?: DetalheEmail[];
 }) {
   try {
     const seguidores = await prisma.inscricao.findMany({
@@ -50,6 +52,10 @@ export async function notificarSeguidores({ projetoId, tipo, refId, titulo, link
           titulo,
           link: `${baseUrl}${link}`,
           linkProjeto: `${baseUrl}/projetos/${projetoId}/presentation`,
+          detalhes: detalhes.map((d) => {
+            const absoluto = (v?: string) => (v?.startsWith('/') ? `${baseUrl}${v}` : v);
+            return { ...d, valor: absoluto(d.valor)!, href: absoluto(d.href) };
+          }),
         });
       } catch (error) {
         console.error('Falha ao enviar e-mails de notificação:', error);

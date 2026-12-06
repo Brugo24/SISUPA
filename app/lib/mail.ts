@@ -35,7 +35,39 @@ export type EmailNotificacao = {
   titulo: string;      // título do post/evento/processo
   link: string;        // URL absoluta do conteúdo
   linkProjeto: string; // URL absoluta do projeto (para desativar o sino)
+  // Dados extras mostrados numa tabela (ex.: Data, Horário, Local, link de inscrição)
+  detalhes?: DetalheEmail[];
 };
+
+export type DetalheEmail = { rotulo: string; valor: string; href?: string };
+
+// Só links http(s) viram <a> (o link de inscrição é digitado pelo usuário)
+function linkSeguro(href?: string) {
+  return href && /^https?:\/\//i.test(href) ? href : undefined;
+}
+
+function detalhesHtml(detalhes: DetalheEmail[]) {
+  if (detalhes.length === 0) return '';
+  const linhas = detalhes.map((d) => {
+    const href = linkSeguro(d.href);
+    const valor = href
+      ? `<a href="${escapeHtml(href)}" style="color: #2563eb; word-break: break-all;">${escapeHtml(d.valor)}</a>`
+      : escapeHtml(d.valor);
+    return `<tr>
+            <td style="padding: 6px 12px 6px 0; color: #6b7280; font-size: 13px; white-space: nowrap; vertical-align: top;">${escapeHtml(d.rotulo)}</td>
+            <td style="padding: 6px 0; font-size: 14px;">${valor}</td>
+          </tr>`;
+  });
+  return `<table style="border-collapse: collapse; margin: 16px 0; width: 100%;">${linhas.join('')}</table>`;
+}
+
+function detalhesTexto(detalhes: DetalheEmail[]) {
+  if (detalhes.length === 0) return '';
+  return detalhes.map((d) => {
+    const href = linkSeguro(d.href);
+    return `${d.rotulo}: ${href && href !== d.valor ? `${d.valor} (${href})` : d.valor}`;
+  }).join('\n') + '\n\n';
+}
 
 // Envia um e-mail separado para cada seguidor (ninguém vê o endereço dos outros)
 export async function sendNotificationEmails(destinatarios: string[], n: EmailNotificacao) {
@@ -48,13 +80,15 @@ export async function sendNotificationEmails(destinatarios: string[], n: EmailNo
 
   const projeto = escapeHtml(n.projetoNome);
   const titulo = escapeHtml(n.titulo);
-  const text = `${n.rotulo} em ${n.projetoNome}:\n\n${n.titulo}\n\nVeja em: ${n.link}\n\n` +
+  const detalhes = n.detalhes ?? [];
+  const text = `${n.rotulo} em ${n.projetoNome}:\n\n${n.titulo}\n\n${detalhesTexto(detalhes)}Veja em: ${n.link}\n\n` +
     `Você recebe este e-mail porque ativou as notificações de ${n.projetoNome} no SISUPA. ` +
     `Para parar, desative o sino na página do projeto: ${n.linkProjeto}`;
   const html = `
       <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #111827;">
         <p style="margin-bottom: 4px; font-size: 13px; color: #2563eb; font-weight: 600;">${escapeHtml(n.rotulo)} · ${projeto}</p>
         <h2 style="margin-top: 0;">${titulo}</h2>
+        ${detalhesHtml(detalhes)}
         <p style="margin: 24px 0;">
           <a href="${n.link}" style="background: #2563eb; color: #fff; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 600;">
             Ver no SISUPA

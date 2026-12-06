@@ -56,6 +56,11 @@ const dateField = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida.');
 const timeField = z.string().regex(/^\d{2}:\d{2}$/, 'Horário inválido.');
 const utcDate = (date: string, time = '00:00') => new Date(`${date}T${time}:00Z`);
 
+// Para os e-mails de notificação (mesmo "horário de parede" mostrado no site)
+const dataExtenso = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+const hora = (d: Date) => d.toLocaleTimeString('pt-BR', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' });
+
 class FormError extends Error {}
 
 function text(formData: FormData, key: string) {
@@ -203,6 +208,11 @@ export async function salvarEventoAction(_prev: FormState, formData: FormData): 
       const novo = await prisma.evento.create({ data: { ...data, projetoId }, select: { id: true } });
       await notificarSeguidores({
         projetoId, tipo: 'evento', refId: novo.id, titulo: data.nome, link: `/eventos/${novo.id}`, autorId,
+        detalhes: [
+          { rotulo: 'Data', valor: dataExtenso(data.data) },
+          { rotulo: 'Horário', valor: hora(data.horario) },
+          { rotulo: 'Local', valor: data.local },
+        ],
       });
     }
     return { ok: true };
@@ -251,6 +261,10 @@ export async function salvarProcessoSeletivoAction(_prev: FormState, formData: F
       const novo = await prisma.processoSeletivo.create({ data: { ...data, projetoId }, select: { id: true } });
       await notificarSeguidores({
         projetoId, tipo: 'processo', refId: novo.id, titulo: data.titulo, link: '/vagas', autorId,
+        detalhes: [
+          { rotulo: 'Inscrições até', valor: dataExtenso(data.dataLimite) },
+          { rotulo: 'Link de inscrição', valor: data.inscricao, href: data.inscricao },
+        ],
       });
     }
     return { ok: true };
