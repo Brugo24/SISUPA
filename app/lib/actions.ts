@@ -8,6 +8,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { createRegisterToken, verifyRegisterToken } from "./token";
 import { sendSetPasswordEmail } from "./mail";
+import { getBaseUrl } from "./base-url";
 
 // ---------------------------------------------------------------------------
 // Autenticação
@@ -70,14 +71,6 @@ export type RegisterState = {
   message?: string;
   email?: string;
 };
-
-async function getBaseUrl() {
-  if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, '');
-  const h = await headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000';
-  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
-  return `${proto}://${host}`;
-}
 
 // Passo 1 do cadastro: usuário informa apenas o e-mail e recebe um link por e-mail
 export async function requestRegisterAction(

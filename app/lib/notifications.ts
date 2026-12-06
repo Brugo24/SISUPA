@@ -1,10 +1,20 @@
+import { after } from "next/server";
 import { prisma } from "./prisma";
+import { getBaseUrl } from "./base-url";
+import { sendNotificationEmails } from "./mail";
 
 // Uso interno das server actions (não é 'use server', então não vira endpoint público)
 
 export type TipoNotificacao = 'publicacao' | 'evento' | 'processo';
 
+const ROTULO: Record<TipoNotificacao, string> = {
+  publicacao: 'Nova publicação',
+  evento: 'Novo evento',
+  processo: 'Novo processo seletivo',
+};
+
 // Cria uma notificação para cada seguidor do projeto (menos quem publicou)
+// e envia um e-mail para cada um depois que a resposta já foi entregue.
 export async function notificarSeguidores({ projetoId, tipo, refId, titulo, link, autorId }: {
   projetoId: string;
   tipo: TipoNotificacao;
@@ -16,12 +26,34 @@ export async function notificarSeguidores({ projetoId, tipo, refId, titulo, link
   try {
     const seguidores = await prisma.inscricao.findMany({
       where: { projetoId, ...(autorId ? { usuarioId: { not: autorId } } : {}) },
-      select: { usuarioId: true },
+      select: { usuarioId: true, usuario: { select: { email: true } } },
     });
     if (seguidores.length === 0) return;
 
     await prisma.notificacao.createMany({
       data: seguidores.map(({ usuarioId }) => ({ usuarioId, projetoId, tipo, refId, titulo, link })),
+    });
+
+    // Lido agora, enquanto a requisição ainda existe
+    const baseUrl = await getBaseUrl();
+    const emails = seguidores.map((s) => s.usuario.email);
+
+    // Não atrasa quem publicou: o envio roda depois da resposta
+    after(async () => {
+      try {
+        const projeto = await prisma.projeto.findUnique({ where: { id: projetoId }, select: { nome: true } });
+        const projetoNome = projeto?.nome ?? 'um projeto';
+        await sendNotificationEmails(emails, {
+          assunto: `${ROTULO[tipo]} em ${projetoNome}: ${titulo}`,
+          rotulo: ROTULO[tipo],
+          projetoNome,
+          titulo,
+          link: `${baseUrl}${link}`,
+          linkProjeto: `${baseUrl}/projetos/${projetoId}/presentation`,
+        });
+      } catch (error) {
+        console.error('Falha ao enviar e-mails de notificação:', error);
+      }
     });
   } catch (error) {
     // A publicação já foi salva; uma falha aqui não deve virar erro para quem publicou
