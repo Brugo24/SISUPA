@@ -5,17 +5,17 @@ import ProcessesWidget from "../ui/processesWidget";
 
 export default function Home() {
   return (
-    <main className="flex flex-row p-5">
-      <div className=" flex flex-col p-3 w-2/3 h-fit">
+    <div className="flex flex-col gap-4 p-2 sm:p-5 lg:flex-row">
+      <div className="flex h-fit w-full min-w-0 flex-col sm:p-3 lg:w-2/3">
           {/*Componente dos posts*/}
           <PostScroll />
       </div>
-      <div className=" flex flex-col p-3 ml-3 w-1/3 h-fit">
+      <div className="hidden h-fit w-full flex-col p-3 lg:flex lg:w-1/3">
         {/*Componente vagas novas*/}
         <EventsWidget/>
         {/*Componente vagas se encerrando*/}
         <ProcessesWidget/>
       </div>
-    </main>
+    </div>
   );
 }

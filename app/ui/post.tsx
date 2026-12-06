@@ -23,7 +23,7 @@ export default function PostComponent({post, onEdit} : {post : PostComProjeto, o
     const statusLabel = STATUS_LABEL[post.status];
 
     return(
-        <div className="p-3 bg-white dark:bg-gray-900 rounded-2xl m-2 border-gray-500 dark:border-gray-700 border">
+        <div className="p-3 bg-white dark:bg-gray-900 rounded-2xl my-2 sm:m-2 border-gray-500 dark:border-gray-700 border">
             <div className="flex flex-row">
                 <Image
                     className="size-12 shrink-0 rounded-full object-cover border-2 border-black dark:border-gray-600"
@@ -33,8 +33,8 @@ export default function PostComponent({post, onEdit} : {post : PostComProjeto, o
                     height={48}
                     unoptimized
                 />
-                <div className="ml-6 grow">
-                    <h1 className="font-bold text-2xl">{post.titulo}</h1>
+                <div className="ml-3 sm:ml-6 grow min-w-0">
+                    <h1 className="font-bold text-xl sm:text-2xl break-words">{post.titulo}</h1>
                     <p className="text-sm">{post.projeto.nome}</p>
                 </div>
                 <div className="flex items-start gap-2">
@@ -46,8 +46,8 @@ export default function PostComponent({post, onEdit} : {post : PostComProjeto, o
                     {onEdit && <EditButton onClick={onEdit} />}
                 </div>
             </div>
-            <p className="mt-3 mx-2 whitespace-pre-line">{post.corpo}</p>
-           <div className="mt-4 w-full px-4">
+            <p className="mt-3 mx-1 sm:mx-2 whitespace-pre-line break-words">{post.corpo}</p>
+           <div className="mt-4 w-full sm:px-4">
                 <GaleriaPost postImgs={postImgs}/>
            </div>
         </div>

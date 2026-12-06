@@ -12,10 +12,10 @@ export default function SelectionProcessCard({process, onEdit} : {process: Proce
     const[modal,setModal] = useState<boolean>(false);
 
     return(
-         <div className="w-140 h-35 rounded-md overflow-hidden border-3 border-gray-400 dark:border-gray-700 flex flex-row">
-            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 mx-3 row-span-7 my-auto">
+         <div className="w-full sm:w-140 min-h-35 rounded-md overflow-hidden border-3 border-gray-400 dark:border-gray-700 flex flex-row">
+            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 mx-2 sm:mx-3 my-auto size-14 sm:size-20 shrink-0">
                 <Image 
-                className="object-cover"
+                className="size-full object-cover"
                 src={process.projeto.foto || `https://ui-avatars.com/api/?name=${process.projeto.nome}&background=0D8ABC&color=fff&size=128`}
                 alt="Foto do projeto"
                 width={80}
@@ -23,8 +23,8 @@ export default function SelectionProcessCard({process, onEdit} : {process: Proce
                 unoptimized
                 />  
             </div>
-            <div className="flex flex-col w-full">
-                <p className="font-bold text-2xl line-clamp-1">{process.titulo}</p>
+            <div className="flex flex-col w-full min-w-0 pt-1">
+                <p className="font-bold text-xl sm:text-2xl line-clamp-1">{process.titulo}</p>
                 <p className="text-xs">{process.projeto.nome}</p>
                 <div className="flex flex-row">
                     <CalendarDaysIcon className="w-4 mr-2"/>
@@ -32,8 +32,8 @@ export default function SelectionProcessCard({process, onEdit} : {process: Proce
                 </div>
                 <div className="flex flex-row">
                     <LinkIcon className="w-4 mr-2"/>
-                    <p>Link da inscrição:</p>
-                    <Link href={process.inscricao} className="underline text-blue-600 dark:text-blue-400 line-clamp-1" onClick={(e) => {e.stopPropagation()}}>{process.inscricao}</Link>
+                    <p className="shrink-0 mr-1">Inscrição:</p>
+                    <Link href={process.inscricao} className="min-w-0 truncate underline text-blue-600 dark:text-blue-400" onClick={(e) => {e.stopPropagation()}}>{process.inscricao}</Link>
                 </div>
                 <div className="mt-auto mb-2 mr-2 flex items-center justify-end gap-2">
                     {onEdit && <EditButton onClick={onEdit} />}

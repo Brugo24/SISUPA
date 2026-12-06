@@ -40,6 +40,7 @@ export type UsuarioMinAggregateOutputType = {
   nome: string | null
   email: string | null
   senha: string | null
+  curso: string | null
 }
 
 export type UsuarioMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type UsuarioMaxAggregateOutputType = {
   nome: string | null
   email: string | null
   senha: string | null
+  curso: string | null
 }
 
 export type UsuarioCountAggregateOutputType = {
@@ -56,6 +58,7 @@ export type UsuarioCountAggregateOutputType = {
   nome: number
   email: number
   senha: number
+  curso: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type UsuarioMinAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  curso?: true
 }
 
 export type UsuarioMaxAggregateInputType = {
@@ -82,6 +86,7 @@ export type UsuarioMaxAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  curso?: true
 }
 
 export type UsuarioCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type UsuarioCountAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  curso?: true
   _all?: true
 }
 
@@ -185,6 +191,7 @@ export type UsuarioGroupByOutputType = {
   nome: string
   email: string
   senha: string
+  curso: string | null
   _count: UsuarioCountAggregateOutputType | null
   _avg: UsuarioAvgAggregateOutputType | null
   _sum: UsuarioSumAggregateOutputType | null
@@ -216,7 +223,10 @@ export type UsuarioWhereInput = {
   nome?: Prisma.StringFilter<"Usuario"> | string
   email?: Prisma.StringFilter<"Usuario"> | string
   senha?: Prisma.StringFilter<"Usuario"> | string
+  curso?: Prisma.StringNullableFilter<"Usuario"> | string | null
   membros?: Prisma.MembroListRelationFilter
+  inscricoes?: Prisma.InscricaoListRelationFilter
+  notificacoes?: Prisma.NotificacaoListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -225,7 +235,10 @@ export type UsuarioOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  curso?: Prisma.SortOrderInput | Prisma.SortOrder
   membros?: Prisma.MembroOrderByRelationAggregateInput
+  inscricoes?: Prisma.InscricaoOrderByRelationAggregateInput
+  notificacoes?: Prisma.NotificacaoOrderByRelationAggregateInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -237,7 +250,10 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UsuarioWhereInput | Prisma.UsuarioWhereInput[]
   nome?: Prisma.StringFilter<"Usuario"> | string
   senha?: Prisma.StringFilter<"Usuario"> | string
+  curso?: Prisma.StringNullableFilter<"Usuario"> | string | null
   membros?: Prisma.MembroListRelationFilter
+  inscricoes?: Prisma.InscricaoListRelationFilter
+  notificacoes?: Prisma.NotificacaoListRelationFilter
 }, "id" | "RA" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -246,6 +262,7 @@ export type UsuarioOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  curso?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
   _avg?: Prisma.UsuarioAvgOrderByAggregateInput
   _max?: Prisma.UsuarioMaxOrderByAggregateInput
@@ -262,6 +279,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   email?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   senha?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
+  curso?: Prisma.StringNullableWithAggregatesFilter<"Usuario"> | string | null
 }
 
 export type UsuarioCreateInput = {
@@ -270,7 +288,10 @@ export type UsuarioCreateInput = {
   nome: string
   email: string
   senha: string
+  curso?: string | null
   membros?: Prisma.MembroCreateNestedManyWithoutUsuarioInput
+  inscricoes?: Prisma.InscricaoCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -279,7 +300,10 @@ export type UsuarioUncheckedCreateInput = {
   nome: string
   email: string
   senha: string
+  curso?: string | null
   membros?: Prisma.MembroUncheckedCreateNestedManyWithoutUsuarioInput
+  inscricoes?: Prisma.InscricaoUncheckedCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -288,7 +312,10 @@ export type UsuarioUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   membros?: Prisma.MembroUpdateManyWithoutUsuarioNestedInput
+  inscricoes?: Prisma.InscricaoUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -297,7 +324,10 @@ export type UsuarioUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   membros?: Prisma.MembroUncheckedUpdateManyWithoutUsuarioNestedInput
+  inscricoes?: Prisma.InscricaoUncheckedUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -306,6 +336,7 @@ export type UsuarioCreateManyInput = {
   nome: string
   email: string
   senha: string
+  curso?: string | null
 }
 
 export type UsuarioUpdateManyMutationInput = {
@@ -314,6 +345,7 @@ export type UsuarioUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UsuarioUncheckedUpdateManyInput = {
@@ -322,6 +354,12 @@ export type UsuarioUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UsuarioScalarRelationFilter = {
+  is?: Prisma.UsuarioWhereInput
+  isNot?: Prisma.UsuarioWhereInput
 }
 
 export type UsuarioCountOrderByAggregateInput = {
@@ -330,6 +368,7 @@ export type UsuarioCountOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  curso?: Prisma.SortOrder
 }
 
 export type UsuarioAvgOrderByAggregateInput = {
@@ -342,6 +381,7 @@ export type UsuarioMaxOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  curso?: Prisma.SortOrder
 }
 
 export type UsuarioMinOrderByAggregateInput = {
@@ -350,15 +390,39 @@ export type UsuarioMinOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  curso?: Prisma.SortOrder
 }
 
 export type UsuarioSumOrderByAggregateInput = {
   RA?: Prisma.SortOrder
 }
 
-export type UsuarioScalarRelationFilter = {
-  is?: Prisma.UsuarioWhereInput
-  isNot?: Prisma.UsuarioWhereInput
+export type UsuarioCreateNestedOneWithoutInscricoesInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutInscricoesInput, Prisma.UsuarioUncheckedCreateWithoutInscricoesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutInscricoesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutInscricoesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutInscricoesInput, Prisma.UsuarioUncheckedCreateWithoutInscricoesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutInscricoesInput
+  upsert?: Prisma.UsuarioUpsertWithoutInscricoesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutInscricoesInput, Prisma.UsuarioUpdateWithoutInscricoesInput>, Prisma.UsuarioUncheckedUpdateWithoutInscricoesInput>
+}
+
+export type UsuarioCreateNestedOneWithoutNotificacoesInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutNotificacoesInput, Prisma.UsuarioUncheckedCreateWithoutNotificacoesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutNotificacoesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutNotificacoesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutNotificacoesInput, Prisma.UsuarioUncheckedCreateWithoutNotificacoesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutNotificacoesInput
+  upsert?: Prisma.UsuarioUpsertWithoutNotificacoesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutNotificacoesInput, Prisma.UsuarioUpdateWithoutNotificacoesInput>, Prisma.UsuarioUncheckedUpdateWithoutNotificacoesInput>
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -383,12 +447,135 @@ export type UsuarioUpdateOneRequiredWithoutMembrosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutMembrosInput, Prisma.UsuarioUpdateWithoutMembrosInput>, Prisma.UsuarioUncheckedUpdateWithoutMembrosInput>
 }
 
+export type UsuarioCreateWithoutInscricoesInput = {
+  id?: string
+  RA?: number | null
+  nome: string
+  email: string
+  senha: string
+  curso?: string | null
+  membros?: Prisma.MembroCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutInscricoesInput = {
+  id?: string
+  RA?: number | null
+  nome: string
+  email: string
+  senha: string
+  curso?: string | null
+  membros?: Prisma.MembroUncheckedCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutInscricoesInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutInscricoesInput, Prisma.UsuarioUncheckedCreateWithoutInscricoesInput>
+}
+
+export type UsuarioUpsertWithoutInscricoesInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutInscricoesInput, Prisma.UsuarioUncheckedUpdateWithoutInscricoesInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutInscricoesInput, Prisma.UsuarioUncheckedCreateWithoutInscricoesInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutInscricoesInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutInscricoesInput, Prisma.UsuarioUncheckedUpdateWithoutInscricoesInput>
+}
+
+export type UsuarioUpdateWithoutInscricoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membros?: Prisma.MembroUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutInscricoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membros?: Prisma.MembroUncheckedUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutNotificacoesInput = {
+  id?: string
+  RA?: number | null
+  nome: string
+  email: string
+  senha: string
+  curso?: string | null
+  membros?: Prisma.MembroCreateNestedManyWithoutUsuarioInput
+  inscricoes?: Prisma.InscricaoCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutNotificacoesInput = {
+  id?: string
+  RA?: number | null
+  nome: string
+  email: string
+  senha: string
+  curso?: string | null
+  membros?: Prisma.MembroUncheckedCreateNestedManyWithoutUsuarioInput
+  inscricoes?: Prisma.InscricaoUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutNotificacoesInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutNotificacoesInput, Prisma.UsuarioUncheckedCreateWithoutNotificacoesInput>
+}
+
+export type UsuarioUpsertWithoutNotificacoesInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutNotificacoesInput, Prisma.UsuarioUncheckedUpdateWithoutNotificacoesInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutNotificacoesInput, Prisma.UsuarioUncheckedCreateWithoutNotificacoesInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutNotificacoesInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutNotificacoesInput, Prisma.UsuarioUncheckedUpdateWithoutNotificacoesInput>
+}
+
+export type UsuarioUpdateWithoutNotificacoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membros?: Prisma.MembroUpdateManyWithoutUsuarioNestedInput
+  inscricoes?: Prisma.InscricaoUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutNotificacoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  RA?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membros?: Prisma.MembroUncheckedUpdateManyWithoutUsuarioNestedInput
+  inscricoes?: Prisma.InscricaoUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
 export type UsuarioCreateWithoutMembrosInput = {
   id?: string
   RA?: number | null
   nome: string
   email: string
   senha: string
+  curso?: string | null
+  inscricoes?: Prisma.InscricaoCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutMembrosInput = {
@@ -397,6 +584,9 @@ export type UsuarioUncheckedCreateWithoutMembrosInput = {
   nome: string
   email: string
   senha: string
+  curso?: string | null
+  inscricoes?: Prisma.InscricaoUncheckedCreateNestedManyWithoutUsuarioInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutMembrosInput = {
@@ -421,6 +611,9 @@ export type UsuarioUpdateWithoutMembrosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inscricoes?: Prisma.InscricaoUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutMembrosInput = {
@@ -429,6 +622,9 @@ export type UsuarioUncheckedUpdateWithoutMembrosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  curso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inscricoes?: Prisma.InscricaoUncheckedUpdateManyWithoutUsuarioNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 
@@ -438,10 +634,14 @@ export type UsuarioUncheckedUpdateWithoutMembrosInput = {
 
 export type UsuarioCountOutputType = {
   membros: number
+  inscricoes: number
+  notificacoes: number
 }
 
 export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membros?: boolean | UsuarioCountOutputTypeCountMembrosArgs
+  inscricoes?: boolean | UsuarioCountOutputTypeCountInscricoesArgs
+  notificacoes?: boolean | UsuarioCountOutputTypeCountNotificacoesArgs
 }
 
 /**
@@ -461,6 +661,20 @@ export type UsuarioCountOutputTypeCountMembrosArgs<ExtArgs extends runtime.Types
   where?: Prisma.MembroWhereInput
 }
 
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountInscricoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InscricaoWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountNotificacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificacaoWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -468,7 +682,10 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   nome?: boolean
   email?: boolean
   senha?: boolean
+  curso?: boolean
   membros?: boolean | Prisma.Usuario$membrosArgs<ExtArgs>
+  inscricoes?: boolean | Prisma.Usuario$inscricoesArgs<ExtArgs>
+  notificacoes?: boolean | Prisma.Usuario$notificacoesArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -478,6 +695,7 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   email?: boolean
   senha?: boolean
+  curso?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -486,6 +704,7 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   email?: boolean
   senha?: boolean
+  curso?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectScalar = {
@@ -494,11 +713,14 @@ export type UsuarioSelectScalar = {
   nome?: boolean
   email?: boolean
   senha?: boolean
+  curso?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "RA" | "nome" | "email" | "senha", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "RA" | "nome" | "email" | "senha" | "curso", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   membros?: boolean | Prisma.Usuario$membrosArgs<ExtArgs>
+  inscricoes?: boolean | Prisma.Usuario$inscricoesArgs<ExtArgs>
+  notificacoes?: boolean | Prisma.Usuario$notificacoesArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -508,6 +730,8 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Usuario"
   objects: {
     membros: Prisma.$MembroPayload<ExtArgs>[]
+    inscricoes: Prisma.$InscricaoPayload<ExtArgs>[]
+    notificacoes: Prisma.$NotificacaoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -515,6 +739,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     nome: string
     email: string
     senha: string
+    curso: string | null
   }, ExtArgs["result"]["usuario"]>
   composites: {}
 }
@@ -910,6 +1135,8 @@ readonly fields: UsuarioFieldRefs;
 export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   membros<T extends Prisma.Usuario$membrosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$membrosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inscricoes<T extends Prisma.Usuario$inscricoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$inscricoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InscricaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificacoes<T extends Prisma.Usuario$notificacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$notificacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -944,6 +1171,7 @@ export interface UsuarioFieldRefs {
   readonly nome: Prisma.FieldRef<"Usuario", 'String'>
   readonly email: Prisma.FieldRef<"Usuario", 'String'>
   readonly senha: Prisma.FieldRef<"Usuario", 'String'>
+  readonly curso: Prisma.FieldRef<"Usuario", 'String'>
 }
     
 
@@ -1358,6 +1586,54 @@ export type Usuario$membrosArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.MembroScalarFieldEnum | Prisma.MembroScalarFieldEnum[]
+}
+
+/**
+ * Usuario.inscricoes
+ */
+export type Usuario$inscricoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inscricao
+   */
+  select?: Prisma.InscricaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inscricao
+   */
+  omit?: Prisma.InscricaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InscricaoInclude<ExtArgs> | null
+  where?: Prisma.InscricaoWhereInput
+  orderBy?: Prisma.InscricaoOrderByWithRelationInput | Prisma.InscricaoOrderByWithRelationInput[]
+  cursor?: Prisma.InscricaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InscricaoScalarFieldEnum | Prisma.InscricaoScalarFieldEnum[]
+}
+
+/**
+ * Usuario.notificacoes
+ */
+export type Usuario$notificacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notificacao
+   */
+  select?: Prisma.NotificacaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notificacao
+   */
+  omit?: Prisma.NotificacaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificacaoInclude<ExtArgs> | null
+  where?: Prisma.NotificacaoWhereInput
+  orderBy?: Prisma.NotificacaoOrderByWithRelationInput | Prisma.NotificacaoOrderByWithRelationInput[]
+  cursor?: Prisma.NotificacaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificacaoScalarFieldEnum | Prisma.NotificacaoScalarFieldEnum[]
 }
 
 /**

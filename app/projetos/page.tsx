@@ -11,7 +11,7 @@ export default async function Projetos(props: {
     const query = params?.query || '';
 
     return(
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
             <SearchBar placeholder="Pesquise seu projeto..."/>
             <ProjectScroll query={query}/>
         </div>

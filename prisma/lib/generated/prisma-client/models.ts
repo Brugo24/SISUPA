@@ -10,6 +10,9 @@
  */
 export type * from './models/Post'
 export type * from './models/Projeto'
+export type * from './models/Inscricao'
+export type * from './models/Notificacao'
+export type * from './models/PermissaoCargo'
 export type * from './models/Usuario'
 export type * from './models/Membro'
 export type * from './models/ProcessoSeletivo'

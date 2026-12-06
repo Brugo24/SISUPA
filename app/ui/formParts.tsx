@@ -1,9 +1,10 @@
 'use client';
 
-import { startTransition, useEffect, type FormEvent } from 'react';
-import { AlertCircle, Loader2 } from 'lucide-react';
-import { useLeaderProjects } from './PermissionsProvider';
+import { startTransition, useEffect, useState, useTransition, type FormEvent } from 'react';
+import { AlertCircle, Loader2, Trash2 } from 'lucide-react';
+import { useProjectsWith } from './PermissionsProvider';
 import type { FormState } from '../lib/content-actions';
+import type { Permissao } from '../lib/permission-types';
 
 export const inputClass =
   'w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 p-3 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900 outline-none';
@@ -12,10 +13,10 @@ export const labelClass = 'block text-sm font-semibold text-gray-700 dark:text-g
 
 // Campo do projeto ao criar algo:
 // - `projetoId` fixo (ex.: dentro da página do projeto) -> campo oculto
-// - líder de um projeto só -> campo oculto
-// - líder de vários -> seletor
-export function ProjectField({ projetoId }: { projetoId?: string }) {
-  const projects = useLeaderProjects();
+// - com a permissão em um projeto só -> campo oculto
+// - com a permissão em vários -> seletor
+export function ProjectField({ projetoId, permissao }: { projetoId?: string; permissao: Permissao }) {
+  const projects = useProjectsWith(permissao);
 
   if (projetoId || projects.length === 1) {
     return <input type="hidden" name="projetoId" value={projetoId ?? projects[0].id} />;
@@ -54,6 +55,39 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
       {pending && <Loader2 className="h-4 w-4 animate-spin" />}
       {pending ? 'Salvando...' : children}
     </button>
+  );
+}
+
+// Botão "Excluir" dos modais de edição: confirma, chama a action e avisa quando terminar
+export function DeleteButton({ action, confirmText, onDeleted }: {
+  action: () => Promise<FormState>;
+  confirmText: string;
+  onDeleted: () => void;
+}) {
+  const [pending, startDelete] = useTransition();
+  const [error, setError] = useState<string>();
+
+  return (
+    <div className="mr-auto flex flex-col items-start gap-1">
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => {
+          if (!confirm(confirmText)) return;
+          setError(undefined);
+          startDelete(async () => {
+            const result = await action();
+            if (result.ok) onDeleted();
+            else setError(result.error);
+          });
+        }}
+        className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:cursor-pointer transition disabled:cursor-not-allowed disabled:opacity-60 dark:text-red-400 dark:hover:bg-red-950/50"
+      >
+        {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+        {pending ? 'Excluindo...' : 'Excluir'}
+      </button>
+      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+    </div>
   );
 }
 

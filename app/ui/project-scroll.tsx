@@ -37,9 +37,9 @@ export default function ProjectScroll({query} : {query : string}) {
     }
 
     return(
-        <div className="mt-6 flex flex-1 flex-row flex-wrap">
+        <div className="mt-6 flex flex-1 flex-row flex-wrap justify-center gap-4 sm:justify-start">
             {projetos && projetos.map((projeto,index) => {
-                return (<div className="m-3" key={index}>
+                return (<div className="w-full sm:w-auto" key={index}>
                     <ProjectCard projeto={projeto}/>
                 </div>)
             })}

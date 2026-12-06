@@ -5,15 +5,16 @@ import { fetchPosts, fetchPostsIniciais } from "../lib/data";
 import ObserverTarget from "./observer";
 import PostComponent from "./post";
 import EditPostModal from "./editPostModal";
-import { useIsLeaderOf, useLeaderProjects } from "./PermissionsProvider";
+import { useCan, useProjectsWith } from "./PermissionsProvider";
 
 // `id` = id do projeto (feed de um projeto só). Sem id = feed geral.
 export default function PostScroll({id} : {id?: string}){
 
-    const leaderProjects = useLeaderProjects();
-    const isLeaderHere = useIsLeaderOf(id);
-    // No feed geral, qualquer líder pode publicar (escolhe o projeto no modal)
-    const canCreate = id ? isLeaderHere : leaderProjects.length > 0;
+    // Projetos em que o usuário pode publicar
+    const leaderProjects = useProjectsWith('publicacoes');
+    const canHere = useCan(id, 'publicacoes');
+    // No feed geral, quem pode publicar em algum projeto escolhe o projeto no modal
+    const canCreate = id ? canHere : leaderProjects.length > 0;
 
     const [creating, setCreating] = useState(false);
     const [editing, setEditing] = useState<PostComProjeto | null>(null);
@@ -46,7 +47,7 @@ export default function PostScroll({id} : {id?: string}){
     const recarregar = () => setReloadKey((k) => k + 1);
 
     return(
-        <div className="p-3 rounded-lg">
+        <div className="rounded-lg">
             {canCreate && (
                 <button onClick={() => setCreating(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
                     Adicionar publicação

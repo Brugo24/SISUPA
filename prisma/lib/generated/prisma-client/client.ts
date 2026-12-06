@@ -52,6 +52,21 @@ export type Post = Prisma.PostModel
  */
 export type Projeto = Prisma.ProjetoModel
 /**
+ * Model Inscricao
+ * 
+ */
+export type Inscricao = Prisma.InscricaoModel
+/**
+ * Model Notificacao
+ * 
+ */
+export type Notificacao = Prisma.NotificacaoModel
+/**
+ * Model PermissaoCargo
+ * 
+ */
+export type PermissaoCargo = Prisma.PermissaoCargoModel
+/**
  * Model Usuario
  * 
  */

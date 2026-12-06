@@ -1,36 +1,48 @@
 import SideNav from "./ui/sidenav";
 import ThemeToggle from "./ui/ThemeToggle";
+import MobileNav from "./ui/MobileNav";
+import NotificationBell from "./ui/NotificationBell";
 import { PermissionsProvider } from "./ui/PermissionsProvider";
 import { auth } from "@/auth";
 import { cookies } from "next/headers";
 import { THEME_COOKIE, parseTheme } from "./lib/theme";
-import { getLeaderProjects } from "./lib/permissions";
+import { getProjectAccess } from "./lib/permissions";
 import "./globals.css";
 
 export default async function RootLayout({children}:{children: React.ReactNode}) {
   const session = await auth();
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
-  const leaderProjects = session?.user ? await getLeaderProjects() : [];
+  const projectAccess = session?.user ? await getProjectAccess() : [];
 
   return (
     <html lang="pt-br" className={theme ?? undefined} data-color-mode={theme ?? undefined}>
-      <body className="flex h-screen flex-col md:overflow-hidden">
-            <header className="flex h-14 flex-none items-center justify-between border-b border-gray-200 bg-white px-6 dark:border-gray-800 dark:bg-gray-950">
-              <p className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
-                SIS<span className="text-blue-600 dark:text-blue-400">UPA</span>
-              </p>
-              <ThemeToggle savedTheme={theme} />
+      <body className="flex h-dvh flex-col overflow-hidden">
+            <header className="flex h-14 flex-none items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 dark:border-gray-800 dark:bg-gray-950">
+              <div className="flex items-center">
+                {session?.user && (
+                  <MobileNav>
+                    <SideNav user={session.user} />
+                  </MobileNav>
+                )}
+                <p className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                  SIS<span className="text-blue-600 dark:text-blue-400">UPA</span>
+                </p>
+              </div>
+              <div className="flex items-center gap-1">
+                {session?.user && <NotificationBell />}
+                <ThemeToggle savedTheme={theme} />
+              </div>
             </header>
 
-            <PermissionsProvider leaderProjects={leaderProjects}>
+            <PermissionsProvider projectAccess={projectAccess}>
               <div className="flex flex-1 overflow-hidden">
                 {/* A sidebar só aparece para quem está logado (login/cadastro ficam em tela cheia) */}
                 {session?.user && (
-                  <aside className="w-full flex-none md:w-64"> 
+                  <aside className="hidden w-64 flex-none md:block">
                       <SideNav user={session.user} />
                   </aside>
                 )}
-                <main className="grow md:overflow-y-auto">
+                <main className="min-w-0 grow overflow-y-auto">
                   {children}
                 </main>
               </div>

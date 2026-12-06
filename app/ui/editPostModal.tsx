@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState } from "react";
-import { salvarPostAction, type FormState } from "@/app/lib/content-actions";
+import { excluirPostAction, salvarPostAction, type FormState } from "@/app/lib/content-actions";
 import { Post } from "@/prisma/lib/generated/prisma-client/browser";
 import { X } from 'lucide-react';
 import ImageDropzone from "./imageDropZone";
-import { FormErrorMessage, ProjectField, SubmitButton, inputClass, labelClass, submitWithoutReset, useCloseOnSuccess } from "./formParts";
+import { DeleteButton, FormErrorMessage, ProjectField, SubmitButton, inputClass, labelClass, submitWithoutReset, useCloseOnSuccess } from "./formParts";
 
 interface Props {
   setModal: (open: boolean) => void;
@@ -52,7 +52,7 @@ export default function EditPostModal({ setModal, currentPost, projetoId, onSave
 
           {currentPost
             ? <input type="hidden" name="id" value={currentPost.id} />
-            : <ProjectField projetoId={projetoId} />}
+            : <ProjectField projetoId={projetoId} permissao="publicacoes" />}
 
           <div>
             <label className={labelClass} htmlFor="titulo">Título</label>
@@ -79,6 +79,13 @@ export default function EditPostModal({ setModal, currentPost, projetoId, onSave
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+            {currentPost && (
+              <DeleteButton
+                action={() => excluirPostAction(currentPost.id)}
+                confirmText={`Excluir a publicação "${currentPost.titulo}"? Isso não pode ser desfeito.`}
+                onDeleted={() => { onSaved?.(); setModal(false); }}
+              />
+            )}
             <button
               type="button"
               onClick={() => setModal(false)}

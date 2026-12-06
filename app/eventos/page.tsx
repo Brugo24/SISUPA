@@ -11,7 +11,7 @@ export default async function Eventos(props: {
 
     return(
         <div className="p-4 gap-4">
-            <SearchBar placeholder="Pesquise seu projeto..."/>
+            <SearchBar placeholder="Pesquise seu evento..."/>
             <EventScroll query={query}/>
         </div>
     )

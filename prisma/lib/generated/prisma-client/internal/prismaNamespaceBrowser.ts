@@ -53,6 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Post: 'Post',
   Projeto: 'Projeto',
+  Inscricao: 'Inscricao',
+  Notificacao: 'Notificacao',
+  PermissaoCargo: 'PermissaoCargo',
   Usuario: 'Usuario',
   Membro: 'Membro',
   ProcessoSeletivo: 'ProcessoSeletivo',
@@ -101,12 +104,49 @@ export const ProjetoScalarFieldEnum = {
 export type ProjetoScalarFieldEnum = (typeof ProjetoScalarFieldEnum)[keyof typeof ProjetoScalarFieldEnum]
 
 
+export const InscricaoScalarFieldEnum = {
+  usuarioId: 'usuarioId',
+  projetoId: 'projetoId',
+  criadaEm: 'criadaEm'
+} as const
+
+export type InscricaoScalarFieldEnum = (typeof InscricaoScalarFieldEnum)[keyof typeof InscricaoScalarFieldEnum]
+
+
+export const NotificacaoScalarFieldEnum = {
+  id: 'id',
+  usuarioId: 'usuarioId',
+  projetoId: 'projetoId',
+  tipo: 'tipo',
+  refId: 'refId',
+  titulo: 'titulo',
+  link: 'link',
+  lida: 'lida',
+  criadaEm: 'criadaEm'
+} as const
+
+export type NotificacaoScalarFieldEnum = (typeof NotificacaoScalarFieldEnum)[keyof typeof NotificacaoScalarFieldEnum]
+
+
+export const PermissaoCargoScalarFieldEnum = {
+  projetoId: 'projetoId',
+  cargo: 'cargo',
+  publicacoes: 'publicacoes',
+  eventos: 'eventos',
+  processos: 'processos',
+  apresentacao: 'apresentacao'
+} as const
+
+export type PermissaoCargoScalarFieldEnum = (typeof PermissaoCargoScalarFieldEnum)[keyof typeof PermissaoCargoScalarFieldEnum]
+
+
 export const UsuarioScalarFieldEnum = {
   id: 'id',
   RA: 'RA',
   nome: 'nome',
   email: 'email',
-  senha: 'senha'
+  senha: 'senha',
+  curso: 'curso'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]

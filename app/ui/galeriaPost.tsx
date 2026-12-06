@@ -9,9 +9,9 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
     function gerarGrid(){
         if(qtd == 1){
             return (
-                <button className="hover:cursor-pointer " onClick={() => abrirModal(0)}>
+                <button className="block w-full hover:cursor-pointer" onClick={() => abrirModal(0)}>
                     <Image 
-                    className="w-full h-80 rounded-2xl object-cover"
+                    className="w-full h-56 sm:h-80 rounded-2xl object-cover"
                     src={postImgs[0]}
                     alt="Imagem do Post"
                     width={100}
@@ -23,7 +23,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
         }
         if(qtd == 2){
             return(
-                <div className="grid grid-cols-2 overflow-hidden rounded-2xl gap-0.5 border border-gray-200 dark:border-gray-800 h-80">
+                <div className="grid grid-cols-2 overflow-hidden rounded-2xl gap-0.5 border border-gray-200 dark:border-gray-800 h-56 sm:h-80">
                     <button className="relative w-full h-full hover:cursor-pointer"onClick={() => abrirModal(0)}>
                         <Image 
                         className="object-cover"
@@ -47,7 +47,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
         }
         if(qtd == 3){
             return (
-                <div className="grid grid-cols-2 grid-rows-2 overflow-hidden rounded-2xl gap-0.5 border border-gray-200 dark:border-gray-800 h-80">
+                <div className="grid grid-cols-2 grid-rows-2 overflow-hidden rounded-2xl gap-0.5 border border-gray-200 dark:border-gray-800 h-56 sm:h-80">
                     <button className="row-span-2 h-full w-full relative hover:cursor-pointer" onClick={() => abrirModal(0)}>
                         <Image
                         className="object-cover"
@@ -80,7 +80,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
         }
         if(qtd >= 4){
             return(
-                <div className="grid grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 h-80">
+                <div className="grid grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 h-56 sm:h-80">
                     {postImgs.slice(0, 4).map((img, index) => 
                         (
                             <button className="relative h-full w-full hover:cursor-pointer" key={index} onClick={() => abrirModal(index)}>

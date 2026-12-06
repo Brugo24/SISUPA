@@ -28,14 +28,14 @@ export default function EventModal({
 
   const modalContent = (
     <div
-      className="fixed flex items-center bg-black/85 inset-0 justify-center z-20"
+      className="fixed flex items-center bg-black/85 inset-0 justify-center z-20 p-3 sm:p-6"
       onClick={() => setModal(false)}
     >
       <div
-        className="w-2/3 max-h-[98%] rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-full rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 overflow-y-auto flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1">
           
           {/* Banner principal em destaque no topo */}
           {bannerImg && (
@@ -44,9 +44,9 @@ export default function EventModal({
 
           {/* Dados do Projeto e Horários */}
           <div className="flex flex-row flex-1 my-4 items-center">
-            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-20 h-20 overflow-hidden relative shrink-0">
+            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-14 sm:size-20 overflow-hidden relative shrink-0">
               <Image
-                className="object-cover"
+                className="size-full object-cover"
                 src={
                   event?.projeto.foto ||
                   `https://ui-avatars.com/api/?name=${event?.projeto.nome}&background=0D8ABC&color=fff&size=128`
@@ -58,8 +58,8 @@ export default function EventModal({
               />
             </div>
 
-            <div className="flex flex-col ml-5">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{event?.projeto.nome}</h2>
+            <div className="flex min-w-0 flex-col ml-3 sm:ml-5">
+              <h2 className="text-xl sm:text-2xl font-bold break-words text-gray-900 dark:text-gray-100">{event?.projeto.nome}</h2>
               
               <div className="flex flex-row items-center text-sm text-gray-700 dark:text-gray-300 mt-1">
                 <MapPinIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
@@ -83,8 +83,8 @@ export default function EventModal({
 
           {/* Descrição em texto simples (sem Markdown) */}
           <div className="mt-4 border-t border-gray-200 dark:border-gray-800 pt-4">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{event?.nome}</h2>
-            <p className="text-lg leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-line">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2 break-words">{event?.nome}</h2>
+            <p className="sm:text-lg leading-relaxed break-words text-gray-800 dark:text-gray-200 whitespace-pre-line">
               {event?.descricao}
             </p>
           </div>

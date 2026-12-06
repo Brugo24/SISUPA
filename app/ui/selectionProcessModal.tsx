@@ -19,20 +19,20 @@ export default function SelectionProcessModal({
 
   const conteudoModal = (
     <div
-      className="fixed flex items-center bg-black/85 inset-0 justify-center z-20"
+      className="fixed flex items-center bg-black/85 inset-0 justify-center z-20 p-3 sm:p-6"
       onClick={() => setModal(false)}
     >
       <div
-        className="w-2/3 max-h-[98%] rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-full rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 overflow-y-auto flex-1 space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
           
           {/* Cabeçalho do Modal */}
           <div className="flex flex-row">
-            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 mx-3 my-auto shrink-0">
+            <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 mr-3 sm:mx-3 my-auto shrink-0 size-14 sm:size-20">
               <Image
-                className="object-cover"
+                className="size-full object-cover"
                 src={
                   process.projeto.foto ||
                   `https://ui-avatars.com/api/?name=${process.projeto.nome}&background=0D8ABC&color=fff&size=128`
@@ -44,8 +44,8 @@ export default function SelectionProcessModal({
               />
             </div>
 
-            <div className="flex flex-col w-full justify-center">
-              <p className="font-bold text-2xl text-gray-900 dark:text-gray-100">{process.titulo}</p>
+            <div className="flex flex-col w-full min-w-0 justify-center">
+              <p className="font-bold text-xl sm:text-2xl break-words text-gray-900 dark:text-gray-100">{process.titulo}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400 font-medium mb-1">{process.projeto.nome}</p>
 
               <div className="flex items-center text-sm text-gray-700 dark:text-gray-300">
@@ -55,12 +55,12 @@ export default function SelectionProcessModal({
 
               <div className="flex items-center text-sm text-gray-700 dark:text-gray-300 mt-1">
                 <LinkIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
-                <p className="mr-1">Link da inscrição:</p>
+                <p className="mr-1 shrink-0">Inscrição:</p>
                 <Link
                   href={process.inscricao}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline text-blue-600 dark:text-blue-400 line-clamp-1 hover:text-blue-800 dark:hover:text-blue-300"
+                  className="min-w-0 truncate underline text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {process.inscricao}
@@ -70,8 +70,8 @@ export default function SelectionProcessModal({
           </div>
 
           {/* Corpo do Texto da Descrição */}
-          <div className="p-3">
-            <p className="text-lg leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-line">
+          <div className="sm:p-3">
+            <p className="sm:text-lg leading-relaxed break-words text-gray-800 dark:text-gray-200 whitespace-pre-line">
               {process.descricao}
             </p>
 

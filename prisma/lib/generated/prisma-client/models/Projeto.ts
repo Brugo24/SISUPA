@@ -202,6 +202,9 @@ export type ProjetoWhereInput = {
   membros?: Prisma.MembroListRelationFilter
   processosSeletivos?: Prisma.ProcessoSeletivoListRelationFilter
   eventos?: Prisma.EventoListRelationFilter
+  permissoesCargo?: Prisma.PermissaoCargoListRelationFilter
+  seguidores?: Prisma.InscricaoListRelationFilter
+  notificacoes?: Prisma.NotificacaoListRelationFilter
 }
 
 export type ProjetoOrderByWithRelationInput = {
@@ -216,6 +219,9 @@ export type ProjetoOrderByWithRelationInput = {
   membros?: Prisma.MembroOrderByRelationAggregateInput
   processosSeletivos?: Prisma.ProcessoSeletivoOrderByRelationAggregateInput
   eventos?: Prisma.EventoOrderByRelationAggregateInput
+  permissoesCargo?: Prisma.PermissaoCargoOrderByRelationAggregateInput
+  seguidores?: Prisma.InscricaoOrderByRelationAggregateInput
+  notificacoes?: Prisma.NotificacaoOrderByRelationAggregateInput
 }
 
 export type ProjetoWhereUniqueInput = Prisma.AtLeast<{
@@ -233,6 +239,9 @@ export type ProjetoWhereUniqueInput = Prisma.AtLeast<{
   membros?: Prisma.MembroListRelationFilter
   processosSeletivos?: Prisma.ProcessoSeletivoListRelationFilter
   eventos?: Prisma.EventoListRelationFilter
+  permissoesCargo?: Prisma.PermissaoCargoListRelationFilter
+  seguidores?: Prisma.InscricaoListRelationFilter
+  notificacoes?: Prisma.NotificacaoListRelationFilter
 }, "id">
 
 export type ProjetoOrderByWithAggregationInput = {
@@ -273,6 +282,9 @@ export type ProjetoCreateInput = {
   membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUncheckedCreateInput = {
@@ -287,6 +299,9 @@ export type ProjetoUncheckedCreateInput = {
   membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUpdateInput = {
@@ -301,6 +316,9 @@ export type ProjetoUpdateInput = {
   membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoUncheckedUpdateInput = {
@@ -315,6 +333,9 @@ export type ProjetoUncheckedUpdateInput = {
   membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoCreateManyInput = {
@@ -396,6 +417,48 @@ export type ProjetoUpdateOneRequiredWithoutPostsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjetoUpdateToOneWithWhereWithoutPostsInput, Prisma.ProjetoUpdateWithoutPostsInput>, Prisma.ProjetoUncheckedUpdateWithoutPostsInput>
 }
 
+export type ProjetoCreateNestedOneWithoutSeguidoresInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutSeguidoresInput, Prisma.ProjetoUncheckedCreateWithoutSeguidoresInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutSeguidoresInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+}
+
+export type ProjetoUpdateOneRequiredWithoutSeguidoresNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutSeguidoresInput, Prisma.ProjetoUncheckedCreateWithoutSeguidoresInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutSeguidoresInput
+  upsert?: Prisma.ProjetoUpsertWithoutSeguidoresInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjetoUpdateToOneWithWhereWithoutSeguidoresInput, Prisma.ProjetoUpdateWithoutSeguidoresInput>, Prisma.ProjetoUncheckedUpdateWithoutSeguidoresInput>
+}
+
+export type ProjetoCreateNestedOneWithoutNotificacoesInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutNotificacoesInput, Prisma.ProjetoUncheckedCreateWithoutNotificacoesInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutNotificacoesInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+}
+
+export type ProjetoUpdateOneRequiredWithoutNotificacoesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutNotificacoesInput, Prisma.ProjetoUncheckedCreateWithoutNotificacoesInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutNotificacoesInput
+  upsert?: Prisma.ProjetoUpsertWithoutNotificacoesInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjetoUpdateToOneWithWhereWithoutNotificacoesInput, Prisma.ProjetoUpdateWithoutNotificacoesInput>, Prisma.ProjetoUncheckedUpdateWithoutNotificacoesInput>
+}
+
+export type ProjetoCreateNestedOneWithoutPermissoesCargoInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedCreateWithoutPermissoesCargoInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutPermissoesCargoInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+}
+
+export type ProjetoUpdateOneRequiredWithoutPermissoesCargoNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjetoCreateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedCreateWithoutPermissoesCargoInput>
+  connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutPermissoesCargoInput
+  upsert?: Prisma.ProjetoUpsertWithoutPermissoesCargoInput
+  connect?: Prisma.ProjetoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjetoUpdateToOneWithWhereWithoutPermissoesCargoInput, Prisma.ProjetoUpdateWithoutPermissoesCargoInput>, Prisma.ProjetoUncheckedUpdateWithoutPermissoesCargoInput>
+}
+
 export type ProjetoCreateNestedOneWithoutMembrosInput = {
   create?: Prisma.XOR<Prisma.ProjetoCreateWithoutMembrosInput, Prisma.ProjetoUncheckedCreateWithoutMembrosInput>
   connectOrCreate?: Prisma.ProjetoCreateOrConnectWithoutMembrosInput
@@ -449,6 +512,9 @@ export type ProjetoCreateWithoutPostsInput = {
   membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUncheckedCreateWithoutPostsInput = {
@@ -462,6 +528,9 @@ export type ProjetoUncheckedCreateWithoutPostsInput = {
   membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoCreateOrConnectWithoutPostsInput = {
@@ -491,6 +560,9 @@ export type ProjetoUpdateWithoutPostsInput = {
   membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoUncheckedUpdateWithoutPostsInput = {
@@ -504,6 +576,249 @@ export type ProjetoUncheckedUpdateWithoutPostsInput = {
   membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoCreateWithoutSeguidoresInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoUncheckedCreateWithoutSeguidoresInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoCreateOrConnectWithoutSeguidoresInput = {
+  where: Prisma.ProjetoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutSeguidoresInput, Prisma.ProjetoUncheckedCreateWithoutSeguidoresInput>
+}
+
+export type ProjetoUpsertWithoutSeguidoresInput = {
+  update: Prisma.XOR<Prisma.ProjetoUpdateWithoutSeguidoresInput, Prisma.ProjetoUncheckedUpdateWithoutSeguidoresInput>
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutSeguidoresInput, Prisma.ProjetoUncheckedCreateWithoutSeguidoresInput>
+  where?: Prisma.ProjetoWhereInput
+}
+
+export type ProjetoUpdateToOneWithWhereWithoutSeguidoresInput = {
+  where?: Prisma.ProjetoWhereInput
+  data: Prisma.XOR<Prisma.ProjetoUpdateWithoutSeguidoresInput, Prisma.ProjetoUncheckedUpdateWithoutSeguidoresInput>
+}
+
+export type ProjetoUpdateWithoutSeguidoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoUncheckedUpdateWithoutSeguidoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoCreateWithoutNotificacoesInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoUncheckedCreateWithoutNotificacoesInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoCreateOrConnectWithoutNotificacoesInput = {
+  where: Prisma.ProjetoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutNotificacoesInput, Prisma.ProjetoUncheckedCreateWithoutNotificacoesInput>
+}
+
+export type ProjetoUpsertWithoutNotificacoesInput = {
+  update: Prisma.XOR<Prisma.ProjetoUpdateWithoutNotificacoesInput, Prisma.ProjetoUncheckedUpdateWithoutNotificacoesInput>
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutNotificacoesInput, Prisma.ProjetoUncheckedCreateWithoutNotificacoesInput>
+  where?: Prisma.ProjetoWhereInput
+}
+
+export type ProjetoUpdateToOneWithWhereWithoutNotificacoesInput = {
+  where?: Prisma.ProjetoWhereInput
+  data: Prisma.XOR<Prisma.ProjetoUpdateWithoutNotificacoesInput, Prisma.ProjetoUncheckedUpdateWithoutNotificacoesInput>
+}
+
+export type ProjetoUpdateWithoutNotificacoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoUncheckedUpdateWithoutNotificacoesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoCreateWithoutPermissoesCargoInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoUncheckedCreateWithoutPermissoesCargoInput = {
+  id?: string
+  nome: string
+  descricao?: string | null
+  foto?: string | null
+  banner?: string | null
+  contato?: string | null
+  descricaoCurta?: string
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
+  membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
+  eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
+}
+
+export type ProjetoCreateOrConnectWithoutPermissoesCargoInput = {
+  where: Prisma.ProjetoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedCreateWithoutPermissoesCargoInput>
+}
+
+export type ProjetoUpsertWithoutPermissoesCargoInput = {
+  update: Prisma.XOR<Prisma.ProjetoUpdateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedUpdateWithoutPermissoesCargoInput>
+  create: Prisma.XOR<Prisma.ProjetoCreateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedCreateWithoutPermissoesCargoInput>
+  where?: Prisma.ProjetoWhereInput
+}
+
+export type ProjetoUpdateToOneWithWhereWithoutPermissoesCargoInput = {
+  where?: Prisma.ProjetoWhereInput
+  data: Prisma.XOR<Prisma.ProjetoUpdateWithoutPermissoesCargoInput, Prisma.ProjetoUncheckedUpdateWithoutPermissoesCargoInput>
+}
+
+export type ProjetoUpdateWithoutPermissoesCargoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
+}
+
+export type ProjetoUncheckedUpdateWithoutPermissoesCargoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contato?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricaoCurta?: Prisma.StringFieldUpdateOperationsInput | string
+  posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
+  membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
+  processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
+  eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoCreateWithoutMembrosInput = {
@@ -517,6 +832,9 @@ export type ProjetoCreateWithoutMembrosInput = {
   posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUncheckedCreateWithoutMembrosInput = {
@@ -530,6 +848,9 @@ export type ProjetoUncheckedCreateWithoutMembrosInput = {
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoCreateOrConnectWithoutMembrosInput = {
@@ -559,6 +880,9 @@ export type ProjetoUpdateWithoutMembrosInput = {
   posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoUncheckedUpdateWithoutMembrosInput = {
@@ -572,6 +896,9 @@ export type ProjetoUncheckedUpdateWithoutMembrosInput = {
   posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoCreateWithoutProcessosSeletivosInput = {
@@ -585,6 +912,9 @@ export type ProjetoCreateWithoutProcessosSeletivosInput = {
   posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
   membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUncheckedCreateWithoutProcessosSeletivosInput = {
@@ -598,6 +928,9 @@ export type ProjetoUncheckedCreateWithoutProcessosSeletivosInput = {
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
   membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
   eventos?: Prisma.EventoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoCreateOrConnectWithoutProcessosSeletivosInput = {
@@ -627,6 +960,9 @@ export type ProjetoUpdateWithoutProcessosSeletivosInput = {
   posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
   membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoUncheckedUpdateWithoutProcessosSeletivosInput = {
@@ -640,6 +976,9 @@ export type ProjetoUncheckedUpdateWithoutProcessosSeletivosInput = {
   posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
   membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
   eventos?: Prisma.EventoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoCreateWithoutEventosInput = {
@@ -653,6 +992,9 @@ export type ProjetoCreateWithoutEventosInput = {
   posts?: Prisma.PostCreateNestedManyWithoutProjetoInput
   membros?: Prisma.MembroCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoUncheckedCreateWithoutEventosInput = {
@@ -666,6 +1008,9 @@ export type ProjetoUncheckedCreateWithoutEventosInput = {
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutProjetoInput
   membros?: Prisma.MembroUncheckedCreateNestedManyWithoutProjetoInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedCreateNestedManyWithoutProjetoInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedCreateNestedManyWithoutProjetoInput
+  seguidores?: Prisma.InscricaoUncheckedCreateNestedManyWithoutProjetoInput
+  notificacoes?: Prisma.NotificacaoUncheckedCreateNestedManyWithoutProjetoInput
 }
 
 export type ProjetoCreateOrConnectWithoutEventosInput = {
@@ -695,6 +1040,9 @@ export type ProjetoUpdateWithoutEventosInput = {
   posts?: Prisma.PostUpdateManyWithoutProjetoNestedInput
   membros?: Prisma.MembroUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUpdateManyWithoutProjetoNestedInput
 }
 
 export type ProjetoUncheckedUpdateWithoutEventosInput = {
@@ -708,6 +1056,9 @@ export type ProjetoUncheckedUpdateWithoutEventosInput = {
   posts?: Prisma.PostUncheckedUpdateManyWithoutProjetoNestedInput
   membros?: Prisma.MembroUncheckedUpdateManyWithoutProjetoNestedInput
   processosSeletivos?: Prisma.ProcessoSeletivoUncheckedUpdateManyWithoutProjetoNestedInput
+  permissoesCargo?: Prisma.PermissaoCargoUncheckedUpdateManyWithoutProjetoNestedInput
+  seguidores?: Prisma.InscricaoUncheckedUpdateManyWithoutProjetoNestedInput
+  notificacoes?: Prisma.NotificacaoUncheckedUpdateManyWithoutProjetoNestedInput
 }
 
 
@@ -720,6 +1071,9 @@ export type ProjetoCountOutputType = {
   membros: number
   processosSeletivos: number
   eventos: number
+  permissoesCargo: number
+  seguidores: number
+  notificacoes: number
 }
 
 export type ProjetoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -727,6 +1081,9 @@ export type ProjetoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   membros?: boolean | ProjetoCountOutputTypeCountMembrosArgs
   processosSeletivos?: boolean | ProjetoCountOutputTypeCountProcessosSeletivosArgs
   eventos?: boolean | ProjetoCountOutputTypeCountEventosArgs
+  permissoesCargo?: boolean | ProjetoCountOutputTypeCountPermissoesCargoArgs
+  seguidores?: boolean | ProjetoCountOutputTypeCountSeguidoresArgs
+  notificacoes?: boolean | ProjetoCountOutputTypeCountNotificacoesArgs
 }
 
 /**
@@ -767,6 +1124,27 @@ export type ProjetoCountOutputTypeCountEventosArgs<ExtArgs extends runtime.Types
   where?: Prisma.EventoWhereInput
 }
 
+/**
+ * ProjetoCountOutputType without action
+ */
+export type ProjetoCountOutputTypeCountPermissoesCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PermissaoCargoWhereInput
+}
+
+/**
+ * ProjetoCountOutputType without action
+ */
+export type ProjetoCountOutputTypeCountSeguidoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InscricaoWhereInput
+}
+
+/**
+ * ProjetoCountOutputType without action
+ */
+export type ProjetoCountOutputTypeCountNotificacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificacaoWhereInput
+}
+
 
 export type ProjetoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -780,6 +1158,9 @@ export type ProjetoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   membros?: boolean | Prisma.Projeto$membrosArgs<ExtArgs>
   processosSeletivos?: boolean | Prisma.Projeto$processosSeletivosArgs<ExtArgs>
   eventos?: boolean | Prisma.Projeto$eventosArgs<ExtArgs>
+  permissoesCargo?: boolean | Prisma.Projeto$permissoesCargoArgs<ExtArgs>
+  seguidores?: boolean | Prisma.Projeto$seguidoresArgs<ExtArgs>
+  notificacoes?: boolean | Prisma.Projeto$notificacoesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjetoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projeto"]>
 
@@ -819,6 +1200,9 @@ export type ProjetoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   membros?: boolean | Prisma.Projeto$membrosArgs<ExtArgs>
   processosSeletivos?: boolean | Prisma.Projeto$processosSeletivosArgs<ExtArgs>
   eventos?: boolean | Prisma.Projeto$eventosArgs<ExtArgs>
+  permissoesCargo?: boolean | Prisma.Projeto$permissoesCargoArgs<ExtArgs>
+  seguidores?: boolean | Prisma.Projeto$seguidoresArgs<ExtArgs>
+  notificacoes?: boolean | Prisma.Projeto$notificacoesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjetoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjetoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -831,6 +1215,9 @@ export type $ProjetoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     membros: Prisma.$MembroPayload<ExtArgs>[]
     processosSeletivos: Prisma.$ProcessoSeletivoPayload<ExtArgs>[]
     eventos: Prisma.$EventoPayload<ExtArgs>[]
+    permissoesCargo: Prisma.$PermissaoCargoPayload<ExtArgs>[]
+    seguidores: Prisma.$InscricaoPayload<ExtArgs>[]
+    notificacoes: Prisma.$NotificacaoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1238,6 +1625,9 @@ export interface Prisma__ProjetoClient<T, Null = never, ExtArgs extends runtime.
   membros<T extends Prisma.Projeto$membrosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$membrosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   processosSeletivos<T extends Prisma.Projeto$processosSeletivosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$processosSeletivosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProcessoSeletivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eventos<T extends Prisma.Projeto$eventosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$eventosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  permissoesCargo<T extends Prisma.Projeto$permissoesCargoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$permissoesCargoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissaoCargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  seguidores<T extends Prisma.Projeto$seguidoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$seguidoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InscricaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificacoes<T extends Prisma.Projeto$notificacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projeto$notificacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1760,6 +2150,78 @@ export type Projeto$eventosArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.EventoScalarFieldEnum | Prisma.EventoScalarFieldEnum[]
+}
+
+/**
+ * Projeto.permissoesCargo
+ */
+export type Projeto$permissoesCargoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PermissaoCargo
+   */
+  select?: Prisma.PermissaoCargoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PermissaoCargo
+   */
+  omit?: Prisma.PermissaoCargoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PermissaoCargoInclude<ExtArgs> | null
+  where?: Prisma.PermissaoCargoWhereInput
+  orderBy?: Prisma.PermissaoCargoOrderByWithRelationInput | Prisma.PermissaoCargoOrderByWithRelationInput[]
+  cursor?: Prisma.PermissaoCargoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PermissaoCargoScalarFieldEnum | Prisma.PermissaoCargoScalarFieldEnum[]
+}
+
+/**
+ * Projeto.seguidores
+ */
+export type Projeto$seguidoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inscricao
+   */
+  select?: Prisma.InscricaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inscricao
+   */
+  omit?: Prisma.InscricaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InscricaoInclude<ExtArgs> | null
+  where?: Prisma.InscricaoWhereInput
+  orderBy?: Prisma.InscricaoOrderByWithRelationInput | Prisma.InscricaoOrderByWithRelationInput[]
+  cursor?: Prisma.InscricaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InscricaoScalarFieldEnum | Prisma.InscricaoScalarFieldEnum[]
+}
+
+/**
+ * Projeto.notificacoes
+ */
+export type Projeto$notificacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notificacao
+   */
+  select?: Prisma.NotificacaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notificacao
+   */
+  omit?: Prisma.NotificacaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificacaoInclude<ExtArgs> | null
+  where?: Prisma.NotificacaoWhereInput
+  orderBy?: Prisma.NotificacaoOrderByWithRelationInput | Prisma.NotificacaoOrderByWithRelationInput[]
+  cursor?: Prisma.NotificacaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificacaoScalarFieldEnum | Prisma.NotificacaoScalarFieldEnum[]
 }
 
 /**

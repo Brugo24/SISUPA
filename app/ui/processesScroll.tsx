@@ -5,11 +5,12 @@ import { FetchInitialSelectionProcesses, FetchSelectionProcesses } from "../lib/
 import { useEffect, useState } from "react";
 import ObserverTarget from "./observer";
 import EditSelectionProcessModal from "./editSelectionProcessModal";
-import { useLeaderProjects } from "./PermissionsProvider";
+import { useProjectsWith } from "./PermissionsProvider";
 
 export default function ProcessesScroll({query} : {query : string}) {
 
-    const leaderProjects = useLeaderProjects();
+    // Projetos em que o usuário pode criar/editar processos seletivos
+    const leaderProjects = useProjectsWith('processos');
 
     const [creating, setCreating] = useState(false);
     const [editing, setEditing] = useState<ProcessWithProject | null>(null);
@@ -46,9 +47,9 @@ export default function ProcessesScroll({query} : {query : string}) {
                     Abrir processo seletivo
                 </button>
             )}
-            <div className="mt-6 flex flex-1 flex-row flex-wrap">
+            <div className="mt-6 flex flex-1 flex-row flex-wrap gap-4">
                 {processes.map((process) => (
-                    <div className="m-2" key={process.id}>
+                    <div className="w-full sm:w-auto" key={process.id}>
                         <SelectionProcessCard
                             process={process}
                             onEdit={leaderProjects.some((p) => p.id === process.projetoId) ? () => setEditing(process) : undefined}

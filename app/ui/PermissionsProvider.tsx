@@ -1,28 +1,34 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { LeaderProject } from '../lib/permissions';
+import type { Permissao, ProjectAccess } from '../lib/permission-types';
 
 // Só controla o que aparece na tela. A permissão de verdade é checada nas server actions.
-const LeaderProjectsContext = createContext<LeaderProject[]>([]);
+const ProjectAccessContext = createContext<ProjectAccess[]>([]);
 
 export function PermissionsProvider({
-  leaderProjects,
+  projectAccess,
   children,
 }: {
-  leaderProjects: LeaderProject[];
+  projectAccess: ProjectAccess[];
   children: React.ReactNode;
 }) {
-  return <LeaderProjectsContext.Provider value={leaderProjects}>{children}</LeaderProjectsContext.Provider>;
+  return <ProjectAccessContext.Provider value={projectAccess}>{children}</ProjectAccessContext.Provider>;
 }
 
-// Projetos que o usuário logado lidera
-export function useLeaderProjects() {
-  return useContext(LeaderProjectsContext);
+// Projetos em que o usuário logado tem a permissão (o Líder tem todas)
+export function useProjectsWith(permissao: Permissao) {
+  return useContext(ProjectAccessContext).filter((p) => p.permissoes.includes(permissao));
 }
 
-// O usuário pode gerenciar o conteúdo deste projeto?
-export function useIsLeaderOf(projetoId: string | undefined) {
-  const projects = useLeaderProjects();
+// O usuário pode fazer `permissao` neste projeto?
+export function useCan(projetoId: string | undefined, permissao: Permissao) {
+  const projects = useProjectsWith(permissao);
   return !!projetoId && projects.some((p) => p.id === projetoId);
+}
+
+// O usuário é Líder deste projeto?
+export function useIsLeaderOf(projetoId: string | undefined) {
+  const projects = useContext(ProjectAccessContext);
+  return !!projetoId && projects.some((p) => p.id === projetoId && p.lider);
 }

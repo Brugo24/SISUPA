@@ -1,8 +1,10 @@
 'use server';
 
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
 import { prisma } from "./prisma";
-import { PermissionError, requireLeader } from "./permissions";
+import { PermissionError, requirePermission } from "./permissions";
+import { apagarNotificacoes, notificarSeguidores } from "./notifications";
 
 // Estado devolvido pelas actions dos modais (usado com useActionState)
 export type FormState = { ok?: boolean; error?: string };
@@ -75,6 +77,37 @@ function firstIssue(error: z.ZodError) {
 }
 
 // ---------------------------------------------------------------------------
+// Projeto (descrição curta e apresentação)
+// ---------------------------------------------------------------------------
+
+const projetoSchema = z.object({
+  descricaoCurta: z.string().min(1, 'Informe a descrição curta.').max(200, 'Descrição curta muito longa (máx. 200 caracteres).'),
+  descricao: z.string().max(200_000, 'Apresentação muito longa.'),
+});
+
+export async function salvarProjetoAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = projetoSchema.safeParse({
+    descricaoCurta: text(formData, 'descricaoCurta'),
+    descricao: text(formData, 'descricao'),
+  });
+  if (!parsed.success) return firstIssue(parsed.error);
+
+  try {
+    const id = text(formData, 'id');
+    await requirePermission(id, 'apresentacao');
+    await prisma.projeto.update({
+      where: { id },
+      data: { descricaoCurta: parsed.data.descricaoCurta, descricao: parsed.data.descricao || null },
+    });
+    // Cabeçalho (layout) e aba Apresentação de todas as páginas do projeto
+    revalidatePath('/projetos/[id]', 'layout');
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Publicações
 // ---------------------------------------------------------------------------
 
@@ -98,14 +131,27 @@ export async function salvarPostAction(_prev: FormState, formData: FormData): Pr
     const data = { ...parsed.data, imagens: imagens.length ? JSON.stringify(imagens) : null };
 
     if (id) {
-      const post = await prisma.post.findUnique({ where: { id }, select: { projetoId: true } });
+      const post = await prisma.post.findUnique({ where: { id }, select: { projetoId: true, status: true } });
       if (!post) return { error: 'Publicação não encontrada.' };
-      await requireLeader(post.projetoId);
+      const autorId = await requirePermission(post.projetoId, 'publicacoes');
       await prisma.post.update({ where: { id }, data });
+      // Rascunho/arquivado que passou a publicado conta como publicação nova
+      if (post.status !== 'PUBLICADO' && data.status === 'PUBLICADO') {
+        await notificarSeguidores({
+          projetoId: post.projetoId, tipo: 'publicacao', refId: id, titulo: data.titulo,
+          link: `/projetos/${post.projetoId}/posts`, autorId,
+        });
+      }
     } else {
       const projetoId = text(formData, 'projetoId');
-      await requireLeader(projetoId);
-      await prisma.post.create({ data: { ...data, projetoId } });
+      const autorId = await requirePermission(projetoId, 'publicacoes');
+      const novo = await prisma.post.create({ data: { ...data, projetoId }, select: { id: true } });
+      if (data.status === 'PUBLICADO') {
+        await notificarSeguidores({
+          projetoId, tipo: 'publicacao', refId: novo.id, titulo: data.titulo,
+          link: `/projetos/${projetoId}/posts`, autorId,
+        });
+      }
     }
     return { ok: true };
   } catch (error) {
@@ -149,12 +195,15 @@ export async function salvarEventoAction(_prev: FormState, formData: FormData): 
     if (id) {
       const evento = await prisma.evento.findUnique({ where: { id }, select: { projetoId: true } });
       if (!evento) return { error: 'Evento não encontrado.' };
-      await requireLeader(evento.projetoId);
+      await requirePermission(evento.projetoId, 'eventos');
       await prisma.evento.update({ where: { id }, data });
     } else {
       const projetoId = text(formData, 'projetoId');
-      await requireLeader(projetoId);
-      await prisma.evento.create({ data: { ...data, projetoId } });
+      const autorId = await requirePermission(projetoId, 'eventos');
+      const novo = await prisma.evento.create({ data: { ...data, projetoId }, select: { id: true } });
+      await notificarSeguidores({
+        projetoId, tipo: 'evento', refId: novo.id, titulo: data.nome, link: `/eventos/${novo.id}`, autorId,
+      });
     }
     return { ok: true };
   } catch (error) {
@@ -194,13 +243,67 @@ export async function salvarProcessoSeletivoAction(_prev: FormState, formData: F
     if (id) {
       const processo = await prisma.processoSeletivo.findUnique({ where: { id }, select: { projetoId: true } });
       if (!processo) return { error: 'Processo seletivo não encontrado.' };
-      await requireLeader(processo.projetoId);
+      await requirePermission(processo.projetoId, 'processos');
       await prisma.processoSeletivo.update({ where: { id }, data });
     } else {
       const projetoId = text(formData, 'projetoId');
-      await requireLeader(projetoId);
-      await prisma.processoSeletivo.create({ data: { ...data, projetoId } });
+      const autorId = await requirePermission(projetoId, 'processos');
+      const novo = await prisma.processoSeletivo.create({ data: { ...data, projetoId }, select: { id: true } });
+      await notificarSeguidores({
+        projetoId, tipo: 'processo', refId: novo.id, titulo: data.titulo, link: '/vagas', autorId,
+      });
     }
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Exclusão (mesma permissão de criar/editar)
+// ---------------------------------------------------------------------------
+
+// Os widgets de eventos e processos ficam no layout; recarrega tudo depois de excluir
+function revalidarTudo() {
+  revalidatePath('/', 'layout');
+}
+
+export async function excluirPostAction(id: string): Promise<FormState> {
+  try {
+    const post = await prisma.post.findUnique({ where: { id }, select: { projetoId: true } });
+    if (!post) return { error: 'Publicação não encontrada.' };
+    await requirePermission(post.projetoId, 'publicacoes');
+    await prisma.post.delete({ where: { id } });
+    await apagarNotificacoes(id);
+    revalidarTudo();
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+export async function excluirEventoAction(id: string): Promise<FormState> {
+  try {
+    const evento = await prisma.evento.findUnique({ where: { id }, select: { projetoId: true } });
+    if (!evento) return { error: 'Evento não encontrado.' };
+    await requirePermission(evento.projetoId, 'eventos');
+    await prisma.evento.delete({ where: { id } });
+    await apagarNotificacoes(id);
+    revalidarTudo();
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+export async function excluirProcessoSeletivoAction(id: string): Promise<FormState> {
+  try {
+    const processo = await prisma.processoSeletivo.findUnique({ where: { id }, select: { projetoId: true } });
+    if (!processo) return { error: 'Processo seletivo não encontrado.' };
+    await requirePermission(processo.projetoId, 'processos');
+    await prisma.processoSeletivo.delete({ where: { id } });
+    await apagarNotificacoes(id);
+    revalidarTudo();
     return { ok: true };
   } catch (error) {
     return toFormState(error);

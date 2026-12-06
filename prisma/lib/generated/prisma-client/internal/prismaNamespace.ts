@@ -386,6 +386,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Post: 'Post',
   Projeto: 'Projeto',
+  Inscricao: 'Inscricao',
+  Notificacao: 'Notificacao',
+  PermissaoCargo: 'PermissaoCargo',
   Usuario: 'Usuario',
   Membro: 'Membro',
   ProcessoSeletivo: 'ProcessoSeletivo',
@@ -405,7 +408,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "post" | "projeto" | "usuario" | "membro" | "processoSeletivo" | "evento"
+    modelProps: "post" | "projeto" | "inscricao" | "notificacao" | "permissaoCargo" | "usuario" | "membro" | "processoSeletivo" | "evento"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -554,6 +557,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProjetoCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProjetoCountAggregateOutputType> | number
+        }
+      }
+    }
+    Inscricao: {
+      payload: Prisma.$InscricaoPayload<ExtArgs>
+      fields: Prisma.InscricaoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InscricaoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InscricaoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        findFirst: {
+          args: Prisma.InscricaoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InscricaoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        findMany: {
+          args: Prisma.InscricaoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>[]
+        }
+        create: {
+          args: Prisma.InscricaoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        createMany: {
+          args: Prisma.InscricaoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InscricaoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>[]
+        }
+        delete: {
+          args: Prisma.InscricaoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        update: {
+          args: Prisma.InscricaoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        deleteMany: {
+          args: Prisma.InscricaoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InscricaoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InscricaoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>[]
+        }
+        upsert: {
+          args: Prisma.InscricaoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InscricaoPayload>
+        }
+        aggregate: {
+          args: Prisma.InscricaoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInscricao>
+        }
+        groupBy: {
+          args: Prisma.InscricaoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InscricaoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InscricaoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InscricaoCountAggregateOutputType> | number
+        }
+      }
+    }
+    Notificacao: {
+      payload: Prisma.$NotificacaoPayload<ExtArgs>
+      fields: Prisma.NotificacaoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificacaoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificacaoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificacaoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificacaoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        findMany: {
+          args: Prisma.NotificacaoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>[]
+        }
+        create: {
+          args: Prisma.NotificacaoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        createMany: {
+          args: Prisma.NotificacaoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificacaoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificacaoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        update: {
+          args: Prisma.NotificacaoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificacaoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificacaoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificacaoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificacaoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificacaoPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificacaoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotificacao>
+        }
+        groupBy: {
+          args: Prisma.NotificacaoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificacaoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificacaoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificacaoCountAggregateOutputType> | number
+        }
+      }
+    }
+    PermissaoCargo: {
+      payload: Prisma.$PermissaoCargoPayload<ExtArgs>
+      fields: Prisma.PermissaoCargoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PermissaoCargoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PermissaoCargoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        findFirst: {
+          args: Prisma.PermissaoCargoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PermissaoCargoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        findMany: {
+          args: Prisma.PermissaoCargoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>[]
+        }
+        create: {
+          args: Prisma.PermissaoCargoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        createMany: {
+          args: Prisma.PermissaoCargoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PermissaoCargoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>[]
+        }
+        delete: {
+          args: Prisma.PermissaoCargoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        update: {
+          args: Prisma.PermissaoCargoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        deleteMany: {
+          args: Prisma.PermissaoCargoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PermissaoCargoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PermissaoCargoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>[]
+        }
+        upsert: {
+          args: Prisma.PermissaoCargoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissaoCargoPayload>
+        }
+        aggregate: {
+          args: Prisma.PermissaoCargoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePermissaoCargo>
+        }
+        groupBy: {
+          args: Prisma.PermissaoCargoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissaoCargoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PermissaoCargoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissaoCargoCountAggregateOutputType> | number
         }
       }
     }
@@ -918,12 +1143,49 @@ export const ProjetoScalarFieldEnum = {
 export type ProjetoScalarFieldEnum = (typeof ProjetoScalarFieldEnum)[keyof typeof ProjetoScalarFieldEnum]
 
 
+export const InscricaoScalarFieldEnum = {
+  usuarioId: 'usuarioId',
+  projetoId: 'projetoId',
+  criadaEm: 'criadaEm'
+} as const
+
+export type InscricaoScalarFieldEnum = (typeof InscricaoScalarFieldEnum)[keyof typeof InscricaoScalarFieldEnum]
+
+
+export const NotificacaoScalarFieldEnum = {
+  id: 'id',
+  usuarioId: 'usuarioId',
+  projetoId: 'projetoId',
+  tipo: 'tipo',
+  refId: 'refId',
+  titulo: 'titulo',
+  link: 'link',
+  lida: 'lida',
+  criadaEm: 'criadaEm'
+} as const
+
+export type NotificacaoScalarFieldEnum = (typeof NotificacaoScalarFieldEnum)[keyof typeof NotificacaoScalarFieldEnum]
+
+
+export const PermissaoCargoScalarFieldEnum = {
+  projetoId: 'projetoId',
+  cargo: 'cargo',
+  publicacoes: 'publicacoes',
+  eventos: 'eventos',
+  processos: 'processos',
+  apresentacao: 'apresentacao'
+} as const
+
+export type PermissaoCargoScalarFieldEnum = (typeof PermissaoCargoScalarFieldEnum)[keyof typeof PermissaoCargoScalarFieldEnum]
+
+
 export const UsuarioScalarFieldEnum = {
   id: 'id',
   RA: 'RA',
   nome: 'nome',
   email: 'email',
-  senha: 'senha'
+  senha: 'senha',
+  curso: 'curso'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
@@ -1022,6 +1284,13 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1164,6 +1433,9 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   post?: Prisma.PostOmit
   projeto?: Prisma.ProjetoOmit
+  inscricao?: Prisma.InscricaoOmit
+  notificacao?: Prisma.NotificacaoOmit
+  permissaoCargo?: Prisma.PermissaoCargoOmit
   usuario?: Prisma.UsuarioOmit
   membro?: Prisma.MembroOmit
   processoSeletivo?: Prisma.ProcessoSeletivoOmit

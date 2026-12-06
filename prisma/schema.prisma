@@ -41,8 +41,59 @@ model Projeto {
   membros            Membro[]
   processosSeletivos ProcessoSeletivo[]
   eventos            Evento[]
+  permissoesCargo    PermissaoCargo[]
+  seguidores         Inscricao[]
+  notificacoes       Notificacao[]
 
   @@map("projeto")
+}
+
+// Usuário que ativou o sino de um projeto (recebe notificações de posts, eventos e processos)
+model Inscricao {
+  usuarioId String   @map("id_user")
+  projetoId String   @map("id_proj")
+  criadaEm  DateTime @default(now()) @map("criada_em")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, projetoId])
+  @@map("inscricao")
+}
+
+model Notificacao {
+  id        String   @id @default(cuid())
+  usuarioId String   @map("id_user")
+  projetoId String   @map("id_proj")
+  tipo      String   // 'publicacao' | 'evento' | 'processo'
+  refId     String   @map("ref_id") // id do post/evento/processo (para apagar junto)
+  titulo    String
+  link      String
+  lida      Boolean  @default(false)
+  criadaEm  DateTime @default(now()) @map("criada_em")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, lida, criadaEm])
+  @@index([refId])
+  @@map("notificacao")
+}
+
+// O que cada cargo pode fazer em um projeto (o Líder pode tudo).
+// `cargo` é guardado normalizado (trim + minúsculas) para casar com Membro.cargo.
+model PermissaoCargo {
+  projetoId    String  @map("id_proj")
+  cargo        String
+  publicacoes  Boolean @default(false)
+  eventos      Boolean @default(false)
+  processos    Boolean @default(false)
+  apresentacao Boolean @default(false)
+
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+
+  @@id([projetoId, cargo])
+  @@map("permissao_cargo")
 }
 
 model Usuario {
@@ -51,9 +102,12 @@ model Usuario {
   nome    String
   email   String      @unique
   senha   String
-  
+  curso   String?     // Curso de graduação (opcional)
+
   // Relação reversa com a tabela pivot de membros
-  membros Membro[]
+  membros      Membro[]
+  inscricoes   Inscricao[]
+  notificacoes Notificacao[]
 
   @@map("usuario")
 }

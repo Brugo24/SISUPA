@@ -12,7 +12,7 @@ export default async function Vagas(props: {
 
     return(
         <div>
-            <div className="p-8">
+            <div className="p-4 sm:p-8">
                 <SearchBar placeholder="Pesquise seu Processo Seletivo..."/>
                 <ProcessesScroll query={query}/>
             </div>

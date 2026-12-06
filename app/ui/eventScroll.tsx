@@ -5,14 +5,15 @@ import { EventoComProjeto } from "../lib/definitions";
 import { fetchInitialEvents, fetchEvents } from "../lib/data";
 import ObserverTarget from "./observer";
 import EditEventModal from "./editEventModal";
-import { useIsLeaderOf, useLeaderProjects } from "./PermissionsProvider";
+import { useCan, useProjectsWith } from "./PermissionsProvider";
 
 // `id` = id do projeto (eventos de um projeto só). Sem id = todos os eventos.
 export default function EventScroll({query, id} : {query? : string, id? : string}) {
 
-    const leaderProjects = useLeaderProjects();
-    const isLeaderHere = useIsLeaderOf(id);
-    const canCreate = id ? isLeaderHere : leaderProjects.length > 0;
+    // Projetos em que o usuário pode criar/editar eventos
+    const leaderProjects = useProjectsWith('eventos');
+    const canHere = useCan(id, 'eventos');
+    const canCreate = id ? canHere : leaderProjects.length > 0;
 
     const [creating, setCreating] = useState(false);
     const [editing, setEditing] = useState<EventoComProjeto | null>(null);
@@ -49,7 +50,7 @@ export default function EventScroll({query, id} : {query? : string, id? : string
                     Criar evento
                 </button>
             )}
-            <div className={`flex-row gap-4 flex-wrap grid ${id ? 'grid-cols-2' : 'grid-cols-3'} `} >
+            <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${id ? '' : 'xl:grid-cols-3'}`} >
                 {events.map((event) => (
                     <EventCard
                         key={event.id}

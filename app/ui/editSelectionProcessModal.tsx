@@ -1,12 +1,12 @@
 'use client';
 
 import { useActionState } from "react";
-import { salvarProcessoSeletivoAction, type FormState } from "@/app/lib/content-actions";
+import { excluirProcessoSeletivoAction, salvarProcessoSeletivoAction, type FormState } from "@/app/lib/content-actions";
 import { ProcessoSeletivo } from "@/prisma/lib/generated/prisma-client/browser";
 import { X, Calendar, Link as LinkIcon } from 'lucide-react';
 import ImageDropzone from "./imageDropZone";
 import {
-  FormErrorMessage, ProjectField, SubmitButton, labelClass, inputClass,
+  DeleteButton, FormErrorMessage, ProjectField, SubmitButton, labelClass, inputClass,
   submitWithoutReset, toDateInput, useCloseOnSuccess,
 } from "./formParts";
 
@@ -53,7 +53,7 @@ export default function EditSelectionProcessModal({
 
           {currentProcess
             ? <input type="hidden" name="id" value={currentProcess.id} />
-            : <ProjectField projetoId={projetoId} />}
+            : <ProjectField projetoId={projetoId} permissao="processos" />}
 
           <div>
             <label className={labelClass} htmlFor="titulo">Título</label>
@@ -121,6 +121,13 @@ export default function EditSelectionProcessModal({
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+            {currentProcess && (
+              <DeleteButton
+                action={() => excluirProcessoSeletivoAction(currentProcess.id)}
+                confirmText={`Excluir o processo seletivo "${currentProcess.titulo}"? Isso não pode ser desfeito.`}
+                onDeleted={() => { onSaved?.(); setModal(false); }}
+              />
+            )}
             <button
               type="button"
               onClick={() => setModal(false)}

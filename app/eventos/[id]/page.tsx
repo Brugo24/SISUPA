@@ -1,6 +1,5 @@
 import { fetchEventByID } from "@/app/lib/data";
 import Image from "next/image";
-import ReactMarkdown from 'react-markdown';
 import BannerModalButton from "@/app/ui/BannerModalButton";
 import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
 import EventsWidget from "@/app/ui/eventsWidget";
@@ -23,13 +22,13 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
         });
 
     return(
-        <div className="w-full flex flex-row">
-            <div className="p-4 w-2/3">
+        <div className="w-full flex flex-col lg:flex-row">
+            <div className="p-3 sm:p-4 w-full min-w-0 lg:w-2/3">
                 <BannerModalButton image={bannerImg} isBanner={true}/>
                 <div className="flex flex-row flex-1 my-2">
-                    <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-25 h-25 overflow-hidden">
+                    <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-16 sm:size-25 shrink-0 overflow-hidden">
                         <Image 
-                        className="object-cover"
+                        className="size-full object-cover"
                         src={event?.projeto.foto || `https://ui-avatars.com/api/?name=${event?.projeto.nome}&background=0D8ABC&color=fff&size=128`}
                         alt="Foto do Projeto"
                         unoptimized
@@ -37,8 +36,8 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
                         height={0}
                         />
                     </div>
-                    <div className="flex flex-col ml-5">
-                        <h2 className="text-2xl font-bold">{event?.projeto.nome}</h2>
+                    <div className="flex min-w-0 flex-col ml-3 sm:ml-5">
+                        <h2 className="text-xl sm:text-2xl font-bold break-words">{event?.projeto.nome}</h2>
                         <div className="flex flex-row">
                             <MapPinIcon className="w-4 mr-2"/>
                             <p>{event?.local}</p>
@@ -53,22 +52,12 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
                         </div>
                     </div>
                 </div>
-                <article className="prose dark:prose-invert max-w-none text-lg leading-relaxed mt-5">
-                <h2 className="text-2xl font-bold">{event?.nome}</h2>
-                <ReactMarkdown
-                components={{
-                    img: ({ src, alt }) => {
-                        if (!src || typeof src !== 'string') return null;
-
-                        return (
-                            <BannerModalButton image={src} isBanner={false}/>
-                        );
-                    },
-                }}
-                >{event?.descricao}</ReactMarkdown>
+                <article className="break-words sm:text-lg leading-relaxed mt-5">
+                <h2 className="text-2xl font-bold mb-3">{event?.nome}</h2>
+                <p className="whitespace-pre-line text-gray-800 dark:text-gray-200">{event?.descricao}</p>
             </article>
             </div>
-            <div className=" flex flex-col ml-3 w-1/3 h-fit p-4">
+            <div className="hidden flex-col w-full lg:flex lg:w-1/3 h-fit p-4">
                 {/*Componente vagas novas*/}
                 <EventsWidget/>
                 {/*Componente vagas se encerrando*/}

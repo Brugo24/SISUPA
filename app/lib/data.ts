@@ -2,12 +2,12 @@
 import { Projeto } from "@/prisma/lib/generated/prisma-client/client";
 import { PostComProjeto, ImagemMedia, EventoComProjeto, ProcessWithProject} from "./definitions";
 import { prisma } from "./prisma";
-import { getLeaderProjects } from "./permissions";
+import { getProjectsWith } from "./permissions";
 
-// Posts publicados aparecem para todos; rascunhos e arquivados só para o líder do projeto
+// Posts publicados aparecem para todos; rascunhos e arquivados só para quem pode publicar no projeto
 async function filtroVisibilidadePosts() {
-    const lideres = (await getLeaderProjects()).map((p) => p.id);
-    return { OR: [{ status: 'PUBLICADO' }, { projetoId: { in: lideres } }] };
+    const projetos = await getProjectsWith('publicacoes');
+    return { OR: [{ status: 'PUBLICADO' }, { projetoId: { in: projetos } }] };
 }
 
 export async function fetchPosts(idAtual : string, id?: string) {

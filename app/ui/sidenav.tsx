@@ -13,7 +13,7 @@ export default function SideNav({ user }: SideNavProps){
         <div className="flex h-full flex-col py-4 border-gray-200 dark:border-gray-800 border-r bg-white dark:bg-gray-950">
             <div className="flex grow flex-col justify-between">
                 <NavLinks />
-                <div className="hidden h-auto w-full grow rounded-md bg-gray-50 dark:bg-gray-950 md:block"></div>
+                <div className="h-auto w-full grow rounded-md bg-gray-50 dark:bg-gray-950"></div>
                 <div className="flex items-center gap-2 px-4 py-3">
                     <UserCircleIcon className="w-10 shrink-0 text-gray-500 dark:text-gray-400"/>
                     <div className="min-w-0">
