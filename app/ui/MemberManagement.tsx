@@ -1,8 +1,8 @@
 'use client';
 
 import { useActionState, useEffect, useRef, useState } from 'react';
-import { CheckIcon, TrashIcon, UserPlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { adicionarMembroAction, alterarCargoAction, removerMembroAction } from '../lib/member-actions';
+import { CheckIcon, StarIcon, TrashIcon, UserPlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { adicionarMembroAction, alterarCargoAction, removerMembroAction, tornarLiderAction } from '../lib/member-actions';
 import type { FormState } from '../lib/content-actions';
 import { FormErrorMessage, SubmitButton, inputClass, labelClass, submitWithoutReset } from './formParts';
 import EditButton from './EditButton';
@@ -52,7 +52,7 @@ export function AddMemberForm({ projetoId }: { projetoId: string }) {
   );
 }
 
-// Ações do líder em uma linha da lista: editar cargo e remover
+// Ações do líder em uma linha da lista: editar cargo, tornar líder e remover
 export function MemberRowActions({ projetoId, userId, cargo, nome }: {
   projetoId: string;
   userId: string;
@@ -66,8 +66,9 @@ export function MemberRowActions({ projetoId, userId, cargo, nome }: {
     return result;
   }, initialState);
   const [removeState, removeAction, removePending] = useActionState(removerMembroAction, initialState);
+  const [leaderState, leaderAction, leaderPending] = useActionState(tornarLiderAction, initialState);
 
-  const error = editState.error ?? removeState.error;
+  const error = editState.error ?? removeState.error ?? leaderState.error;
 
   return (
     <div className="flex flex-col items-end gap-1">
@@ -94,6 +95,27 @@ export function MemberRowActions({ projetoId, userId, cargo, nome }: {
       ) : (
         <div className="flex items-center gap-1">
           <EditButton onClick={() => setEditing(true)} label="Cargo" />
+          <form
+            onSubmit={(e) => {
+              if (!confirm(`Tornar ${nome} líder do projeto? Essa pessoa poderá fazer tudo no projeto, inclusive gerenciar membros e promover outros líderes. Só o administrador do sistema consegue tirar alguém da liderança.`)) {
+                e.preventDefault();
+                return;
+              }
+              submitWithoutReset(leaderAction)(e);
+            }}
+          >
+            <input type="hidden" name="projetoId" value={projetoId} />
+            <input type="hidden" name="userId" value={userId} />
+            <button
+              type="submit"
+              disabled={leaderPending}
+              title="Tornar líder do projeto"
+              className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-sky-700 hover:bg-sky-50 hover:cursor-pointer dark:text-sky-300 dark:hover:bg-sky-950/50"
+            >
+              <StarIcon className="h-4 w-4" />
+              Tornar líder
+            </button>
+          </form>
           <form
             onSubmit={(e) => {
               if (!confirm(`Remover ${nome} do projeto?`)) {

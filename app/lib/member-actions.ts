@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "./prisma";
-import { PermissionError, isCargoLider, requireLeader } from "./permissions";
+import { CARGO_LIDER, PermissionError, isCargoLider, requireLeader } from "./permissions";
 import type { FormState } from "./content-actions";
 
 const cargoField = z
@@ -103,6 +103,29 @@ export async function removerMembroAction(_prev: FormState, formData: FormData):
       where: { idUser_idProj: { idUser: userId, idProj: projetoId } },
     });
     revalidatePath(`/projetos/${projetoId}/members`);
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
+// O líder promove um membro a Líder também (o projeto passa a ter mais de um líder).
+// Tirar alguém da liderança continua sendo só com o administrador do sistema.
+export async function tornarLiderAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const projetoId = text(formData, 'projetoId');
+  const userId = text(formData, 'userId');
+
+  try {
+    await requireLeader(projetoId);
+    const result = await findEditableMember(projetoId, userId);
+    if ('error' in result) return { error: result.error };
+
+    await prisma.membro.update({
+      where: { idUser_idProj: { idUser: userId, idProj: projetoId } },
+      data: { cargo: CARGO_LIDER },
+    });
+    // O novo líder ganha os botões de edição em todo o site
+    revalidatePath('/', 'layout');
     return { ok: true };
   } catch (error) {
     return toFormState(error);
