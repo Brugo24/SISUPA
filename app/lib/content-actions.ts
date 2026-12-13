@@ -192,8 +192,7 @@ export async function salvarEventoAction(_prev: FormState, formData: FormData): 
     const [banner] = await collectImages(formData, 'banner');
     const data = {
       ...rest,
-      data: utcDate(dia),
-      horario: utcDate(dia, horario),
+      dataHora: utcDate(dia, horario),
       banner: banner ?? null,
     };
 
@@ -209,8 +208,8 @@ export async function salvarEventoAction(_prev: FormState, formData: FormData): 
       await notificarSeguidores({
         projetoId, tipo: 'evento', refId: novo.id, titulo: data.nome, link: `/eventos/${novo.id}`, autorId,
         detalhes: [
-          { rotulo: 'Data', valor: dataExtenso(data.data) },
-          { rotulo: 'Horário', valor: hora(data.horario) },
+          { rotulo: 'Data', valor: dataExtenso(data.dataHora) },
+          { rotulo: 'Horário', valor: hora(data.dataHora) },
           { rotulo: 'Local', valor: data.local },
         ],
       });

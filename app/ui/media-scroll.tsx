@@ -54,7 +54,7 @@ export default function MediaScroll({id} : {id : string}){
                                 <Image 
                                 className="object-cover"
                                 src={image || "https://placehold.co/100x100?text=?"}
-                                alt="Imagem do post"
+                                alt={`Imagem ${index + 1} de uma publicação`}
                                 fill
                                 unoptimized
                                 />

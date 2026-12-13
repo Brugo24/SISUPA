@@ -5,6 +5,8 @@ import BannerModalButton from "@/app/ui/BannerModalButton";
 import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
 import { EventoComProjeto } from "../lib/definitions";
 import { createPortal } from "react-dom";
+import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useEscapeToClose } from "./formParts";
 
 export default function EventModal({
   event,
@@ -14,20 +16,23 @@ export default function EventModal({
   setModal: Function;
 }) {
   const bannerImg = event?.banner || '/placeholder/placeholder_banner.jpg';
+  useEscapeToClose(() => setModal(false));
 
-  const horario = new Date(event?.horario || '').toLocaleTimeString('pt-BR', {
+  const horario = new Date(event?.dataHora || '').toLocaleTimeString('pt-BR', {
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'UTC',
   });
 
-  const diaDaSemana = new Date(event?.data || '').toLocaleDateString('pt-BR', {
+  const diaDaSemana = new Date(event?.dataHora || '').toLocaleDateString('pt-BR', {
     weekday: 'long',
     timeZone: 'UTC',
   });
 
   const modalContent = (
     <div
+      role="dialog"
+      aria-modal="true"
       className="fixed flex items-center bg-black/85 inset-0 justify-center z-20 p-3 sm:p-6"
       onClick={() => setModal(false)}
     >
@@ -35,11 +40,21 @@ export default function EventModal({
         className="w-full max-w-4xl max-h-full rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1">
+        <div className="flex justify-end px-2 pt-2">
+          <button
+            type="button"
+            onClick={() => setModal(false)}
+            aria-label="Fechar"
+            className="rounded-lg p-1.5 text-gray-500 hover:cursor-pointer hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700"
+          >
+            <XMarkIcon className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="px-4 pb-4 sm:px-6 sm:pb-6 overflow-y-auto flex-1">
           
           {/* Banner principal em destaque no topo */}
           {bannerImg && (
-            <BannerModalButton image={bannerImg} isBanner={true} />
+            <BannerModalButton image={bannerImg} isBanner={true} alt={`Banner do evento ${event.nome}`} />
           )}
 
           {/* Dados do Projeto e Horários */}
@@ -51,7 +66,7 @@ export default function EventModal({
                   event?.projeto.foto ||
                   `https://ui-avatars.com/api/?name=${event?.projeto.nome}&background=0D8ABC&color=fff&size=128`
                 }
-                alt="Foto do Projeto"
+                alt={`Foto do projeto ${event.projeto.nome}`}
                 unoptimized
                 width={80}
                 height={80}
@@ -70,7 +85,7 @@ export default function EventModal({
                 <CalendarDaysIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
                 <p className="capitalize">
                   {diaDaSemana},{' '}
-                  {event?.data ? new Date(event.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : ''}
+                  {event?.dataHora ? new Date(event.dataHora).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : ''}
                 </p>
               </div>
 

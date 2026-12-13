@@ -29,8 +29,7 @@ export type EventoMinAggregateOutputType = {
   nome: string | null
   descricao: string | null
   local: string | null
-  data: Date | null
-  horario: Date | null
+  dataHora: Date | null
   banner: string | null
   projetoId: string | null
 }
@@ -40,8 +39,7 @@ export type EventoMaxAggregateOutputType = {
   nome: string | null
   descricao: string | null
   local: string | null
-  data: Date | null
-  horario: Date | null
+  dataHora: Date | null
   banner: string | null
   projetoId: string | null
 }
@@ -51,8 +49,7 @@ export type EventoCountAggregateOutputType = {
   nome: number
   descricao: number
   local: number
-  data: number
-  horario: number
+  dataHora: number
   banner: number
   projetoId: number
   _all: number
@@ -64,8 +61,7 @@ export type EventoMinAggregateInputType = {
   nome?: true
   descricao?: true
   local?: true
-  data?: true
-  horario?: true
+  dataHora?: true
   banner?: true
   projetoId?: true
 }
@@ -75,8 +71,7 @@ export type EventoMaxAggregateInputType = {
   nome?: true
   descricao?: true
   local?: true
-  data?: true
-  horario?: true
+  dataHora?: true
   banner?: true
   projetoId?: true
 }
@@ -86,8 +81,7 @@ export type EventoCountAggregateInputType = {
   nome?: true
   descricao?: true
   local?: true
-  data?: true
-  horario?: true
+  dataHora?: true
   banner?: true
   projetoId?: true
   _all?: true
@@ -170,8 +164,7 @@ export type EventoGroupByOutputType = {
   nome: string
   descricao: string
   local: string
-  data: Date
-  horario: Date
+  dataHora: Date
   banner: string | null
   projetoId: string
   _count: EventoCountAggregateOutputType | null
@@ -202,8 +195,7 @@ export type EventoWhereInput = {
   nome?: Prisma.StringFilter<"Evento"> | string
   descricao?: Prisma.StringFilter<"Evento"> | string
   local?: Prisma.StringFilter<"Evento"> | string
-  data?: Prisma.DateTimeFilter<"Evento"> | Date | string
-  horario?: Prisma.DateTimeFilter<"Evento"> | Date | string
+  dataHora?: Prisma.DateTimeFilter<"Evento"> | Date | string
   banner?: Prisma.StringNullableFilter<"Evento"> | string | null
   projetoId?: Prisma.StringFilter<"Evento"> | string
   projeto?: Prisma.XOR<Prisma.ProjetoScalarRelationFilter, Prisma.ProjetoWhereInput>
@@ -214,8 +206,7 @@ export type EventoOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
   local?: Prisma.SortOrder
-  data?: Prisma.SortOrder
-  horario?: Prisma.SortOrder
+  dataHora?: Prisma.SortOrder
   banner?: Prisma.SortOrderInput | Prisma.SortOrder
   projetoId?: Prisma.SortOrder
   projeto?: Prisma.ProjetoOrderByWithRelationInput
@@ -229,8 +220,7 @@ export type EventoWhereUniqueInput = Prisma.AtLeast<{
   nome?: Prisma.StringFilter<"Evento"> | string
   descricao?: Prisma.StringFilter<"Evento"> | string
   local?: Prisma.StringFilter<"Evento"> | string
-  data?: Prisma.DateTimeFilter<"Evento"> | Date | string
-  horario?: Prisma.DateTimeFilter<"Evento"> | Date | string
+  dataHora?: Prisma.DateTimeFilter<"Evento"> | Date | string
   banner?: Prisma.StringNullableFilter<"Evento"> | string | null
   projetoId?: Prisma.StringFilter<"Evento"> | string
   projeto?: Prisma.XOR<Prisma.ProjetoScalarRelationFilter, Prisma.ProjetoWhereInput>
@@ -241,8 +231,7 @@ export type EventoOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
   local?: Prisma.SortOrder
-  data?: Prisma.SortOrder
-  horario?: Prisma.SortOrder
+  dataHora?: Prisma.SortOrder
   banner?: Prisma.SortOrderInput | Prisma.SortOrder
   projetoId?: Prisma.SortOrder
   _count?: Prisma.EventoCountOrderByAggregateInput
@@ -258,8 +247,7 @@ export type EventoScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"Evento"> | string
   descricao?: Prisma.StringWithAggregatesFilter<"Evento"> | string
   local?: Prisma.StringWithAggregatesFilter<"Evento"> | string
-  data?: Prisma.DateTimeWithAggregatesFilter<"Evento"> | Date | string
-  horario?: Prisma.DateTimeWithAggregatesFilter<"Evento"> | Date | string
+  dataHora?: Prisma.DateTimeWithAggregatesFilter<"Evento"> | Date | string
   banner?: Prisma.StringNullableWithAggregatesFilter<"Evento"> | string | null
   projetoId?: Prisma.StringWithAggregatesFilter<"Evento"> | string
 }
@@ -269,8 +257,7 @@ export type EventoCreateInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
   projeto: Prisma.ProjetoCreateNestedOneWithoutEventosInput
 }
@@ -280,8 +267,7 @@ export type EventoUncheckedCreateInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
   projetoId: string
 }
@@ -291,8 +277,7 @@ export type EventoUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projeto?: Prisma.ProjetoUpdateOneRequiredWithoutEventosNestedInput
 }
@@ -302,8 +287,7 @@ export type EventoUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projetoId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -313,8 +297,7 @@ export type EventoCreateManyInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
   projetoId: string
 }
@@ -324,8 +307,7 @@ export type EventoUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -334,8 +316,7 @@ export type EventoUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projetoId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -355,8 +336,7 @@ export type EventoCountOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
   local?: Prisma.SortOrder
-  data?: Prisma.SortOrder
-  horario?: Prisma.SortOrder
+  dataHora?: Prisma.SortOrder
   banner?: Prisma.SortOrder
   projetoId?: Prisma.SortOrder
 }
@@ -366,8 +346,7 @@ export type EventoMaxOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
   local?: Prisma.SortOrder
-  data?: Prisma.SortOrder
-  horario?: Prisma.SortOrder
+  dataHora?: Prisma.SortOrder
   banner?: Prisma.SortOrder
   projetoId?: Prisma.SortOrder
 }
@@ -377,8 +356,7 @@ export type EventoMinOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
   local?: Prisma.SortOrder
-  data?: Prisma.SortOrder
-  horario?: Prisma.SortOrder
+  dataHora?: Prisma.SortOrder
   banner?: Prisma.SortOrder
   projetoId?: Prisma.SortOrder
 }
@@ -430,8 +408,7 @@ export type EventoCreateWithoutProjetoInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
 }
 
@@ -440,8 +417,7 @@ export type EventoUncheckedCreateWithoutProjetoInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
 }
 
@@ -479,8 +455,7 @@ export type EventoScalarWhereInput = {
   nome?: Prisma.StringFilter<"Evento"> | string
   descricao?: Prisma.StringFilter<"Evento"> | string
   local?: Prisma.StringFilter<"Evento"> | string
-  data?: Prisma.DateTimeFilter<"Evento"> | Date | string
-  horario?: Prisma.DateTimeFilter<"Evento"> | Date | string
+  dataHora?: Prisma.DateTimeFilter<"Evento"> | Date | string
   banner?: Prisma.StringNullableFilter<"Evento"> | string | null
   projetoId?: Prisma.StringFilter<"Evento"> | string
 }
@@ -490,8 +465,7 @@ export type EventoCreateManyProjetoInput = {
   nome: string
   descricao: string
   local: string
-  data: Date | string
-  horario: Date | string
+  dataHora: Date | string
   banner?: string | null
 }
 
@@ -500,8 +474,7 @@ export type EventoUpdateWithoutProjetoInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -510,8 +483,7 @@ export type EventoUncheckedUpdateWithoutProjetoInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -520,8 +492,7 @@ export type EventoUncheckedUpdateManyWithoutProjetoInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   descricao?: Prisma.StringFieldUpdateOperationsInput | string
   local?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -532,8 +503,7 @@ export type EventoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   nome?: boolean
   descricao?: boolean
   local?: boolean
-  data?: boolean
-  horario?: boolean
+  dataHora?: boolean
   banner?: boolean
   projetoId?: boolean
   projeto?: boolean | Prisma.ProjetoDefaultArgs<ExtArgs>
@@ -544,8 +514,7 @@ export type EventoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   nome?: boolean
   descricao?: boolean
   local?: boolean
-  data?: boolean
-  horario?: boolean
+  dataHora?: boolean
   banner?: boolean
   projetoId?: boolean
   projeto?: boolean | Prisma.ProjetoDefaultArgs<ExtArgs>
@@ -556,8 +525,7 @@ export type EventoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   nome?: boolean
   descricao?: boolean
   local?: boolean
-  data?: boolean
-  horario?: boolean
+  dataHora?: boolean
   banner?: boolean
   projetoId?: boolean
   projeto?: boolean | Prisma.ProjetoDefaultArgs<ExtArgs>
@@ -568,13 +536,12 @@ export type EventoSelectScalar = {
   nome?: boolean
   descricao?: boolean
   local?: boolean
-  data?: boolean
-  horario?: boolean
+  dataHora?: boolean
   banner?: boolean
   projetoId?: boolean
 }
 
-export type EventoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "descricao" | "local" | "data" | "horario" | "banner" | "projetoId", ExtArgs["result"]["evento"]>
+export type EventoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "descricao" | "local" | "dataHora" | "banner" | "projetoId", ExtArgs["result"]["evento"]>
 export type EventoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projeto?: boolean | Prisma.ProjetoDefaultArgs<ExtArgs>
 }
@@ -595,8 +562,7 @@ export type $EventoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     nome: string
     descricao: string
     local: string
-    data: Date
-    horario: Date
+    dataHora: Date
     banner: string | null
     projetoId: string
   }, ExtArgs["result"]["evento"]>
@@ -1027,8 +993,7 @@ export interface EventoFieldRefs {
   readonly nome: Prisma.FieldRef<"Evento", 'String'>
   readonly descricao: Prisma.FieldRef<"Evento", 'String'>
   readonly local: Prisma.FieldRef<"Evento", 'String'>
-  readonly data: Prisma.FieldRef<"Evento", 'DateTime'>
-  readonly horario: Prisma.FieldRef<"Evento", 'DateTime'>
+  readonly dataHora: Prisma.FieldRef<"Evento", 'DateTime'>
   readonly banner: Prisma.FieldRef<"Evento", 'String'>
   readonly projetoId: Prisma.FieldRef<"Evento", 'String'>
 }

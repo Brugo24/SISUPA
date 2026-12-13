@@ -9,7 +9,7 @@ export default function ProjectCard({projeto} : {projeto : Projeto}){
                 <Image
                 className="object-cover"
                 src={projeto.banner || '/placeholder/placeholder_banner.jpg'}
-                alt="Banner do projeto"
+                alt={`Banner do projeto ${projeto.nome}`}
                 fill
                 unoptimized
                 />
@@ -19,7 +19,7 @@ export default function ProjectCard({projeto} : {projeto : Projeto}){
                     <Image 
                     className="object-cover"
                     src={projeto.foto || `https://ui-avatars.com/api/?name=${projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                    alt="Foto do projeto"
+                    alt={`Foto do projeto ${projeto.nome}`}
                     width={120}
                     height={120}
                     unoptimized

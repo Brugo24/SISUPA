@@ -71,7 +71,7 @@ export function MemberRowActions({ projetoId, userId, cargo, nome }: {
   const error = editState.error ?? removeState.error ?? leaderState.error;
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="ml-auto flex flex-col items-end gap-1">
       {editing ? (
         <form onSubmit={submitWithoutReset(editAction)} className="flex items-center gap-1">
           <input type="hidden" name="projetoId" value={projetoId} />
@@ -93,7 +93,7 @@ export function MemberRowActions({ projetoId, userId, cargo, nome }: {
           </button>
         </form>
       ) : (
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-end gap-1">
           <EditButton onClick={() => setEditing(true)} label="Cargo" />
           <form
             onSubmit={(e) => {

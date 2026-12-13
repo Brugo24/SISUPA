@@ -77,10 +77,8 @@ export async function excluirUsuarioAction(userId: string): Promise<FormState> {
     const adminId = await requireAdmin();
     if (userId === adminId) return { error: 'Você não pode excluir a sua própria conta por aqui.' };
 
-    await prisma.$transaction([
-      prisma.membro.deleteMany({ where: { idUser: userId } }),
-      prisma.usuario.delete({ where: { id: userId } }),
-    ]);
+    // Vínculos com projetos, inscrições e notificações apagam em cascata
+    await prisma.usuario.delete({ where: { id: userId } });
     revalidatePath('/admin/usuarios');
     return { ok: true };
   } catch (error) {
@@ -181,14 +179,8 @@ export async function criarProjetoAction(_prev: FormState, formData: FormData): 
 export async function excluirProjetoAction(id: string): Promise<FormState> {
   try {
     await requireAdmin();
-    await prisma.$transaction([
-      prisma.post.deleteMany({ where: { projetoId: id } }),
-      prisma.evento.deleteMany({ where: { projetoId: id } }),
-      prisma.processoSeletivo.deleteMany({ where: { projetoId: id } }),
-      prisma.membro.deleteMany({ where: { idProj: id } }),
-      // permissao_cargo, inscricao e notificacao apagam em cascata
-      prisma.projeto.delete({ where: { id } }),
-    ]);
+    // Publicações, eventos, processos, membros, permissões, seguidores e notificações apagam em cascata
+    await prisma.projeto.delete({ where: { id } });
     revalidatePath('/', 'layout');
     return { ok: true };
   } catch (error) {

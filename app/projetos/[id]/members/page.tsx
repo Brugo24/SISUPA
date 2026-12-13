@@ -45,7 +45,7 @@ export default async function MembrosDoProjeto({params} : {params : Promise<{id 
             ) : (
                 <ul className="divide-y divide-gray-200 dark:divide-gray-800 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                     {lista.map((m) => (
-                        <li key={m.idUser} className="flex items-center gap-3 px-4 py-3">
+                        <li key={m.idUser} className="flex flex-wrap items-center gap-3 px-4 py-3">
                             <UserCircleIcon className="h-10 w-10 shrink-0 text-gray-400 dark:text-gray-500" />
                             <div className="min-w-0 grow">
                                 <p className="flex items-center gap-2 font-semibold text-gray-900 dark:text-gray-100">

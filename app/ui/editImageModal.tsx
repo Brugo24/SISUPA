@@ -2,6 +2,7 @@
 
 import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { X, Check, ZoomIn, ZoomOut, Move } from 'lucide-react';
+import { useEscapeToClose } from './formParts';
 
 interface Props {
   imageSrc: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }: Props) {
+  useEscapeToClose(onCancel);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -129,7 +131,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-gray-900 shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Topo do Modal */}
@@ -138,7 +140,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
             <Move className="h-5 w-5 text-blue-600 dark:text-blue-400" />
             <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Ajustar Enquadramento do Banner</h3>
           </div>
-          <button onClick={onCancel} className="rounded-lg p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
+          <button onClick={onCancel} aria-label="Fechar" className="rounded-lg p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -163,7 +165,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
             <img
               ref={imageRef}
               src={imageSrc}
-              alt="Enquadramento"
+              alt="Imagem a ser recortada"
               draggable={false}
               style={{
                 transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,

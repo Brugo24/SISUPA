@@ -165,7 +165,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
             >
               <img
                 src={img.url}
-                alt="Banner cortado"
+                alt="Pré-visualização da imagem enviada"
                 className="h-full w-full object-cover"
               />
 

@@ -6,6 +6,7 @@ import { Post } from "@/prisma/lib/generated/prisma-client/browser";
 import { X } from 'lucide-react';
 import ImageDropzone from "./imageDropZone";
 import { DeleteButton, FormErrorMessage, ProjectField, SubmitButton, inputClass, labelClass, submitWithoutReset, useCloseOnSuccess } from "./formParts";
+import { useEscapeToClose } from "./formParts";
 
 interface Props {
   setModal: (open: boolean) => void;
@@ -28,9 +29,10 @@ function parseImagens(imagens: string | null | undefined): string[] {
 export default function EditPostModal({ setModal, currentPost, projetoId, onSaved }: Props) {
   const [state, formAction, pending] = useActionState(salvarPostAction, initialState);
   useCloseOnSuccess(state, () => setModal(false), onSaved);
+  useEscapeToClose(() => setModal(false));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-gray-900 shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
 
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4 shrink-0">

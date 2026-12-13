@@ -9,6 +9,7 @@ import {
   DeleteButton, FormErrorMessage, ProjectField, SubmitButton, labelClass, inputClass,
   submitWithoutReset, toDateInput, toTimeInput, useCloseOnSuccess,
 } from "./formParts";
+import { useEscapeToClose } from "./formParts";
 
 const iconFieldClass =
   'flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-900';
@@ -24,9 +25,10 @@ export default function EditEventModal({ setModal, currentEvent, projetoId, onSa
 }) {
   const [state, formAction, pending] = useActionState(salvarEventoAction, initialState);
   useCloseOnSuccess(state, () => setModal(false), onSaved);
+  useEscapeToClose(() => setModal(false));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-gray-900 shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
 
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4 shrink-0">
@@ -60,7 +62,7 @@ export default function EditEventModal({ setModal, currentEvent, projetoId, onSa
               <label className={labelClass} htmlFor="data">Data</label>
               <div className={iconFieldClass}>
                 <Calendar className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-                <input id="data" type="date" name="data" defaultValue={toDateInput(currentEvent?.data)} required className={iconInputClass} />
+                <input id="data" type="date" name="data" defaultValue={toDateInput(currentEvent?.dataHora)} required className={iconInputClass} />
               </div>
             </div>
 
@@ -68,7 +70,7 @@ export default function EditEventModal({ setModal, currentEvent, projetoId, onSa
               <label className={labelClass} htmlFor="horario">Horário</label>
               <div className={iconFieldClass}>
                 <Clock className="h-4 w-4 text-gray-400 dark:text-gray-500" />
-                <input id="horario" type="time" name="horario" defaultValue={toTimeInput(currentEvent?.horario)} required className={iconInputClass} />
+                <input id="horario" type="time" name="horario" defaultValue={toTimeInput(currentEvent?.dataHora)} required className={iconInputClass} />
               </div>
             </div>
           </div>

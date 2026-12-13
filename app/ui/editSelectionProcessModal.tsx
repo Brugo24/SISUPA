@@ -9,6 +9,7 @@ import {
   DeleteButton, FormErrorMessage, ProjectField, SubmitButton, labelClass, inputClass,
   submitWithoutReset, toDateInput, useCloseOnSuccess,
 } from "./formParts";
+import { useEscapeToClose } from "./formParts";
 
 const iconFieldClass =
   'flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-900';
@@ -29,9 +30,10 @@ export default function EditSelectionProcessModal({
 }) {
   const [state, formAction, pending] = useActionState(salvarProcessoSeletivoAction, initialState);
   useCloseOnSuccess(state, () => setModal(false), onSaved);
+  useEscapeToClose(() => setModal(false));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-gray-900 shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
 
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4 shrink-0">

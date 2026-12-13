@@ -23,10 +23,11 @@ export default function SearchBar({placeholder} : {placeholder : string}) {
 
     return(
         <div className="w-full h-8 flex border border-gray-500 dark:border-gray-700 rounded-md mb-4">
-            <MagnifyingGlassIcon className="w-6"/>
+            <MagnifyingGlassIcon className="w-6" aria-hidden="true"/>
             <input
             className=" w-full ml-2"
             placeholder={placeholder}
+            aria-label={placeholder}
             defaultValue={searchParams.get('query')?.toString()}
             onChange={(e) => {
                 search(e.target.value.trim());

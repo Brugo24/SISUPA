@@ -247,7 +247,7 @@ export async function fetchInitialEvents(query?: string, id?: string) {
             projetoId: id,
         },
         orderBy:{
-            data: "asc"
+            dataHora: "asc"
         },
         include:{
             projeto:{
@@ -286,7 +286,7 @@ export async function fetchEvents(lastID: string, query?: string, id?: string) {
             projetoId: id,
         },
         orderBy:{
-            data: "asc"
+            dataHora: "asc"
         },
         include:{
             projeto:{
@@ -316,7 +316,7 @@ export async function fetchEventsforWidget() {
             }
         },
         orderBy:{
-            data: "asc"
+            dataHora: "asc"
         }
     })
 

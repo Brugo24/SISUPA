@@ -17,7 +17,7 @@ export default function SelectionProcessCard({process, onEdit} : {process: Proce
                 <Image 
                 className="size-full object-cover"
                 src={process.projeto.foto || `https://ui-avatars.com/api/?name=${process.projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                alt="Foto do projeto"
+                alt={`Foto do projeto ${process.projeto.nome}`}
                 width={80}
                 height={80}
                 unoptimized

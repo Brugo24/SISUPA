@@ -10,13 +10,13 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
 
     const [modal, setModal] = useState<boolean>(false);
 
-    const horario = new Date(event.horario).toLocaleTimeString('pt-BR', {
+    const horario = new Date(event.dataHora).toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
         timeZone: 'UTC'
         });
 
-    const diaDaSemana = new Date(event.data).toLocaleDateString('pt-BR', {
+    const diaDaSemana = new Date(event.dataHora).toLocaleDateString('pt-BR', {
         weekday: 'long',
         timeZone: 'UTC'
         });
@@ -28,7 +28,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                     <Image 
                         className="object-cover"
                         src={event.projeto.foto || `https://ui-avatars.com/api/?name=${event.projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                        alt="Foto do projeto"
+                        alt={`Foto do projeto ${event.projeto.nome}`}
                         width={50} 
                         height={50}
                         unoptimized
@@ -38,7 +38,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                     <p className="text-left text-md font-bold line-clamp-1">{event.nome}</p>
                     <div className="flex flex-row">
                         <CalendarDaysIcon className="w-4 mr-2"/>
-                        <p>{diaDaSemana} {event.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+                        <p>{diaDaSemana} {event.dataHora.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
                     </div>
                     <div className="flex flex-row">
                         <ClockIcon className="w-4 mr-2"/>

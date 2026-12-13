@@ -37,11 +37,11 @@ async function buscar(tipo: TipoConteudo, query: string, page: number): Promise<
         const where = query ? { OR: [{ nome: contains(query) }, porProjeto] } : {};
         const [total, eventos] = await Promise.all([
             prisma.evento.count({ where }),
-            prisma.evento.findMany({ where, include: { projeto: projetoSelect }, orderBy: { data: 'desc' }, ...paginacao }),
+            prisma.evento.findMany({ where, include: { projeto: projetoSelect }, orderBy: { dataHora: 'desc' }, ...paginacao }),
         ]);
         return {
             total,
-            itens: eventos.map((e) => ({ id: e.id, titulo: e.nome, projeto: e.projeto, data: e.data, link: `/eventos/${e.id}` })),
+            itens: eventos.map((e) => ({ id: e.id, titulo: e.nome, projeto: e.projeto, data: e.dataHora, link: `/eventos/${e.id}` })),
         };
     }
 

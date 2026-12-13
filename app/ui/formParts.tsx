@@ -122,3 +122,15 @@ export function toTimeInput(data: Date | string | undefined | null) {
   if (!data) return '';
   return new Date(data).toISOString().slice(11, 16);
 }
+
+// Acessibilidade dos modais: a tecla Esc fecha (WCAG 2.1.2, sem armadilha de teclado)
+export function useEscapeToClose(close: () => void) {
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') close();
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}

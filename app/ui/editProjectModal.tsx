@@ -6,6 +6,7 @@ import { salvarProjetoAction, type FormState } from "@/app/lib/content-actions";
 import EditButton from "./EditButton";
 import { useCan } from "./PermissionsProvider";
 import { FormErrorMessage, SubmitButton, inputClass, labelClass, submitWithoutReset, useCloseOnSuccess } from "./formParts";
+import { useEscapeToClose } from "./formParts";
 
 type ProjetoEditavel = { id: string; descricaoCurta: string; descricao: string | null };
 
@@ -28,9 +29,10 @@ export default function EditProjectButton({ projeto }: { projeto: ProjetoEditave
 function EditProjectModal({ projeto, close }: { projeto: ProjetoEditavel; close: () => void }) {
   const [state, formAction, pending] = useActionState(salvarProjetoAction, initialState);
   useCloseOnSuccess(state, close);
+  useEscapeToClose(close);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-gray-900 shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
 
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4 shrink-0">

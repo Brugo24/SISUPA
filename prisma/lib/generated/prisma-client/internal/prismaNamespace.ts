@@ -1221,8 +1221,7 @@ export const EventoScalarFieldEnum = {
   nome: 'nome',
   descricao: 'descricao',
   local: 'local',
-  data: 'data',
-  horario: 'horario',
+  dataHora: 'dataHora',
   banner: 'banner',
   projetoId: 'projetoId'
 } as const

@@ -28,7 +28,7 @@ export default function PostComponent({post, onEdit} : {post : PostComProjeto, o
                 <Image
                     className="size-12 shrink-0 rounded-full object-cover border-2 border-black dark:border-gray-600"
                     src={post.projeto.foto || `https://ui-avatars.com/api/?name=${post.projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                    alt= "Foto do Projeto"
+                    alt={`Foto do projeto ${post.projeto.nome}`}
                     width={48}
                     height={48}
                     unoptimized
@@ -48,7 +48,7 @@ export default function PostComponent({post, onEdit} : {post : PostComProjeto, o
             </div>
             <p className="mt-3 mx-1 sm:mx-2 whitespace-pre-line break-words">{post.corpo}</p>
            <div className="mt-4 w-full sm:px-4">
-                <GaleriaPost postImgs={postImgs}/>
+                <GaleriaPost postImgs={postImgs} titulo={post.titulo}/>
            </div>
         </div>
     )

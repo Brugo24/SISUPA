@@ -6,6 +6,8 @@ import { createPortal } from "react-dom";
 import { ProcessWithProject } from "../lib/definitions";
 import Link from 'next/link';
 import { CalendarDaysIcon, LinkIcon } from "@heroicons/react/16/solid";
+import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useEscapeToClose } from "./formParts";
 
 export default function SelectionProcessModal({
   process,
@@ -16,9 +18,12 @@ export default function SelectionProcessModal({
 }) {
   // Captura o banner ou imagem associada ao processo (se houver)
   const imagemProcesso = process.imagem || (process as any).imagem;
+  useEscapeToClose(() => setModal(false));
 
   const conteudoModal = (
     <div
+      role="dialog"
+      aria-modal="true"
       className="fixed flex items-center bg-black/85 inset-0 justify-center z-20 p-3 sm:p-6"
       onClick={() => setModal(false)}
     >
@@ -26,7 +31,17 @@ export default function SelectionProcessModal({
         className="w-full max-w-4xl max-h-full rounded-md bg-gray-100 dark:bg-gray-800 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+        <div className="flex justify-end px-2 pt-2">
+          <button
+            type="button"
+            onClick={() => setModal(false)}
+            aria-label="Fechar"
+            className="rounded-lg p-1.5 text-gray-500 hover:cursor-pointer hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700"
+          >
+            <XMarkIcon className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="px-4 pb-4 sm:px-6 sm:pb-6 overflow-y-auto flex-1 space-y-6">
           
           {/* Cabeçalho do Modal */}
           <div className="flex flex-row">
@@ -37,7 +52,7 @@ export default function SelectionProcessModal({
                   process.projeto.foto ||
                   `https://ui-avatars.com/api/?name=${process.projeto.nome}&background=0D8ABC&color=fff&size=128`
                 }
-                alt="Foto do projeto"
+                alt={`Foto do projeto ${process.projeto.nome}`}
                 width={80}
                 height={80}
                 unoptimized
@@ -78,7 +93,7 @@ export default function SelectionProcessModal({
             {/* Imagem / Banner no Final do Texto */}
             {imagemProcesso && (
               <div className="mt-6 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm">
-                <BannerModalButton image={imagemProcesso} isBanner={true} />
+                <BannerModalButton image={imagemProcesso} isBanner={true} alt={`Imagem do processo seletivo ${process.titulo}`} />
               </div>
             )}
           </div>

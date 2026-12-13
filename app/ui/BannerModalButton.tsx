@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useState } from "react"
 import ModalDeImagens from "./modalImagens";
 
-export default function BannerModalButton({image, isBanner} : {image: string, isBanner : boolean}){
+export default function BannerModalButton({image, isBanner, alt} : {image: string, isBanner : boolean, alt: string}){
     const bannerImg = [image]
     const [modalImage, setModalImage] = useState<number|null>();
 
@@ -15,17 +15,18 @@ export default function BannerModalButton({image, isBanner} : {image: string, is
     if(isBanner){
         return(
             <div className="">
-                <button className="relative w-full h-40 my-4 overflow-hidden rounded-2xl hover:cursor-pointer group" onClick={(e) => abrirModal(0)}>
+                <button className="relative w-full h-40 my-4 overflow-hidden rounded-2xl hover:cursor-pointer group" onClick={(e) => abrirModal(0)} aria-label={`Ampliar: ${alt}`}>
                     <Image 
                     className="object-cover object-[50%_50%] rounded-2xl"
                     src={image}
-                    alt="Imagem do Post"
+                    alt={alt}
                     fill
                     unoptimized
                     />
                 </button>
                 {modalImage != null && (
                     <ModalDeImagens
+                    descricao={alt}
                     modalImage={0}
                     setModalImage={setModalImage}
                     postImgs={bannerImg}
@@ -40,7 +41,7 @@ export default function BannerModalButton({image, isBanner} : {image: string, is
                     <Image 
                     className="object-cover object-[50%_50%] rounded-2xl"
                     src={image}
-                    alt="Imagem do Post"
+                    alt={alt}
                     width={1200}
                     height={0}
                     unoptimized
@@ -48,6 +49,7 @@ export default function BannerModalButton({image, isBanner} : {image: string, is
                 </button>
                 {modalImage != null && (
                     <ModalDeImagens
+                    descricao={alt}
                     modalImage={0}
                     setModalImage={setModalImage}
                     postImgs={bannerImg}

@@ -21,8 +21,8 @@ model Post {
   status    String
   postadoEm DateTime @default(now()) @map("postado_em")
 
-  // Relação: Um Post pertence a um Projeto
-  projeto   Projeto  @relation(fields: [projetoId], references: [id])
+  // Relação: Um Post pertence a um Projeto (apagado junto com o projeto)
+  projeto   Projeto  @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 
   @@map("posts") // Garante que a tabela no PostgreSQL se chamará 'posts'
 }
@@ -121,8 +121,8 @@ model Membro {
   admissao DateTime
 
   // Configuração das chaves estrangeiras
-  usuario  Usuario  @relation(fields: [idUser], references: [id])
-  projeto  Projeto  @relation(fields: [idProj], references: [id])
+  usuario  Usuario  @relation(fields: [idUser], references: [id], onDelete: Cascade)
+  projeto  Projeto  @relation(fields: [idProj], references: [id], onDelete: Cascade)
 
   @@id([idUser, idProj]) // Chave primária composta (idUser + idProj) como você definiu
   @@map("membro")
@@ -138,8 +138,8 @@ model ProcessoSeletivo {
   postadoEm DateTime @default(now()) @map("postado_em")
   imagem     String?     
 
-  // Relação: Um Processo Seletivo pertence a um Projeto
-  projeto    Projeto  @relation(fields: [projetoId], references: [id])
+  // Relação: Um Processo Seletivo pertence a um Projeto (apagado junto com o projeto)
+  projeto    Projeto  @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 
   @@map("processo_seletivo")
 }
@@ -149,13 +149,12 @@ model Evento {
   nome      String
   descricao String
   local     String
-  data      DateTime
-  horario   DateTime
+  dataHora  DateTime @map("horario") // Data e horário do evento num campo só
   banner    String?
   projetoId String      @map("projeto")
 
-  // Relação: Um Evento pertence a um Projeto
-  projeto   Projeto  @relation(fields: [projetoId], references: [id])
+  // Relação: Um Evento pertence a um Projeto (apagado junto com o projeto)
+  projeto   Projeto  @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 
   @@map("evento")
 }

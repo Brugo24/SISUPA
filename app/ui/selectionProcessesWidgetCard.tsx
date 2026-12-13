@@ -18,7 +18,7 @@ export default function SelectionProcessesWidgetCard({selectionProcess} : {selec
                     <Image 
                         className="object-cover"
                         src={selectionProcess.projeto.foto || `https://ui-avatars.com/api/?name=${selectionProcess.projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                        alt="Foto do projeto"
+                        alt={`Foto do projeto ${selectionProcess.projeto.nome}`}
                         width={50} 
                         height={50}
                         unoptimized

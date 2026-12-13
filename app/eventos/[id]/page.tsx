@@ -10,13 +10,13 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
     const event = await fetchEventByID(id);
     const bannerImg = event?.banner || '/placeholder/placeholder_banner.jpg';
 
-    const horario = new Date(event?.horario || '').toLocaleTimeString('pt-BR', {
+    const horario = new Date(event?.dataHora || '').toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
         timeZone: 'UTC'
         });
 
-    const diaDaSemana = new Date(event?.data || '').toLocaleDateString('pt-BR', {
+    const diaDaSemana = new Date(event?.dataHora || '').toLocaleDateString('pt-BR', {
         weekday: 'long',
         timeZone: 'UTC'
         });
@@ -24,13 +24,13 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
     return(
         <div className="w-full flex flex-col lg:flex-row">
             <div className="p-3 sm:p-4 w-full min-w-0 lg:w-2/3">
-                <BannerModalButton image={bannerImg} isBanner={true}/>
+                <BannerModalButton image={bannerImg} isBanner={true} alt={`Banner do evento ${event?.nome ?? ""}`}/>
                 <div className="flex flex-row flex-1 my-2">
                     <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-16 sm:size-25 shrink-0 overflow-hidden">
                         <Image 
                         className="size-full object-cover"
                         src={event?.projeto.foto || `https://ui-avatars.com/api/?name=${event?.projeto.nome}&background=0D8ABC&color=fff&size=128`}
-                        alt="Foto do Projeto"
+                        alt={`Foto do projeto ${event?.projeto.nome ?? ""}`}
                         unoptimized
                         width={1200}
                         height={0}
@@ -44,7 +44,7 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
                         </div>
                         <div className="flex flex-row">
                             <CalendarDaysIcon className="w-4 mr-2"/>
-                            <p>{diaDaSemana} {event?.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
+                            <p>{diaDaSemana} {event?.dataHora.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>
                         </div>
                         <div className="flex flex-row">
                             <ClockIcon className="w-4 mr-2"/>

@@ -2,8 +2,10 @@ import Image from "next/image";
 import ModalDeImagens from "./modalImagens";
 import { useState } from "react";
 
-export default function GaleriaPost({postImgs} : {postImgs : string[]}){
+export default function GaleriaPost({postImgs, titulo} : {postImgs : string[], titulo: string}){
     const qtd = postImgs.length;
+    const descricao = `Imagem da publicação "${titulo}"`;
+    const altDe = (i: number) => qtd > 1 ? `${descricao} (${i + 1} de ${qtd})` : descricao;
     const [modalImage, setModalImage] = useState<number|null>();
 
     function gerarGrid(){
@@ -13,7 +15,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                     <Image 
                     className="w-full h-56 sm:h-80 rounded-2xl object-cover"
                     src={postImgs[0]}
-                    alt="Imagem do Post"
+                    alt={altDe(0)}
                     width={100}
                     height={100}
                     unoptimized
@@ -28,7 +30,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                         <Image 
                         className="object-cover"
                         src={postImgs[0]}
-                        alt="Imagem 1 do Post"
+                        alt={altDe(0)}
                         fill
                         unoptimized
                         />
@@ -37,7 +39,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                         <Image 
                         className="object-cover"
                         src={postImgs[1]}
-                        alt="Imagem 2 do Post"
+                        alt={altDe(1)}
                         fill
                         unoptimized
                         />
@@ -52,7 +54,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                         <Image
                         className="object-cover"
                         src={postImgs[0]}
-                        alt="Imagem 1 do Post"
+                        alt={altDe(0)}
                         unoptimized
                         fill
                         />
@@ -61,7 +63,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                         <Image
                         className="object-cover"
                         src={postImgs[1]}
-                        alt="Imagem 2 do Post"
+                        alt={altDe(1)}
                         unoptimized
                         fill
                         />
@@ -70,7 +72,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                         <Image
                         className="object-cover"
                         src={postImgs[2]}
-                        alt="Imagem 3 do Post"
+                        alt={altDe(2)}
                         unoptimized
                         fill
                         />
@@ -88,7 +90,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
                                 className="object-cover"
                                 key={index}
                                 src={img}
-                                alt={`Imagem ${index} do Post`}
+                                alt={altDe(index)}
                                 fill
                                 unoptimized
                                 />
@@ -114,7 +116,7 @@ export default function GaleriaPost({postImgs} : {postImgs : string[]}){
         <div>
             {gerarGrid()}
             {modalImage != null && (
-                <ModalDeImagens 
+                <ModalDeImagens descricao={descricao} 
                 modalImage={modalImage}
                 setModalImage = {setModalImage}
                 postImgs = {postImgs}

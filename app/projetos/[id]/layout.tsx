@@ -19,7 +19,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                     <Image
                     className="object-cover" 
                     src={projeto?.banner || '/placeholder/placeholder_banner.jpg'}
-                    alt="Banner do Projeto"
+                    alt={`Banner do projeto ${projeto?.nome ?? ""}`}
                     unoptimized
                     fill
                     />
@@ -28,7 +28,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                     <Image 
                     className="size-full object-cover"
                     src={projeto?.foto || `https://ui-avatars.com/api/?name=${projeto?.nome}&background=0D8ABC&color=fff&size=128`}
-                    alt="Foto do Projeto"
+                    alt={`Foto do projeto ${projeto?.nome ?? ""}`}
                     unoptimized
                     width={150}
                     height={120}
