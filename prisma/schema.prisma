@@ -103,6 +103,7 @@ model Usuario {
   email   String      @unique
   senha   String
   curso   String?     // Curso de graduação (opcional)
+  admin   Boolean     @default(false) // Administrador do sistema (gerencia usuários e modera conteúdos)
 
   // Relação reversa com a tabela pivot de membros
   membros      Membro[]

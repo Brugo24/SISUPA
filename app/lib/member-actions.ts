@@ -30,7 +30,7 @@ async function findEditableMember(projetoId: string, userId: string) {
     where: { idUser_idProj: { idUser: userId, idProj: projetoId } },
   });
   if (!membro) return { error: 'Membro não encontrado.' } as const;
-  if (isCargoLider(membro.cargo)) return { error: 'Contas de líder só podem ser alteradas direto no banco.' } as const;
+  if (isCargoLider(membro.cargo)) return { error: 'Líderes só podem ser alterados pelo administrador do sistema.' } as const;
   return { membro } as const;
 }
 

@@ -8,7 +8,8 @@ import {
     CalendarDaysIcon, 
     ClipboardDocumentCheckIcon,
     ClipboardDocumentListIcon, 
-    HomeIcon 
+    HomeIcon,
+    ShieldCheckIcon
 } from "@heroicons/react/24/outline";
 
 const links = [
@@ -18,11 +19,12 @@ const links = [
     {name:'Inscrições abertas', href: '/vagas', icon: ClipboardDocumentListIcon},
 ];
 
-export default function NavLinks(){ 
+export default function NavLinks({ isAdmin = false }: { isAdmin?: boolean }){ 
     const pathname = usePathname();
+    const visibleLinks = isAdmin ? [...links, {name:'Administração', href: '/admin', icon: ShieldCheckIcon}] : links;
     return (
         <>
-            {links.map((link) => {
+            {visibleLinks.map((link) => {
                 const LinkIcon = link.icon
                 return(
                     <Link

@@ -6,13 +6,14 @@ import { PermissionsProvider } from "./ui/PermissionsProvider";
 import { auth } from "@/auth";
 import { cookies } from "next/headers";
 import { THEME_COOKIE, parseTheme } from "./lib/theme";
-import { getProjectAccess } from "./lib/permissions";
+import { getIsAdmin, getProjectAccess } from "./lib/permissions";
 import "./globals.css";
 
 export default async function RootLayout({children}:{children: React.ReactNode}) {
   const session = await auth();
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   const projectAccess = session?.user ? await getProjectAccess() : [];
+  const isAdmin = session?.user ? await getIsAdmin() : false;
 
   return (
     <html lang="pt-br" className={theme ?? undefined} data-color-mode={theme ?? undefined}>
@@ -21,7 +22,7 @@ export default async function RootLayout({children}:{children: React.ReactNode})
               <div className="flex items-center">
                 {session?.user && (
                   <MobileNav>
-                    <SideNav user={session.user} />
+                    <SideNav user={session.user} isAdmin={isAdmin} />
                   </MobileNav>
                 )}
                 <p className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
@@ -39,7 +40,7 @@ export default async function RootLayout({children}:{children: React.ReactNode})
                 {/* A sidebar só aparece para quem está logado (login/cadastro ficam em tela cheia) */}
                 {session?.user && (
                   <aside className="hidden w-64 flex-none md:block">
-                      <SideNav user={session.user} />
+                      <SideNav user={session.user} isAdmin={isAdmin} />
                   </aside>
                 )}
                 <main className="min-w-0 grow overflow-y-auto">

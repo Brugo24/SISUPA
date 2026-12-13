@@ -6,13 +6,14 @@ import { logoutAction } from "../lib/actions";
 
 type SideNavProps = {
     user: { name?: string | null; email?: string | null };
+    isAdmin?: boolean;
 };
 
-export default function SideNav({ user }: SideNavProps){
+export default function SideNav({ user, isAdmin = false }: SideNavProps){
     return(
         <div className="flex h-full flex-col py-4 border-gray-200 dark:border-gray-800 border-r bg-white dark:bg-gray-950">
             <div className="flex grow flex-col justify-between">
-                <NavLinks />
+                <NavLinks isAdmin={isAdmin} />
                 <div className="h-auto w-full grow rounded-md bg-gray-50 dark:bg-gray-950"></div>
                 <div className="flex items-center gap-2 px-4 py-3">
                     <UserCircleIcon className="w-10 shrink-0 text-gray-500 dark:text-gray-400"/>

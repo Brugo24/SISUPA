@@ -1,5 +1,37 @@
+import { cache } from "react";
 import { auth } from "@/auth";
 import { prisma } from "./prisma";
+
+// ---------------------------------------------------------------------------
+// Administrador do sistema (Usuario.admin)
+// Pode tudo em qualquer projeto (moderação) e gerencia os usuários em /admin.
+// ---------------------------------------------------------------------------
+
+async function isAdminId(userId: string) {
+  const usuario = await prisma.usuario.findUnique({ where: { id: userId }, select: { admin: true } });
+  return !!usuario?.admin;
+}
+
+// O usuário logado é administrador? (uma consulta por requisição)
+export const getIsAdmin = cache(async (): Promise<boolean> => {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return false;
+  try {
+    return await isAdminId(userId);
+  } catch (error) {
+    console.error('Falha ao verificar administrador:', error);
+    return false;
+  }
+});
+
+// Lança erro se o usuário logado não for administrador
+export async function requireAdmin() {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId || !(await isAdminId(userId))) throw new PermissionError();
+  return userId;
+}
 
 // Cargo das contas de projeto. Essas contas são criadas direto no banco
 // (Membro com cargo "Líder"), podem tudo no projeto e são as únicas que gerenciam membros e permissões.
@@ -36,6 +68,12 @@ export async function getProjectAccess(): Promise<ProjectAccess[]> {
   if (!userId) return [];
 
   try {
+    // Administrador: acesso de Líder em todos os projetos
+    if (await getIsAdmin()) {
+      const projetos = await prisma.projeto.findMany({ select: { id: true, nome: true }, orderBy: { nome: 'asc' } });
+      return projetos.map((p) => ({ ...p, lider: true, permissoes: [...PERMISSOES] }));
+    }
+
     const memberships = await prisma.membro.findMany({
       where: { idUser: userId },
       select: { cargo: true, projeto: { select: { id: true, nome: true } } },
@@ -75,7 +113,7 @@ export async function getProjectsWith(permissao: Permissao): Promise<string[]> {
   return (await getProjectAccess()).filter((p) => p.permissoes.includes(permissao)).map((p) => p.id);
 }
 
-// Lança erro se o usuário logado não for líder do projeto
+// Lança erro se o usuário logado não for líder do projeto (o administrador sempre passa)
 export async function requireLeader(projetoId: string | null | undefined) {
   const session = await auth();
   const userId = session?.user?.id;
@@ -85,11 +123,11 @@ export async function requireLeader(projetoId: string | null | undefined) {
     where: { idUser: userId, idProj: projetoId, ...filtroCargoLider },
     select: { idUser: true },
   });
-  if (!membership) throw new PermissionError();
+  if (!membership && !(await isAdminId(userId))) throw new PermissionError();
   return userId;
 }
 
-// Lança erro se o usuário logado não puder fazer `permissao` no projeto (Líder sempre pode)
+// Lança erro se o usuário logado não puder fazer `permissao` no projeto (Líder e administrador sempre podem)
 export async function requirePermission(projetoId: string | null | undefined, permissao: Permissao) {
   const session = await auth();
   const userId = session?.user?.id;
@@ -99,14 +137,14 @@ export async function requirePermission(projetoId: string | null | undefined, pe
     where: { idUser_idProj: { idUser: userId, idProj: projetoId } },
     select: { cargo: true },
   });
-  if (!membro) throw new PermissionError();
-  if (isCargoLider(membro.cargo)) return userId;
+  if (membro && isCargoLider(membro.cargo)) return userId;
 
-  const regra = await prisma.permissaoCargo.findUnique({
+  const regra = membro && await prisma.permissaoCargo.findUnique({
     where: { projetoId_cargo: { projetoId, cargo: normalizarCargo(membro.cargo) } },
   });
-  if (!regra?.[permissao]) throw new PermissionError();
-  return userId;
+  if (regra?.[permissao]) return userId;
+  if (await isAdminId(userId)) return userId;
+  throw new PermissionError();
 }
 
 export class PermissionError extends Error {
