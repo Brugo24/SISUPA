@@ -148,3 +148,33 @@ export async function sendSetPasswordEmail(to: string, link: string) {
     `,
   });
 }
+
+export async function sendPasswordResetEmail(to: string, link: string) {
+  const transporter = getTransporter();
+
+  if (!transporter) {
+    console.warn(`[mail] SMTP não configurado. Link de recuperação de senha para ${to}:\n${link}`);
+    return;
+  }
+
+  await transporter.sendMail({
+    from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    to,
+    subject: 'SISUPA - Redefina sua senha',
+    text: `Olá!\n\nRecebemos um pedido para redefinir a senha da sua conta no SISUPA.\nPara escolher uma nova senha, acesse o link abaixo (válido por 1 hora e só pode ser usado uma vez):\n\n${link}\n\nSe você não pediu, ignore este e-mail: sua senha continua a mesma.`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #111827;">
+        <h2 style="margin-bottom: 8px;">Redefina sua senha</h2>
+        <p>Recebemos um pedido para redefinir a senha da sua conta no <strong>SISUPA</strong>.</p>
+        <p>Clique no botão abaixo para escolher uma nova senha. O link é válido por 1 hora e só pode ser usado uma vez.</p>
+        <p style="margin: 24px 0;">
+          <a href="${link}" style="background: #2563eb; color: #fff; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 600;">
+            Redefinir senha
+          </a>
+        </p>
+        <p style="font-size: 12px; color: #6b7280;">Se o botão não funcionar, copie e cole este endereço no navegador:<br>${link}</p>
+        <p style="font-size: 12px; color: #6b7280;">Se você não pediu, ignore este e-mail: sua senha continua a mesma.</p>
+      </div>
+    `,
+  });
+}

@@ -2,19 +2,30 @@
 
 import { useActionState } from 'react';
 import { KeyRound, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
-import { setPasswordAction, type SetPasswordState } from '@/app/lib/actions';
+import { resetPasswordAction, setPasswordAction, type SetPasswordState } from '@/app/lib/actions';
 
 const initialState: SetPasswordState = {};
 
-export default function SetPasswordForm({ token, email }: { token: string; email: string }) {
-  const [state, formAction, isPending] = useActionState(setPasswordAction, initialState);
+const TEXTOS = {
+  register: { titulo: 'Crie sua senha', descricao: 'Defina uma senha para', botao: 'Criar senha e entrar' },
+  reset: { titulo: 'Nova senha', descricao: 'Escolha uma nova senha para', botao: 'Salvar nova senha e entrar' },
+};
+
+// Formulário de senha do cadastro (register) e da recuperação de senha (reset)
+export default function SetPasswordForm({ token, email, mode = 'register' }: {
+  token: string;
+  email: string;
+  mode?: 'register' | 'reset';
+}) {
+  const [state, formAction, isPending] = useActionState(mode === 'reset' ? resetPasswordAction : setPasswordAction, initialState);
+  const textos = TEXTOS[mode];
 
   return (
     <div className="space-y-6">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Crie sua senha</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{textos.titulo}</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400">
-          Defina uma senha para <strong className="text-gray-900 dark:text-gray-100">{email}</strong>.
+          {textos.descricao} <strong className="text-gray-900 dark:text-gray-100">{email}</strong>.
         </p>
       </div>
 
@@ -67,7 +78,7 @@ export default function SetPasswordForm({ token, email }: { token: string; email
             </>
           ) : (
             <>
-              <span>Criar senha e entrar</span>
+              <span>{textos.botao}</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}

@@ -1,7 +1,7 @@
 import type { NextAuthConfig } from 'next-auth';
 
-// Rotas acessíveis sem login (login, cadastro e criação de senha)
-const PUBLIC_ROUTES = ['/login', '/register'];
+// Rotas acessíveis sem login (login, cadastro, criação e recuperação de senha)
+const PUBLIC_ROUTES = ['/login', '/register', '/recuperar-senha'];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));

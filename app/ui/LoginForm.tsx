@@ -8,6 +8,7 @@ import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import { useActionState } from 'react';
 import { authenticate } from '../lib/actions';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 
 export default function LoginForm() {
   const searchParams = useSearchParams();
@@ -58,6 +59,11 @@ export default function LoginForm() {
                 minLength={6}
               />
               <KeyIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 dark:text-gray-400 peer-focus:text-gray-900 dark:peer-focus:text-gray-100" />
+            </div>
+            <div className="mt-2 text-right">
+              <Link href="/recuperar-senha" className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400">
+                Esqueceu a senha?
+              </Link>
             </div>
           </div>
         </div>

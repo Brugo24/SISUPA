@@ -6,8 +6,8 @@ import { prisma } from "./prisma";
 import bcryptjs from "bcryptjs";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { createRegisterToken, verifyRegisterToken } from "./token";
-import { sendSetPasswordEmail } from "./mail";
+import { createPasswordResetToken, createRegisterToken, verifyPasswordResetToken, verifyRegisterToken } from "./token";
+import { sendPasswordResetEmail, sendSetPasswordEmail } from "./mail";
 import { getBaseUrl } from "./base-url";
 
 // ---------------------------------------------------------------------------
@@ -150,6 +150,85 @@ export async function setPasswordAction(
   }
 
   // Conta criada: já entra no sistema
+  await signIn('credentials', {
+    email,
+    password: parsed.data.password,
+    redirectTo: '/inicial',
+  });
+  return {};
+}
+
+// ---------------------------------------------------------------------------
+// Recuperação de senha
+// ---------------------------------------------------------------------------
+
+// Hash da senha atual (usado para validar o link de recuperação)
+async function senhaAtual(email: string) {
+  const usuario = await prisma.usuario.findUnique({ where: { email }, select: { senha: true } });
+  return usuario?.senha ?? null;
+}
+
+async function verifyResetToken(token: string | undefined | null) {
+  return verifyPasswordResetToken(token, senhaAtual);
+}
+
+// Passo 1: o usuário informa o e-mail e recebe o link.
+// A resposta é sempre a mesma, exista ou não a conta (para não revelar quem está cadastrado).
+export async function requestPasswordResetAction(
+  prevState: RegisterState,
+  formData: FormData,
+): Promise<RegisterState> {
+  const parsed = z.string().trim().toLowerCase().email().safeParse(formData.get('email'));
+  if (!parsed.success) {
+    return { status: 'error', message: 'Por favor, insira um e-mail válido.' };
+  }
+  const email = parsed.data;
+
+  try {
+    const usuario = await prisma.usuario.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' } },
+      select: { email: true, senha: true },
+    });
+    if (usuario) {
+      const token = createPasswordResetToken(usuario.email, usuario.senha);
+      const link = `${await getBaseUrl()}/recuperar-senha/nova-senha?token=${encodeURIComponent(token)}`;
+      await sendPasswordResetEmail(usuario.email, link);
+    }
+    return { status: 'success', email };
+  } catch (error) {
+    console.error('Erro ao enviar e-mail de recuperação de senha:', error);
+    return { status: 'error', message: 'Ocorreu um erro ao enviar o e-mail. Tente novamente.' };
+  }
+}
+
+// Passo 2: a partir do link do e-mail, o usuário escolhe a nova senha e já entra
+export async function resetPasswordAction(
+  prevState: SetPasswordState,
+  formData: FormData,
+): Promise<SetPasswordState> {
+  const email = await verifyResetToken(formData.get('token') as string | null);
+  if (!email) {
+    return { message: 'Link inválido, expirado ou já usado. Peça um novo link de recuperação.' };
+  }
+
+  const parsed = setPasswordSchema.safeParse({
+    password: formData.get('password'),
+    confirmPassword: formData.get('confirmPassword'),
+  });
+  if (!parsed.success) {
+    return { message: parsed.error.issues[0]?.message ?? 'Senha inválida.' };
+  }
+
+  try {
+    await prisma.usuario.update({
+      where: { email },
+      data: { senha: await bcryptjs.hash(parsed.data.password, 10) },
+    });
+  } catch (error) {
+    console.error('Erro ao redefinir senha:', error);
+    return { message: 'Ocorreu um erro ao salvar a nova senha. Tente novamente.' };
+  }
+
   await signIn('credentials', {
     email,
     password: parsed.data.password,
