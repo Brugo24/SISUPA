@@ -3,6 +3,12 @@ import { Projeto } from "@/prisma/lib/generated/prisma-client/client";
 import { PostComProjeto, ImagemMedia, EventoComProjeto, ProcessWithProject} from "./definitions";
 import { prisma } from "./prisma";
 import { getProjectsWith } from "./permissions";
+import { auth } from "@/auth";
+
+// Processos seletivos só aparecem para quem está logado
+async function logado() {
+    return !!(await auth())?.user;
+}
 
 // Posts publicados aparecem para todos; rascunhos e arquivados só para quem pode publicar no projeto
 async function filtroVisibilidadePosts() {
@@ -324,6 +330,7 @@ export async function fetchEventsforWidget() {
 }
 
 export async function FetchInitialSelectionProcesses(query: string) {
+    if (!(await logado())) return [];
     const data : ProcessWithProject[] = await prisma.processoSeletivo.findMany({
         take:10,
         where:{
@@ -361,6 +368,7 @@ export async function FetchInitialSelectionProcesses(query: string) {
 }
 
 export async function FetchSelectionProcesses(query: string, lastId: string) {
+    if (!(await logado())) return [];
     const data : ProcessWithProject[] = await prisma.processoSeletivo.findMany({
         take:10,
         skip: 1,
@@ -402,6 +410,7 @@ export async function FetchSelectionProcesses(query: string, lastId: string) {
 }
 
 export async function fetchSelectionProcessesforWidget() {
+    if (!(await logado())) return [];
     const data : ProcessWithProject[] = await prisma.processoSeletivo.findMany({
         take: 5,
         include:{

@@ -1,4 +1,6 @@
 import { fetchEventByID } from "@/app/lib/data";
+import { eventoEncerrado } from "@/app/lib/encerrado";
+import { AvisoEncerrado } from "@/app/ui/EncerradoAviso";
 import Image from "next/image";
 import BannerModalButton from "@/app/ui/BannerModalButton";
 import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
@@ -24,6 +26,11 @@ export default async function EventPage(props: {params: Promise<{id : string}>})
     return(
         <div className="w-full flex flex-col lg:flex-row">
             <div className="p-3 sm:p-4 w-full min-w-0 lg:w-2/3">
+                {event && eventoEncerrado(event.dataHora) && (
+                    <AvisoEncerrado>
+                        Este evento já aconteceu, em {event.dataHora.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}.
+                    </AvisoEncerrado>
+                )}
                 <BannerModalButton image={bannerImg} isBanner={true} alt={`Banner do evento ${event?.nome ?? ""}`}/>
                 <div className="flex flex-row flex-1 my-2">
                     <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-16 sm:size-25 shrink-0 overflow-hidden">

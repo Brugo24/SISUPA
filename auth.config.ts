@@ -1,10 +1,25 @@
 import type { NextAuthConfig } from 'next-auth';
 
-// Rotas acessíveis sem login (login, cadastro, criação e recuperação de senha)
-const PUBLIC_ROUTES = ['/login', '/register', '/recuperar-senha'];
+// Login, cadastro e recuperação de senha: só para quem NÃO está logado
+const AUTH_ROUTES = ['/login', '/register', '/recuperar-senha'];
 
-function isPublicRoute(pathname: string) {
-  return PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+// Conteúdo aberto para visitantes (pessoas de fora da universidade):
+// feed de publicações, projetos (menos a lista de membros) e eventos.
+// Todo o resto (processos seletivos, administração...) exige login.
+const PUBLIC_PATTERNS = [
+  /^\/$/,
+  /^\/inicial$/,
+  /^\/projetos$/,
+  /^\/projetos\/[^/]+(\/(presentation|posts|events|media))?$/,
+  /^\/eventos(\/[^/]+)?$/,
+];
+
+function matches(pathname: string, routes: string[]) {
+  return routes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
+export function isPublicPath(pathname: string) {
+  return PUBLIC_PATTERNS.some((re) => re.test(pathname));
 }
 
 export const authConfig = {
@@ -16,13 +31,14 @@ export const authConfig = {
     // Usado pelo proxy.ts em toda requisição
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isPublic = isPublicRoute(nextUrl.pathname);
 
-      if (isPublic) {
+      if (matches(nextUrl.pathname, AUTH_ROUTES)) {
         // Já logado tentando acessar login/cadastro -> página inicial
         if (isLoggedIn) return Response.redirect(new URL('/inicial', nextUrl));
         return true;
       }
+
+      if (isPublicPath(nextUrl.pathname)) return true;
 
       // Não logado -> página de login (com callbackUrl para voltar depois)
       return isLoggedIn;

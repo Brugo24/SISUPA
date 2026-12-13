@@ -46,7 +46,7 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                     )}
                 </div>
                 <p className="ml-2 sm:ml-5 mt-2">{projeto?.descricaoCurta}</p>
-                <ProjectNavBar id={id}/>
+                <ProjectNavBar id={id} logado={!!session?.user}/>
                 <div className="border-b border-gray-500 dark:border-gray-700 mt-1"></div>
                 {children}
             </div>

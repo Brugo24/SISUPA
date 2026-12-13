@@ -5,10 +5,14 @@ import { EventoComProjeto } from "../lib/definitions";
 import EventModal from "./eventModal";
 import Image from "next/image";
 import { ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
+import { eventoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { SeloEncerrado } from "./EncerradoAviso";
+
 
 export default function EventWidgetCard({event} : {event : EventoComProjeto}){
 
     const [modal, setModal] = useState<boolean>(false);
+    const encerrado = eventoEncerrado(event.dataHora);
 
     const horario = new Date(event.dataHora).toLocaleTimeString('pt-BR', {
         hour: '2-digit',
@@ -23,7 +27,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
 
     return(
         <div>
-            <button className="flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover: cursor-pointer" onClick={() => setModal(true)}>
+            <button className={`flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:cursor-pointer ${encerrado ? classeEncerrado : ''}`} onClick={() => setModal(true)}>
                 <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
                         className="object-cover"
@@ -35,7 +39,10 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                     />  
                 </div>
                 <div className="ml-2 w-full">
-                    <p className="text-left text-md font-bold line-clamp-1">{event.nome}</p>
+                    <div className="flex items-center gap-2 pr-1">
+                        <p className="text-left text-md font-bold line-clamp-1">{event.nome}</p>
+                        {encerrado && <SeloEncerrado />}
+                    </div>
                     <div className="flex flex-row">
                         <CalendarDaysIcon className="w-4 mr-2"/>
                         <p>{diaDaSemana} {event.dataHora.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</p>

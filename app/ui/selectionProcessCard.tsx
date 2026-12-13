@@ -6,13 +6,17 @@ import { CalendarDaysIcon, LinkIcon } from "@heroicons/react/16/solid";
 import { useState } from "react";
 import SelectionProcessModal from "./selectionProcessModal";
 import EditButton from "./EditButton";
+import { processoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { SeloEncerrado } from "./EncerradoAviso";
+
 
 export default function SelectionProcessCard({process, onEdit} : {process: ProcessWithProject, onEdit?: () => void}){
 
     const[modal,setModal] = useState<boolean>(false);
+    const encerrado = processoEncerrado(process.dataLimite);
 
     return(
-         <div className="w-full sm:w-140 min-h-35 rounded-md overflow-hidden border-3 border-gray-400 dark:border-gray-700 flex flex-row">
+         <div className={`w-full sm:w-140 min-h-35 rounded-md overflow-hidden border-3 border-gray-400 dark:border-gray-700 flex flex-row ${encerrado ? classeEncerrado : ''}`}>
             <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 mx-2 sm:mx-3 my-auto size-14 sm:size-20 shrink-0">
                 <Image 
                 className="size-full object-cover"
@@ -24,7 +28,10 @@ export default function SelectionProcessCard({process, onEdit} : {process: Proce
                 />  
             </div>
             <div className="flex flex-col w-full min-w-0 pt-1">
-                <p className="font-bold text-xl sm:text-2xl line-clamp-1">{process.titulo}</p>
+                <div className="flex items-center gap-2 pr-2">
+                    <p className="font-bold text-xl sm:text-2xl line-clamp-1">{process.titulo}</p>
+                    {encerrado && <SeloEncerrado texto="Inscrições encerradas" />}
+                </div>
                 <p className="text-xs">{process.projeto.nome}</p>
                 <div className="flex flex-row">
                     <CalendarDaysIcon className="w-4 mr-2"/>

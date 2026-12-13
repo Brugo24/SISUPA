@@ -7,6 +7,8 @@ import { EventoComProjeto } from "../lib/definitions";
 import { createPortal } from "react-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useEscapeToClose } from "./formParts";
+import { eventoEncerrado } from "../lib/encerrado";
+import { AvisoEncerrado } from "./EncerradoAviso";
 
 export default function EventModal({
   event,
@@ -17,6 +19,7 @@ export default function EventModal({
 }) {
   const bannerImg = event?.banner || '/placeholder/placeholder_banner.jpg';
   useEscapeToClose(() => setModal(false));
+  const encerrado = eventoEncerrado(event.dataHora);
 
   const horario = new Date(event?.dataHora || '').toLocaleTimeString('pt-BR', {
     hour: '2-digit',
@@ -51,6 +54,11 @@ export default function EventModal({
           </button>
         </div>
         <div className="px-4 pb-4 sm:px-6 sm:pb-6 overflow-y-auto flex-1">
+          {encerrado && (
+            <AvisoEncerrado>
+              Este evento já aconteceu, em {new Date(event.dataHora).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}.
+            </AvisoEncerrado>
+          )}
           
           {/* Banner principal em destaque no topo */}
           {bannerImg && (

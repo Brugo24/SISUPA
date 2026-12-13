@@ -8,6 +8,8 @@ import Link from 'next/link';
 import { CalendarDaysIcon, LinkIcon } from "@heroicons/react/16/solid";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useEscapeToClose } from "./formParts";
+import { processoEncerrado } from "../lib/encerrado";
+import { AvisoEncerrado } from "./EncerradoAviso";
 
 export default function SelectionProcessModal({
   process,
@@ -19,6 +21,7 @@ export default function SelectionProcessModal({
   // Captura o banner ou imagem associada ao processo (se houver)
   const imagemProcesso = process.imagem || (process as any).imagem;
   useEscapeToClose(() => setModal(false));
+  const encerrado = processoEncerrado(process.dataLimite);
 
   const conteudoModal = (
     <div
@@ -42,6 +45,11 @@ export default function SelectionProcessModal({
           </button>
         </div>
         <div className="px-4 pb-4 sm:px-6 sm:pb-6 overflow-y-auto flex-1 space-y-6">
+          {encerrado && (
+            <AvisoEncerrado>
+              As inscrições deste processo seletivo encerraram em {new Date(process.dataLimite).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}.
+            </AvisoEncerrado>
+          )}
           
           {/* Cabeçalho do Modal */}
           <div className="flex flex-row">

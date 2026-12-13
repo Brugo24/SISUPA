@@ -5,10 +5,14 @@ import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/sol
 import { useState } from "react";
 import EventModal from "./eventModal";
 import EditButton from "./EditButton";
+import { eventoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { SeloEncerrado } from "./EncerradoAviso";
+
 
 export default function EventCard({event, onEdit} : {event: EventoComProjeto, onEdit?: () => void}){
 
     const [modal, setModal] = useState<boolean>(false);
+    const encerrado = eventoEncerrado(event.dataHora);
 
     const horario = new Date(event.dataHora).toLocaleTimeString('pt-BR', {
         hour: '2-digit',
@@ -23,7 +27,7 @@ export default function EventCard({event, onEdit} : {event: EventoComProjeto, on
 
     return(
         <div className="relative">
-            <button className="w-full h-50 rounded-md grid grid-cols-1 grid-rows-10 overflow-hidden border-3 border-gray-400 dark:border-gray-700 hover: cursor-pointer" onClick={() => {setModal(true)}}>
+            <button className={`w-full h-50 rounded-md grid grid-cols-1 grid-rows-10 overflow-hidden border-3 border-gray-400 dark:border-gray-700 hover:cursor-pointer ${encerrado ? classeEncerrado : ''}`} onClick={() => {setModal(true)}}>
                 <div className="w-full h-full relative row-span-3">
                     <Image
                     className="object-cover"
@@ -46,7 +50,10 @@ export default function EventCard({event, onEdit} : {event: EventoComProjeto, on
                     </div>
                     <div className="ml-2">
                         <p className="text-left text-xs line-clamp-1">{event.projeto.nome}</p>
-                        <p className="text-left text-lg font-bold line-clamp-1">{event.nome}</p>
+                        <div className="flex items-center gap-2 pr-2">
+                            <p className="text-left text-lg font-bold line-clamp-1">{event.nome}</p>
+                            {encerrado && <SeloEncerrado />}
+                        </div>
                         <div className="flex flex-row">
                             <MapPinIcon className="w-4 mr-2"/>
                             <p className="line-clamp-1">{event.local}</p>

@@ -12,8 +12,8 @@ export default async function EventsWidget(){
             <h1 className="font-bold text-2xl mb-2">Eventos próximos</h1>
             {events.map((event, index) => {
                 return(
-                    <div className="mb-2">
-                        <EventWidgetCard event={event} key={index}/>
+                    <div className="mb-2" key={event.id}>
+                        <EventWidgetCard event={event}/>
                     </div>
                 )
             })}

@@ -3,7 +3,7 @@ import clsx from "clsx"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-export default function ProjectNavBar({id} : {id: string}){
+export default function ProjectNavBar({id, logado = false} : {id: string, logado?: boolean}){
     const pathname = usePathname();
     
     const navlinks = [
@@ -11,7 +11,8 @@ export default function ProjectNavBar({id} : {id: string}){
         {nome: 'Publicações', href: `/projetos/${id}/posts`},
         {nome: 'Eventos', href: `/projetos/${id}/events`},
         {nome: 'Mídia', href: `/projetos/${id}/media`},
-        {nome: 'Membros', href: `/projetos/${id}/members`},
+        // A lista de membros (nomes e cursos de alunos) só aparece para quem está logado
+        ...(logado ? [{nome: 'Membros', href: `/projetos/${id}/members`}] : []),
     ]
 
     
