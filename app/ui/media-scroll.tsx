@@ -23,7 +23,7 @@ export default function MediaScroll({id} : {id : string}){
         }
 
         carregarImagensIniciais();
-    },[])
+    },[id])
 
     async function carregarImagens() {
         if(!LastId) return;

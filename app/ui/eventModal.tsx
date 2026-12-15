@@ -15,7 +15,7 @@ export default function EventModal({
   setModal,
 }: {
   event: EventoComProjeto;
-  setModal: Function;
+  setModal: (aberto: boolean) => void;
 }) {
   const bannerImg = event?.banner || '/placeholder/placeholder_banner.jpg';
   useEscapeToClose(() => setModal(false));

@@ -14,6 +14,13 @@ interface Props {
   textoArea?: string;
 }
 
+// Ids das imagens novas na lista (só precisam ser únicos nesta página)
+let contadorDeIds = 0;
+function novoId() {
+  contadorDeIds += 1;
+  return `nova-${contadorDeIds}`;
+}
+
 interface ImageItem {
   id: string;
   file?: File;
@@ -51,7 +58,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
     } else {
       // Adiciona direto todas as fotos selecionadas
       const novos: ImageItem[] = imagens.map((file) => ({
-        id: Math.random().toString(36).substring(2, 9),
+        id: novoId(),
         file,
         url: URL.createObjectURL(file),
       }));
@@ -63,7 +70,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
 
   const adicionarImagemCortada = (file: File, url: string) => {
     const novoItem: ImageItem = {
-      id: Math.random().toString(36).substring(2, 9),
+      id: novoId(),
       file,
       url,
     };
@@ -167,6 +174,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
                 multiple ? 'h-20 w-20' : 'h-40 w-full'
               }`}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:/data:) antes do envio */}
               <img
                 src={img.url}
                 alt="Pré-visualização da imagem enviada"

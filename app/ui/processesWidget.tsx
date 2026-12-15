@@ -20,7 +20,7 @@ export default async function ProcessesWidget(){
     return(
         <div className= "rounded-md border border-gray-700 flex flex-col w-full h-fit p-2 mb-6">
             <h1 className="font-bold text-2xl mb-2">Inscrições abertas</h1>
-            {selectionProcesses.map((selectionProcess,index) => {
+            {selectionProcesses.map((selectionProcess) => {
                 return(
                     <div className="mb-2" key={selectionProcess.id}>
                         <SelectionProcessesWidgetCard selectionProcess={selectionProcess}/>

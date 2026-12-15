@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { fetchProjetos } from "../lib/data"
 import ProjectScroll from "../ui/project-scroll";
 import SearchBar from "../ui/searchbar"
 

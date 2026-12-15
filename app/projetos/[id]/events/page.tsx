@@ -1,5 +1,4 @@
 import EventScroll from "@/app/ui/eventScroll"
-import SearchBar from "@/app/ui/searchbar";
 
 export default async function Eventos({params} : { 
     params : Promise<{id : string}>

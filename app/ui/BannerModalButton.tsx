@@ -15,7 +15,7 @@ export default function BannerModalButton({image, isBanner, alt} : {image: strin
     if(isBanner){
         return(
             <div className="">
-                <button className="relative w-full h-40 my-4 overflow-hidden rounded-2xl hover:cursor-pointer group" onClick={(e) => abrirModal(0)} aria-label={`Ampliar: ${alt}`}>
+                <button className="relative w-full h-40 my-4 overflow-hidden rounded-2xl hover:cursor-pointer group" onClick={() => abrirModal(0)} aria-label={`Ampliar: ${alt}`}>
                     <Image 
                     className="object-cover object-[50%_50%] rounded-2xl"
                     src={image}

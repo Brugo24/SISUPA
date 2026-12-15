@@ -6,7 +6,6 @@ import clsx from "clsx";
 import { 
     PresentationChartBarIcon, 
     CalendarDaysIcon, 
-    ClipboardDocumentCheckIcon,
     ClipboardDocumentListIcon, 
     HomeIcon,
     ShieldCheckIcon

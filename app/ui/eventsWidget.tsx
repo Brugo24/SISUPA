@@ -10,7 +10,7 @@ export default async function EventsWidget(){
     return(
         <div className= "rounded-md border border-gray-700 flex flex-col w-full h-fit p-2 mb-6">
             <h1 className="font-bold text-2xl mb-2">Eventos próximos</h1>
-            {events.map((event, index) => {
+            {events.map((event) => {
                 return(
                     <div className="mb-2" key={event.id}>
                         <EventWidgetCard event={event}/>

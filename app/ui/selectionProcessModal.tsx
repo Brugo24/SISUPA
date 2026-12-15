@@ -16,10 +16,10 @@ export default function SelectionProcessModal({
   setModal,
 }: {
   process: ProcessWithProject;
-  setModal: Function;
+  setModal: (aberto: boolean) => void;
 }) {
   // Captura o banner ou imagem associada ao processo (se houver)
-  const imagemProcesso = process.imagem || (process as any).imagem;
+  const imagemProcesso = process.imagem;
   useEscapeToClose(() => setModal(false));
   const encerrado = processoEncerrado(process.dataLimite);
 

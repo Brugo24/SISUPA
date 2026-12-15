@@ -1,5 +1,4 @@
 import { EventoComProjeto } from "../lib/definitions";
-import Link from "next/link";
 import Image from "next/image";
 import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
 import { useState } from "react";

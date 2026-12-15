@@ -4,16 +4,12 @@ import { useEffect, useRef } from 'react';
 export default function ObserverTarget({ onIntersect }: { onIntersect: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const options = {
-    threshold: 1.0 
-  }
-
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         onIntersect();
       }
-    }, options); 
+    }, { threshold: 1.0 });
 
     if (ref.current) observer.observe(ref.current);
 

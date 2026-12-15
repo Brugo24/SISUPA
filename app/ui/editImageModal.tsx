@@ -184,6 +184,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel, 
             style={{ aspectRatio: `${crop.width} / ${crop.height}` }}
             className={`relative w-full ${quadrado ? 'max-w-xs rounded-full' : 'rounded-xl'} overflow-hidden border-2 border-blue-500 cursor-grab active:cursor-grabbing shadow-inner flex items-center justify-center bg-black`}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:/data:) antes do envio */}
             <img
               ref={imageRef}
               src={imageSrc}
