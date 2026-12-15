@@ -8,7 +8,17 @@ import { auth } from "@/auth";
 import { cookies } from "next/headers";
 import { THEME_COOKIE, parseTheme } from "./lib/theme";
 import { getIsAdmin, getProjectAccess } from "./lib/permissions";
+import type { Metadata } from "next";
 import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | SISUPA",
+    default: "SISUPA",
+  },
+  description:
+    "SISUPA: sistema de divulgação dos projetos de extensão da universidade, com publicações, eventos e processos seletivos.",
+};
 
 export default async function RootLayout({children}:{children: React.ReactNode}) {
   const session = await auth();

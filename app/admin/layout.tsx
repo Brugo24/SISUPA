@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getIsAdmin } from "@/app/lib/permissions";
 import AdminTabs from "@/app/ui/AdminTabs";
 
 // Área do administrador do sistema. Para quem não é admin, a rota "não existe".
 // (As actions checam de novo com requireAdmin.)
+export const metadata: Metadata = {
+    title: "Administração",
+};
+
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
     if (!(await getIsAdmin())) notFound();
 

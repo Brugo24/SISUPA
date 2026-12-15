@@ -6,6 +6,22 @@ import BannerModalButton from "@/app/ui/BannerModalButton";
 import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
 import EventsWidget from "@/app/ui/eventsWidget";
 import ProcessesWidget from "@/app/ui/processesWidget";
+import { prisma } from "@/app/lib/prisma";
+import type { Metadata } from "next";
+
+// Título da aba com o nome do evento (só os campos de texto, sem o banner)
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+    const evento = await prisma.evento.findUnique({
+        where: { id: (await props.params).id },
+        select: { nome: true, descricao: true },
+    });
+    if (!evento) return { title: "Evento" };
+    const descricao = evento.descricao.replace(/\s+/g, " ").trim();
+    return {
+        title: evento.nome,
+        description: descricao.length > 160 ? `${descricao.slice(0, 157)}...` : descricao,
+    };
+}
 
 export default async function EventPage(props: {params: Promise<{id : string}>}){
     const id = (await props.params).id;

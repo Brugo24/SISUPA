@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import EventScroll from "../ui/eventScroll"
 import SearchBar from "../ui/searchbar"
+
+export const metadata: Metadata = {
+    title: "Eventos",
+};
 
 export default async function Eventos(props: {
     searchParams?: Promise<{

@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import PostScroll from "../ui/post-scroll";
 import EventsWidget from "../ui/eventsWidget";
 import ProcessesWidget from "../ui/processesWidget";
+
+export const metadata: Metadata = {
+    title: "Página inicial",
+};
 
 export default function Home() {
   return (

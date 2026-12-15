@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import ProcessesScroll from "../ui/processesScroll";
 import SearchBar from "../ui/searchbar";
+
+export const metadata: Metadata = {
+    title: "Inscrições abertas",
+};
 
 export default async function Vagas(props: {
     searchParams?: Promise<{

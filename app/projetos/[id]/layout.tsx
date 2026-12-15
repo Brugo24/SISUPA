@@ -8,6 +8,18 @@ import FollowButton from "@/app/ui/FollowButton";
 import ProjectImageButton from "@/app/ui/ProjectImageButton";
 import { estaSeguindo } from "@/app/lib/notification-actions";
 import { auth } from "@/auth";
+import { prisma } from "@/app/lib/prisma";
+import type { Metadata } from "next";
+
+// Título da aba com o nome do projeto (só os campos de texto, sem as imagens)
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+    const projeto = await prisma.projeto.findUnique({
+        where: { id: (await params).id },
+        select: { nome: true, descricaoCurta: true },
+    });
+    if (!projeto) return { title: "Projeto" };
+    return { title: projeto.nome, description: projeto.descricaoCurta || undefined };
+}
 
 export default async function PaginaProjetoLayout({params, children}: {params: Promise<{id : string}>, children : React.ReactNode},){
     const id = (await params).id;
