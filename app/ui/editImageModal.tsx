@@ -4,18 +4,28 @@ import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { X, Check, ZoomIn, ZoomOut, Move } from 'lucide-react';
 import { useEscapeToClose } from './formParts';
 
+// Tamanho final do recorte (o padrão é o do banner)
+export type CropConfig = { width: number; height: number; titulo?: string; dica?: string };
+export const CROP_BANNER: CropConfig = { width: 1280, height: 480 };
+
 interface Props {
   imageSrc: string;
   onCropComplete: (croppedFile: File, croppedUrl: string) => void;
   onCancel: () => void;
+  crop?: CropConfig;
 }
 
-export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }: Props) {
+export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel, crop = CROP_BANNER }: Props) {
+  const titulo = crop.titulo ?? 'Ajustar Enquadramento do Banner';
+  const dica = crop.dica ?? 'Arraste para posicionar o banner';
+  const quadrado = crop.width === crop.height;
   useEscapeToClose(onCancel);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  // Tamanho da imagem no zoom 1: cobre a área de recorte inteira, sem sobrar fundo
+  const [base, setBase] = useState<{ width: number; height: number } | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -39,6 +49,16 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
       x: Math.min(Math.max(x, -maxOffsetX), maxOffsetX),
       y: Math.min(Math.max(y, -maxOffsetY), maxOffsetY),
     };
+  };
+
+  const ajustarAoContainer = () => {
+    if (!containerRef.current || !imageRef.current) return;
+    const container = containerRef.current.getBoundingClientRect();
+    const { naturalWidth, naturalHeight } = imageRef.current;
+    if (!naturalWidth || !naturalHeight) return;
+    const escala = Math.max(container.width / naturalWidth, container.height / naturalHeight);
+    setBase({ width: naturalWidth * escala, height: naturalHeight * escala });
+    setOffset({ x: 0, y: 0 });
   };
 
   // Início do Arraste (Mouse)
@@ -88,8 +108,8 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
     const image = imageRef.current.getBoundingClientRect();
 
     const canvas = document.createElement('canvas');
-    canvas.width = 1280;
-    canvas.height = 480;
+    canvas.width = crop.width;
+    canvas.height = crop.height;
     const ctx = canvas.getContext('2d');
 
     if (!ctx) return;
@@ -123,7 +143,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
 
       canvas.toBlob((blob) => {
         if (!blob) return;
-        const croppedFile = new File([blob], 'banner-cropped.jpg', { type: 'image/jpeg' });
+        const croppedFile = new File([blob], 'imagem-recortada.jpg', { type: 'image/jpeg' });
         const croppedUrl = URL.createObjectURL(blob);
         onCropComplete(croppedFile, croppedUrl);
       }, 'image/jpeg', 0.9);
@@ -138,7 +158,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-4">
           <div className="flex items-center gap-2">
             <Move className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Ajustar Enquadramento do Banner</h3>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{titulo}</h3>
           </div>
           <button onClick={onCancel} aria-label="Fechar" className="rounded-lg p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
             <X className="h-5 w-5" />
@@ -148,7 +168,7 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
         {/* Área de Ajuste */}
         <div className="p-6 bg-slate-900 flex flex-col items-center justify-center">
           <p className="text-xs text-slate-300 mb-3 flex items-center gap-1.5">
-            <Move className="h-3.5 w-3.5" /> Arraste para posicionar o banner
+            <Move className="h-3.5 w-3.5" /> {dica}
           </p>
 
           <div
@@ -160,19 +180,23 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel }
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleEndDrag}
-            className="relative w-full h-56 rounded-xl overflow-hidden border-2 border-blue-500 cursor-grab active:cursor-grabbing shadow-inner flex items-center justify-center bg-black"
+            // Mesma proporção da imagem final, para o recorte não sair distorcido
+            style={{ aspectRatio: `${crop.width} / ${crop.height}` }}
+            className={`relative w-full ${quadrado ? 'max-w-xs rounded-full' : 'rounded-xl'} overflow-hidden border-2 border-blue-500 cursor-grab active:cursor-grabbing shadow-inner flex items-center justify-center bg-black`}
           >
             <img
               ref={imageRef}
               src={imageSrc}
               alt="Imagem a ser recortada"
               draggable={false}
+              onLoad={ajustarAoContainer}
               style={{
+                ...(base ?? {}),
                 transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
                 transition: isDragging ? 'none' : 'transform 0.1s ease-out',
               }}
               // min-w-full e min-h-full garantem que no zoom 1 a imagem cubra o container
-              className="max-w-none min-w-full min-h-full object-cover select-none pointer-events-none"
+              className="max-w-none shrink-0 min-w-full min-h-full object-cover select-none pointer-events-none"
             />
           </div>
 

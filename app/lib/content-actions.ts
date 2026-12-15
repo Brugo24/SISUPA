@@ -112,6 +112,30 @@ export async function salvarProjetoAction(_prev: FormState, formData: FormData):
   }
 }
 
+// Foto ou banner do projeto. Sem imagem no formulário = remover
+// (volta ao avatar gerado ou ao banner padrão).
+const imagemProjetoSchema = z.object({
+  id: z.string().min(1, 'Projeto inválido.'),
+  campo: z.enum(['foto', 'banner']),
+});
+
+export async function salvarImagemProjetoAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = imagemProjetoSchema.safeParse({ id: text(formData, 'id'), campo: text(formData, 'campo') });
+  if (!parsed.success) return firstIssue(parsed.error);
+  const { id, campo } = parsed.data;
+
+  try {
+    await requirePermission(id, 'apresentacao');
+    const [imagem] = await collectImages(formData, 'imagem');
+    await prisma.projeto.update({ where: { id }, data: { [campo]: imagem ?? null } });
+    // A foto também aparece nos cards de eventos, processos e projetos
+    revalidatePath('/', 'layout');
+    return { ok: true };
+  } catch (error) {
+    return toFormState(error);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Publicações
 // ---------------------------------------------------------------------------

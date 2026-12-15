@@ -2,13 +2,16 @@
 
 import { useState, useRef, DragEvent, ChangeEvent } from 'react';
 import { UploadCloud, X, Crop } from 'lucide-react';
-import ModalCortarImagem from './editImageModal';
+import ModalCortarImagem, { type CropConfig } from './editImageModal';
 
 interface Props {
   name: string;
   multiple?: boolean;
   defaultImage?: string | null;
   defaultImages?: string[];
+  // Imagem única: tamanho do recorte (padrão: banner 1280x480) e texto da área de envio
+  crop?: CropConfig;
+  textoArea?: string;
 }
 
 interface ImageItem {
@@ -17,7 +20,7 @@ interface ImageItem {
   url: string;
 }
 
-export default function ImageDropzone({ name, multiple = false, defaultImage, defaultImages }: Props) {
+export default function ImageDropzone({ name, multiple = false, defaultImage, defaultImages, crop, textoArea }: Props) {
   // Imagens já salvas (ao editar) entram na lista sem `file`
   const [images, setImages] = useState<ImageItem[]>(() => {
     const iniciais = defaultImages ?? (defaultImage ? [defaultImage] : []);
@@ -109,6 +112,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
           imageSrc={tempImageForCrop}
           onCropComplete={(croppedFile, croppedUrl) => adicionarImagemCortada(croppedFile, croppedUrl)}
           onCancel={() => setTempImageForCrop(null)}
+          crop={crop}
         />
       )}
 
@@ -145,7 +149,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
             <UploadCloud className="h-5 w-5" />
           </div>
           <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            {multiple ? 'Arraste e solte fotos aqui' : 'Arraste a imagem para o banner'}
+            {textoArea ?? (multiple ? 'Arraste e solte fotos aqui' : 'Arraste a imagem para o banner')}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
             ou <span className="text-blue-600 dark:text-blue-400 underline font-medium">clique para buscar</span>

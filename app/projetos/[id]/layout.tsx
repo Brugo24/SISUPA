@@ -5,6 +5,7 @@ import EventsWidget from "@/app/ui/eventsWidget";
 import ProjectNavBar from "@/app/ui/projectNavBar";
 import EditProjectButton from "@/app/ui/editProjectModal";
 import FollowButton from "@/app/ui/FollowButton";
+import ProjectImageButton from "@/app/ui/ProjectImageButton";
 import { estaSeguindo } from "@/app/lib/notification-actions";
 import { auth } from "@/auth";
 
@@ -23,16 +24,24 @@ export default async function PaginaProjetoLayout({params, children}: {params: P
                     unoptimized
                     fill
                     />
+                    {projeto && (
+                        <ProjectImageButton projetoId={projeto.id} campo="banner" imagemAtual={projeto.banner} className="absolute top-2 right-2" />
+                    )}
                 </div>
-                <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-24 sm:size-[150px] overflow-hidden -mt-12 sm:-mt-26 relative z-10 ml-5 sm:ml-15">
-                    <Image 
-                    className="size-full object-cover"
-                    src={projeto?.foto || `https://ui-avatars.com/api/?name=${projeto?.nome}&background=0D8ABC&color=fff&size=128`}
-                    alt={`Foto do projeto ${projeto?.nome ?? ""}`}
-                    unoptimized
-                    width={150}
-                    height={120}
-                    />
+                <div className="relative z-10 w-fit -mt-12 sm:-mt-26 ml-5 sm:ml-15">
+                    <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 size-24 sm:size-[150px] overflow-hidden">
+                        <Image 
+                        className="size-full object-cover"
+                        src={projeto?.foto || `https://ui-avatars.com/api/?name=${projeto?.nome}&background=0D8ABC&color=fff&size=128`}
+                        alt={`Foto do projeto ${projeto?.nome ?? ""}`}
+                        unoptimized
+                        width={150}
+                        height={120}
+                        />
+                    </div>
+                    {projeto && (
+                        <ProjectImageButton projetoId={projeto.id} campo="foto" imagemAtual={projeto.foto} className="absolute bottom-0 right-0" />
+                    )}
                 </div>
                 <div className="flex items-start justify-between gap-2 ml-2 sm:ml-5 mt-4 sm:mt-8">
                     <h2 className="text-2xl font-bold break-words min-w-0">{projeto?.nome}</h2>
