@@ -27,7 +27,8 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
 
     return(
         <div>
-            <button className={`flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:cursor-pointer ${encerrado ? classeEncerrado : ''}`} onClick={() => setModal(true)}>
+            {/* Mesmo padrão do card de processos: o botão do título cobre o card inteiro */}
+            <div className={`relative flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-900 ${encerrado ? classeEncerrado : ''}`}>
                 <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
                         className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
@@ -40,7 +41,13 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                 </div>
                 <div className="ml-2 w-full">
                     <div className="flex items-center gap-2 pr-1">
-                        <p className="text-left text-md font-bold line-clamp-1">{event.nome}</p>
+                        <button
+                            type="button"
+                            onClick={() => setModal(true)}
+                            className="text-left text-md font-bold hover:cursor-pointer after:absolute after:inset-0 after:content-['']"
+                        >
+                            <span className="line-clamp-1">{event.nome}</span>
+                        </button>
                         {encerrado && <SeloEncerrado />}
                     </div>
                     <div className="flex flex-row">
@@ -52,7 +59,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
                         <p>{horario}</p>
                     </div>
                 </div>
-            </button>
+            </div>
             {modal && (
                 <EventModal 
                     event={event}

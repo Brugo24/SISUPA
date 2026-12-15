@@ -17,7 +17,9 @@ export default function SelectionProcessesWidgetCard({selectionProcess} : {selec
 
     return(
         <div>
-            <button className={`flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:cursor-pointer pr-1 ${encerrado ? classeEncerrado : ''}`} onClick={() => setModal(true)}>
+            {/* O card inteiro abre o modal pelo botão do título (a área clicável dele cobre o card),
+                e o link de inscrição fica por cima, sem um elemento interativo dentro do outro */}
+            <div className={`relative flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md pr-1 hover:bg-gray-50 dark:hover:bg-gray-900 ${encerrado ? classeEncerrado : ''}`}>
                 <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
                         className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
@@ -30,7 +32,13 @@ export default function SelectionProcessesWidgetCard({selectionProcess} : {selec
                 </div>
                 <div className="ml-2 w-full">
                     <div className="flex items-center gap-2">
-                        <p className="text-left text-md font-bold line-clamp-1">{selectionProcess.titulo}</p>
+                        <button
+                            type="button"
+                            onClick={() => setModal(true)}
+                            className="text-left text-md font-bold hover:cursor-pointer after:absolute after:inset-0 after:content-['']"
+                        >
+                            <span className="line-clamp-1">{selectionProcess.titulo}</span>
+                        </button>
                         {encerrado && <SeloEncerrado />}
                     </div>
                     <div className="flex flex-row">
@@ -39,10 +47,10 @@ export default function SelectionProcessesWidgetCard({selectionProcess} : {selec
                     </div>
                     <div className="flex flex-row">
                         <LinkIcon className="w-4 mr-2"/>
-                        <Link href={selectionProcess.inscricao} className="underline text-blue-600 dark:text-blue-400 line-clamp-1" onClick={(e) => {e.stopPropagation()}}>{selectionProcess.inscricao}</Link>
+                        <Link href={selectionProcess.inscricao} className="relative z-10 underline text-blue-600 dark:text-blue-400 line-clamp-1">{selectionProcess.inscricao}</Link>
                     </div>
                 </div>
-            </button>
+            </div>
             {modal && (
                 <SelectionProcessModal
                     process={selectionProcess}
