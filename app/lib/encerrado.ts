@@ -13,6 +13,12 @@ function hojeEmBrasilia() {
   return new Date(Date.now() + OFFSET_BRASILIA_MS).toISOString().slice(0, 10);
 }
 
+// Meia-noite (UTC) do dia de hoje em Brasília, no mesmo formato das datas guardadas.
+// Para filtrar no banco: em aberto = data >= este instante.
+export function inicioDeHojeEmBrasilia() {
+  return new Date(`${hojeEmBrasilia()}T00:00:00Z`);
+}
+
 // Evento: encerrado a partir do dia seguinte ao evento
 export function eventoEncerrado(dataHora: Date | string) {
   return dia(dataHora) < hojeEmBrasilia();

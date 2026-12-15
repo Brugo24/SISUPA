@@ -1,8 +1,8 @@
 'use client'
 import EventCard from "./eventCard";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { EventoComProjeto } from "../lib/definitions";
-import { fetchInitialEvents, fetchEvents } from "../lib/data";
+import { fetchEventos, type CursorLista } from "../lib/data";
 import ObserverTarget from "./observer";
 import EditEventModal from "./editEventModal";
 import { useCan, useProjectsWith } from "./PermissionsProvider";
@@ -19,25 +19,32 @@ export default function EventScroll({query, id} : {query? : string, id? : string
     const [editing, setEditing] = useState<EventoComProjeto | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [events, setEvents] = useState<EventoComProjeto[]>([]);
-    const [lastId, setLastId] = useState<string>();
+    // Em aberto primeiro, depois os encerrados (ver fetchEventos). null = fim da lista
+    const [cursor, setCursor] = useState<CursorLista>(null);
+    const carregando = useRef(false);
 
     useEffect(() => {
+        let cancelado = false;
         async function loadInitialEvents(){
-            const initialEvents = await fetchInitialEvents(query, id);
-            setEvents(initialEvents);
-            setLastId(initialEvents.length > 0 ? initialEvents[initialEvents.length-1].id : undefined);
+            const pagina = await fetchEventos(undefined, query, id);
+            if (cancelado) return;
+            setEvents(pagina.itens);
+            setCursor(pagina.cursor);
         }
 
         loadInitialEvents();
+        return () => { cancelado = true; };
     },[query, id, reloadKey])
 
     async function loadMoreEvents(){
-        if(!lastId) return;
-        const newEvents = await fetchEvents(lastId, query, id);
-
-        if(newEvents.length > 0){
-            setEvents([...events, ...newEvents]);
-            setLastId(newEvents[newEvents.length-1].id);
+        if(!cursor || carregando.current) return;
+        carregando.current = true;
+        try {
+            const pagina = await fetchEventos(cursor, query, id);
+            setEvents((atuais) => [...atuais, ...pagina.itens]);
+            setCursor(pagina.cursor);
+        } finally {
+            carregando.current = false;
         }
     }
 

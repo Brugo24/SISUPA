@@ -1,8 +1,8 @@
 'use client'
 import SelectionProcessCard from "./selectionProcessCard";
 import { ProcessWithProject } from "../lib/definitions";
-import { FetchInitialSelectionProcesses, FetchSelectionProcesses } from "../lib/data";
-import { useEffect, useState } from "react";
+import { fetchProcessosSeletivos, type CursorLista } from "../lib/data";
+import { useEffect, useRef, useState } from "react";
 import ObserverTarget from "./observer";
 import EditSelectionProcessModal from "./editSelectionProcessModal";
 import { useProjectsWith } from "./PermissionsProvider";
@@ -16,25 +16,32 @@ export default function ProcessesScroll({query} : {query : string}) {
     const [editing, setEditing] = useState<ProcessWithProject | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [processes,setProcesses] = useState<ProcessWithProject[]>([]);
-    const [lastId, setLastId] = useState<string>();
+    // Em aberto primeiro, depois os encerrados (ver fetchProcessosSeletivos). null = fim da lista
+    const [cursor, setCursor] = useState<CursorLista>(null);
+    const carregando = useRef(false);
 
     useEffect(() => {
+        let cancelado = false;
         async function loadInitialProcesses() {
-            const initialProcesses = await FetchInitialSelectionProcesses(query);
-            setProcesses(initialProcesses);
-            setLastId(initialProcesses.length > 0 ? initialProcesses[initialProcesses.length - 1].id : undefined);
+            const pagina = await fetchProcessosSeletivos(undefined, query);
+            if (cancelado) return;
+            setProcesses(pagina.itens);
+            setCursor(pagina.cursor);
         }
 
         loadInitialProcesses();
+        return () => { cancelado = true; };
     },[query, reloadKey])
 
-    async function carregarProjetos() {
-        if(!lastId) return;
-        const newProcesses = await FetchSelectionProcesses(query, lastId);
-
-        if(newProcesses.length > 0){
-            setProcesses([...processes,...newProcesses]);
-            setLastId(newProcesses[newProcesses.length - 1].id);
+    async function carregarProcessos() {
+        if(!cursor || carregando.current) return;
+        carregando.current = true;
+        try {
+            const pagina = await fetchProcessosSeletivos(cursor, query);
+            setProcesses((atuais) => [...atuais, ...pagina.itens]);
+            setCursor(pagina.cursor);
+        } finally {
+            carregando.current = false;
         }
     }
 
@@ -56,7 +63,7 @@ export default function ProcessesScroll({query} : {query : string}) {
                         />
                     </div>
                 ))}
-                <ObserverTarget onIntersect={carregarProjetos}/>
+                <ObserverTarget onIntersect={carregarProcessos}/>
             </div>
             {creating && (
                 <EditSelectionProcessModal setModal={setCreating} onSaved={recarregar} />
