@@ -81,8 +81,8 @@ export default function LoginForm() {
           </div>
         </div>
         <input type="hidden" name="redirectTo" value={callbackUrl} />
-        <button className="mt-4 w-full h-10 hover:cursor-pointer bg-blue-400 rounded-md justify-center disabled:opacity-60" aria-disabled={isPending} disabled={isPending}>
-          <span className='my-auto text-white text-2x'>{isPending ? 'Entrando...' : 'Entrar'}</span>
+        <button className="mt-4 w-full h-10 hover:cursor-pointer bg-blue-600 hover:bg-blue-700 rounded-md justify-center disabled:cursor-not-allowed" aria-disabled={isPending} disabled={isPending}>
+          <span className='my-auto font-semibold text-white'>{isPending ? 'Entrando...' : 'Entrar'}</span>
         </button>
         <div className="flex h-8 items-end space-x-1" aria-live="polite" aria-atomic="true">
           {errorMessage && (

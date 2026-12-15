@@ -68,7 +68,7 @@ export default async function AdminUsuarios(props: { searchParams?: Promise<{ qu
                                         {[u.email, u.curso].filter(Boolean).join(' · ')}
                                     </p>
                                     {u.membros.length > 0 && (
-                                        <p className="truncate text-xs text-gray-400 dark:text-gray-500">
+                                        <p className="truncate text-xs text-gray-600 dark:text-gray-400">
                                             {u.membros
                                                 .map((m) => `${m.projeto.nome} (${isCargoLider(m.cargo) ? 'Líder' : m.cargo})`)
                                                 .join(' · ')}

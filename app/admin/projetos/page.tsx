@@ -59,7 +59,7 @@ export default async function AdminProjetos(props: { searchParams?: Promise<{ qu
                                         {p.nome}
                                     </Link>
                                     <AdminLeaders projetoId={p.id} lideres={p.membros.map((m) => m.usuario)} />
-                                    <p className="text-xs text-gray-400 dark:text-gray-500">
+                                    <p className="text-xs text-gray-600 dark:text-gray-400">
                                         {p._count.membros} membros · {p._count.posts} publicações · {p._count.eventos} eventos · {p._count.processosSeletivos} processos
                                     </p>
                                 </div>

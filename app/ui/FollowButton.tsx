@@ -33,7 +33,7 @@ export default function FollowButton({ projetoId, seguindoInicial }: { projetoId
         title={label}
         className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition hover:cursor-pointer disabled:opacity-60 ${
           seguindo
-            ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600'
+            ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700'
             : 'border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800'
         }`}
       >

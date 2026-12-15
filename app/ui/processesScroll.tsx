@@ -43,7 +43,7 @@ export default function ProcessesScroll({query} : {query : string}) {
     return(
         <div>
             {leaderProjects.length > 0 && (
-                <button onClick={() => setCreating(true)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-600 hover:cursor-pointer transition-colors">
+                <button onClick={() => setCreating(true)} className="bg-blue-600 text-white px-4 py-2 rounded-lg mb-4 hover:bg-blue-700 hover:cursor-pointer transition-colors">
                     Abrir processo seletivo
                 </button>
             )}

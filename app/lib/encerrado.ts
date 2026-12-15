@@ -23,5 +23,9 @@ export function processoEncerrado(dataLimite: Date | string) {
   return dia(dataLimite) < hojeEmBrasilia();
 }
 
-// Visual de item encerrado nos cards (acinzentado, mas ainda clicável)
-export const classeEncerrado = 'opacity-60 grayscale';
+// Visual de item encerrado nos cards (acinzentado, mas ainda clicável).
+// Sem opacidade: ela derrubava o contraste do texto abaixo do mínimo da WCAG AA (4,5:1).
+// O texto fica num cinza mais escuro que ainda passa (gray-600 no claro, gray-300 no escuro)
+// e só as imagens ficam em tons de cinza.
+export const classeEncerrado = 'text-gray-600 dark:text-gray-300';
+export const classeImagemEncerrado = 'grayscale';

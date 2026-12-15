@@ -17,7 +17,7 @@ export default function LoginPage() {
             href="/register"
             className="mt-4 flex w-full h-10 items-center hover:cursor-pointer bg-white dark:bg-gray-900 border border-gray-500 dark:border-gray-700 rounded-md justify-center"
           >
-            <span className='my-aut text-2x'>Primeiro acesso?</span>
+            <span className='my-auto'>Primeiro acesso?</span>
           </Link>
         </Suspense>
       </div>

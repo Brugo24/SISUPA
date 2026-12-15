@@ -27,7 +27,7 @@ export default async function ProcessesWidget(){
                     </div>
                 )
             })}
-            <Link href="/vagas" className="text-gray-400 dark:text-gray-500 hover:underline text-right mt-2 mr-2 hover:cursor-pointer">Ver mais...</Link>
+            <Link href="/vagas" className="text-gray-600 dark:text-gray-400 hover:underline text-right mt-2 mr-2 hover:cursor-pointer">Ver mais...</Link>
         </div> 
     )
 }

@@ -5,7 +5,7 @@ import { MapPinIcon, ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/sol
 import { useState } from "react";
 import EventModal from "./eventModal";
 import EditButton from "./EditButton";
-import { eventoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { eventoEncerrado, classeEncerrado, classeImagemEncerrado } from "../lib/encerrado";
 import { SeloEncerrado } from "./EncerradoAviso";
 
 
@@ -30,7 +30,7 @@ export default function EventCard({event, onEdit} : {event: EventoComProjeto, on
             <button className={`w-full h-50 rounded-md grid grid-cols-1 grid-rows-10 overflow-hidden border-3 border-gray-400 dark:border-gray-700 hover:cursor-pointer ${encerrado ? classeEncerrado : ''}`} onClick={() => {setModal(true)}}>
                 <div className="w-full h-full relative row-span-3">
                     <Image
-                    className="object-cover"
+                    className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
                     src={event.banner || '/placeholder/placeholder_banner.jpg'}
                     alt={`Banner do evento ${event.nome}`}
                     fill
@@ -40,7 +40,7 @@ export default function EventCard({event, onEdit} : {event: EventoComProjeto, on
                 <div className="">
                     <div className="rounded-full border-2 border-gray-400 dark:border-gray-700 w-fit overflow-hidden relative z-10 ml-3 -mt-10 row-span-7">
                         <Image 
-                        className="object-cover"
+                        className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
                         src={event.projeto.foto || `https://ui-avatars.com/api/?name=${event.projeto.nome}&background=0D8ABC&color=fff&size=128`}
                         alt={`Foto do projeto ${event.projeto.nome}`}
                         width={50}

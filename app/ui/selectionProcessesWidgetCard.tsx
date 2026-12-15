@@ -6,7 +6,7 @@ import SelectionProcessModal from "./selectionProcessModal";
 import Image from "next/image";
 import { CalendarDaysIcon, LinkIcon } from "@heroicons/react/16/solid";
 import Link from "next/link";
-import { processoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { processoEncerrado, classeEncerrado, classeImagemEncerrado } from "../lib/encerrado";
 import { SeloEncerrado } from "./EncerradoAviso";
 
 
@@ -20,7 +20,7 @@ export default function SelectionProcessesWidgetCard({selectionProcess} : {selec
             <button className={`flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:cursor-pointer pr-1 ${encerrado ? classeEncerrado : ''}`} onClick={() => setModal(true)}>
                 <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
-                        className="object-cover"
+                        className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
                         src={selectionProcess.projeto.foto || `https://ui-avatars.com/api/?name=${selectionProcess.projeto.nome}&background=0D8ABC&color=fff&size=128`}
                         alt={`Foto do projeto ${selectionProcess.projeto.nome}`}
                         width={50} 

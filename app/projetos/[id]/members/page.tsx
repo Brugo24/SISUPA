@@ -59,7 +59,7 @@ export default async function MembrosDoProjeto({params} : {params : Promise<{id 
                                 <p className="truncate text-sm text-gray-500 dark:text-gray-400">
                                     {[!m.lider && m.cargo, m.usuario.curso, isLeader && m.usuario.email].filter(Boolean).join(' · ')}
                                 </p>
-                                <p className="text-xs text-gray-400 dark:text-gray-500">
+                                <p className="text-xs text-gray-600 dark:text-gray-400">
                                     Membro desde {m.admissao.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
                                 </p>
                             </div>

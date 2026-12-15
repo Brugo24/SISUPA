@@ -20,7 +20,7 @@ export default function ProjectNavBar({id, logado = false} : {id: string, logado
         <div className="flex flex-row mt-5 overflow-x-auto [&::-webkit-scrollbar]:hidden">
             {navlinks.map((link) => {
                 return(
-                    <Link href={link.href} key={link.nome} className={clsx('shrink-0 whitespace-nowrap m-1 sm:m-2 p-2 rounded-2xl',{'bg-blue-400' : pathname === link.href, 'bg-gray-300 dark:bg-gray-700' : pathname != link.href})}>{link.nome}</Link>
+                    <Link href={link.href} key={link.nome} className={clsx('shrink-0 whitespace-nowrap m-1 sm:m-2 p-2 rounded-2xl',{'bg-blue-600 text-white' : pathname === link.href, 'bg-gray-300 dark:bg-gray-700' : pathname != link.href})}>{link.nome}</Link>
                 )
             })}
         </div>

@@ -17,7 +17,7 @@ export default async function EventsWidget(){
                     </div>
                 )
             })}
-            <Link href="/eventos" className="text-gray-400 dark:text-gray-500 hover:underline text-right mt-2 mr-2 hover:cursor-pointer">Ver mais...</Link>
+            <Link href="/eventos" className="text-gray-600 dark:text-gray-400 hover:underline text-right mt-2 mr-2 hover:cursor-pointer">Ver mais...</Link>
         </div> 
     )
 }

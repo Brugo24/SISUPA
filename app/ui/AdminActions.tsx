@@ -288,7 +288,7 @@ export function AdminLeaders({ projetoId, lideres }: {
     <div className="mt-1 space-y-1">
       <div className="flex flex-wrap items-center gap-1 text-sm">
         <span className="text-gray-500 dark:text-gray-400">Líder:</span>
-        {lideres.length === 0 && <span className="text-gray-400 dark:text-gray-500">nenhum</span>}
+        {lideres.length === 0 && <span className="text-gray-600 dark:text-gray-400">nenhum</span>}
         {lideres.map((l) => (
           <span key={l.id} title={l.email} className="flex items-center gap-1 rounded-full bg-sky-100 py-0.5 pl-2 pr-1 text-xs font-medium text-sky-800 dark:bg-sky-900/50 dark:text-sky-200">
             {l.nome}

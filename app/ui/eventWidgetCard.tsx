@@ -5,7 +5,7 @@ import { EventoComProjeto } from "../lib/definitions";
 import EventModal from "./eventModal";
 import Image from "next/image";
 import { ClockIcon, CalendarDaysIcon } from "@heroicons/react/16/solid";
-import { eventoEncerrado, classeEncerrado } from "../lib/encerrado";
+import { eventoEncerrado, classeEncerrado, classeImagemEncerrado } from "../lib/encerrado";
 import { SeloEncerrado } from "./EncerradoAviso";
 
 
@@ -30,7 +30,7 @@ export default function EventWidgetCard({event} : {event : EventoComProjeto}){
             <button className={`flex flex-row border border-gray-400 dark:border-gray-700 rounded-md w-full shadow-md hover:cursor-pointer ${encerrado ? classeEncerrado : ''}`} onClick={() => setModal(true)}>
                 <div className="rounded-full w-fit border-2 border-gray-400 dark:border-gray-700 overflow-hidden ml-2 my-auto">
                     <Image 
-                        className="object-cover"
+                        className={`object-cover ${encerrado ? classeImagemEncerrado : ''}`}
                         src={event.projeto.foto || `https://ui-avatars.com/api/?name=${event.projeto.nome}&background=0D8ABC&color=fff&size=128`}
                         alt={`Foto do projeto ${event.projeto.nome}`}
                         width={50} 
