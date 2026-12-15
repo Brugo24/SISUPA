@@ -26,8 +26,8 @@ export default function RegisterPage() {
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Verifique seu e-mail</h2>
             <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-              Enviamos um link de confirmação para <strong className="text-gray-900 dark:text-gray-100">{current.email}</strong>.
-              Acesse sua caixa de entrada para criar sua senha e concluir o acesso.
+              Enviamos um e-mail para <strong className="text-gray-900 dark:text-gray-100">{current.email}</strong> com
+              as instruções para continuar. Acesse sua caixa de entrada (e a pasta de spam).
             </p>
             <button
               type="button"

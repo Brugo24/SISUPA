@@ -178,3 +178,34 @@ export async function sendPasswordResetEmail(to: string, link: string) {
     `,
   });
 }
+
+// Cadastro pedido com um e-mail que já tem conta: avisa só o dono do e-mail,
+// sem revelar na tela que a conta existe
+export async function sendAccountExistsEmail(to: string, loginLink: string, resetLink: string) {
+  const transporter = getTransporter();
+
+  if (!transporter) {
+    console.warn(`[mail] SMTP não configurado. Aviso de conta existente para ${to}:\nEntrar: ${loginLink}\nRecuperar senha: ${resetLink}`);
+    return;
+  }
+
+  await transporter.sendMail({
+    from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    to,
+    subject: 'SISUPA - Você já tem uma conta',
+    text: `Olá!\n\nRecebemos um pedido de cadastro no SISUPA com este e-mail, mas ele já tem uma conta.\n\nPara entrar, acesse:\n${loginLink}\n\nSe esqueceu a senha, peça uma nova em:\n${resetLink}\n\nSe você não fez esse pedido, ignore este e-mail: nada foi alterado na sua conta.`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #111827;">
+        <h2 style="margin-bottom: 8px;">Você já tem uma conta</h2>
+        <p>Recebemos um pedido de cadastro no <strong>SISUPA</strong> com este e-mail, mas ele já tem uma conta.</p>
+        <p style="margin: 24px 0;">
+          <a href="${loginLink}" style="background: #2563eb; color: #fff; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 600;">
+            Entrar
+          </a>
+        </p>
+        <p>Esqueceu a senha? <a href="${resetLink}" style="color: #2563eb;">Recupere sua senha</a>.</p>
+        <p style="font-size: 12px; color: #4b5563;">Se você não fez esse pedido, ignore este e-mail: nada foi alterado na sua conta.</p>
+      </div>
+    `,
+  });
+}

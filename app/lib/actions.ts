@@ -7,7 +7,7 @@ import bcryptjs from "bcryptjs";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { createPasswordResetToken, createRegisterToken, verifyPasswordResetToken, verifyRegisterToken } from "./token";
-import { sendPasswordResetEmail, sendSetPasswordEmail } from "./mail";
+import { sendAccountExistsEmail, sendPasswordResetEmail, sendSetPasswordEmail } from "./mail";
 import { getBaseUrl } from "./base-url";
 
 // ---------------------------------------------------------------------------
@@ -84,14 +84,19 @@ export async function requestRegisterAction(
   const email = parsed.data;
 
   try {
-    const existingUser = await prisma.usuario.findUnique({ where: { email } });
+    // A resposta é sempre a mesma ("Verifique seu e-mail"), exista ou não a conta,
+    // para a tela de cadastro não revelar quais e-mails estão cadastrados.
+    const baseUrl = await getBaseUrl();
+    const existingUser = await prisma.usuario.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' } },
+      select: { email: true },
+    });
     if (existingUser) {
-      return { status: 'error', message: 'Este e-mail já está cadastrado. Faça o login.' };
+      await sendAccountExistsEmail(existingUser.email, `${baseUrl}/login`, `${baseUrl}/recuperar-senha`);
+    } else {
+      const token = createRegisterToken(email);
+      await sendSetPasswordEmail(email, `${baseUrl}/register/definir-senha?token=${encodeURIComponent(token)}`);
     }
-
-    const token = createRegisterToken(email);
-    const link = `${await getBaseUrl()}/register/definir-senha?token=${encodeURIComponent(token)}`;
-    await sendSetPasswordEmail(email, link);
 
     return { status: 'success', email };
   } catch (error) {
