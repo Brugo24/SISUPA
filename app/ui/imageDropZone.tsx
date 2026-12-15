@@ -3,6 +3,7 @@
 import { useState, useRef, DragEvent, ChangeEvent } from 'react';
 import { UploadCloud, X, Crop } from 'lucide-react';
 import ModalCortarImagem, { type CropConfig } from './editImageModal';
+import { comprimirImagem, COMPRESSAO_FOTO } from '../lib/comprimirImagem';
 
 interface Props {
   name: string;
@@ -35,6 +36,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
   });
   const [isDragging, setIsDragging] = useState(false);
   const [tempImageForCrop, setTempImageForCrop] = useState<string | null>(null);
+  const [otimizando, setOtimizando] = useState(false);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -47,7 +49,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
     fileInputRef.current.files = dt.files;
   };
 
-  const processarSelecao = (files: FileList | File[]) => {
+  const processarSelecao = async (files: FileList | File[]) => {
     const imagens = Array.from(files).filter((f) => f.type.startsWith('image/'));
     if (imagens.length === 0) return;
 
@@ -56,8 +58,11 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
       const objectUrl = URL.createObjectURL(imagens[0]);
       setTempImageForCrop(objectUrl);
     } else {
-      // Adiciona direto todas as fotos selecionadas
-      const novos: ImageItem[] = imagens.map((file) => ({
+      // Adiciona direto todas as fotos selecionadas, já reduzidas (lado maior de 1600 px)
+      setOtimizando(true);
+      const comprimidas = await Promise.all(imagens.map((file) => comprimirImagem(file, COMPRESSAO_FOTO)));
+      setOtimizando(false);
+      const novos: ImageItem[] = comprimidas.map((file) => ({
         id: novoId(),
         file,
         url: URL.createObjectURL(file),
@@ -156,7 +161,7 @@ export default function ImageDropzone({ name, multiple = false, defaultImage, de
             <UploadCloud className="h-5 w-5" />
           </div>
           <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            {textoArea ?? (multiple ? 'Arraste e solte fotos aqui' : 'Arraste a imagem para o banner')}
+            {otimizando ? 'Otimizando imagens...' : textoArea ?? (multiple ? 'Arraste e solte fotos aqui' : 'Arraste a imagem para o banner')}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
             ou <span className="text-blue-600 dark:text-blue-400 underline font-medium">clique para buscar</span>

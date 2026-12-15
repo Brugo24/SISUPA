@@ -3,6 +3,7 @@
 import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { X, Check, ZoomIn, ZoomOut, Move } from 'lucide-react';
 import { useEscapeToClose } from './formParts';
+import { canvasParaArquivo } from '../lib/comprimirImagem';
 
 // Tamanho final do recorte (o padrão é o do banner)
 export type CropConfig = { width: number; height: number; titulo?: string; dica?: string };
@@ -141,12 +142,10 @@ export default function ModalCortarImagem({ imageSrc, onCropComplete, onCancel, 
         canvas.height
       );
 
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const croppedFile = new File([blob], 'imagem-recortada.jpg', { type: 'image/jpeg' });
-        const croppedUrl = URL.createObjectURL(blob);
-        onCropComplete(croppedFile, croppedUrl);
-      }, 'image/jpeg', 0.9);
+      // WebP (ou JPEG) com qualidade 0,8 no tamanho final do recorte
+      canvasParaArquivo(canvas, 'imagem-recortada').then((croppedFile) => {
+        onCropComplete(croppedFile, URL.createObjectURL(croppedFile));
+      });
     };
   };
 
